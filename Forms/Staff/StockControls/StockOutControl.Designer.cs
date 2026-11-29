@@ -27,6 +27,7 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             pnlPageHeader = new Panel();
             picPageIcon = new PictureBox();
             lblPageDescription = new Label();
@@ -149,7 +150,7 @@
             dgvStockOutLog.AllowUserToDeleteRows = false;
             dgvStockOutLog.BackgroundColor = Color.White;
             dgvStockOutLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStockOutLog.Columns.AddRange(colMovementId, colProductId, colMovementType, colQuantity, colStorageLocation, colReferenceNo, colRemarks);
+            dgvStockOutLog.Columns.AddRange(new DataGridViewColumn[] { colMovementId, colProductId, colMovementType, colQuantity, colStorageLocation, colReferenceNo, colRemarks });
             dgvStockOutLog.GridColor = Color.FromArgb(215, 226, 242);
             dgvStockOutLog.Location = new Point(-1, 54);
             dgvStockOutLog.Name = "dgvStockOutLog";
@@ -157,32 +158,58 @@
             dgvStockOutLog.RowHeadersVisible = false;
             dgvStockOutLog.Size = new Size(586, 439);
             dgvStockOutLog.TabIndex = 0;
-            //
-            // Stock Out log columns
-            //
+            // 
+            // colMovementId
+            // 
             colMovementId.HeaderText = "Movement ID";
             colMovementId.Name = "colMovementId";
+            colMovementId.ReadOnly = true;
             colMovementId.Width = 74;
+            // 
+            // colProductId
+            // 
             colProductId.HeaderText = "Product ID";
             colProductId.Name = "colProductId";
+            colProductId.ReadOnly = true;
             colProductId.Width = 68;
+            // 
+            // colMovementType
+            // 
             colMovementType.HeaderText = "Type";
             colMovementType.Name = "colMovementType";
+            colMovementType.ReadOnly = true;
             colMovementType.Width = 75;
-            colQuantity.DefaultCellStyle.Format = "0.###";
+            // 
+            // colQuantity
+            // 
+            dataGridViewCellStyle1.Format = "0.###";
+            colQuantity.DefaultCellStyle = dataGridViewCellStyle1;
             colQuantity.HeaderText = "Quantity";
             colQuantity.Name = "colQuantity";
+            colQuantity.ReadOnly = true;
             colQuantity.Width = 65;
+            // 
+            // colStorageLocation
+            // 
             colStorageLocation.HeaderText = "Storage Location";
             colStorageLocation.Name = "colStorageLocation";
+            colStorageLocation.ReadOnly = true;
             colStorageLocation.Width = 89;
+            // 
+            // colReferenceNo
+            // 
             colReferenceNo.HeaderText = "Reference No.";
             colReferenceNo.Name = "colReferenceNo";
+            colReferenceNo.ReadOnly = true;
             colReferenceNo.Width = 85;
+            // 
+            // colRemarks
+            // 
             colRemarks.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             colRemarks.HeaderText = "Remarks";
             colRemarks.MinimumWidth = 90;
             colRemarks.Name = "colRemarks";
+            colRemarks.ReadOnly = true;
             // 
             // panel1
             // 
@@ -239,7 +266,7 @@
             // 
             NumStockOutQuantity.DecimalPlaces = 3;
             NumStockOutQuantity.Location = new Point(134, 150);
-            NumStockOutQuantity.Maximum = 999999999.999M;
+            NumStockOutQuantity.Maximum = new decimal(new int[] { 999999999, 0, 0, 0 });
             NumStockOutQuantity.Name = "NumStockOutQuantity";
             NumStockOutQuantity.Size = new Size(199, 23);
             NumStockOutQuantity.TabIndex = 10;
