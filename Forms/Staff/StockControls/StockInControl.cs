@@ -1,4 +1,4 @@
-﻿using InventorySystem.Models;
+using InventorySystem.Models;
 using InventorySystem.Services;
 using System;
 using System.Collections.Generic;
@@ -19,39 +19,64 @@ namespace InventorySystem.Forms.Staff
             InitializeComponent();
         }
 
+        // Loads only incoming movements (In / AdjustIn) from the database.
+        // No client-side filtering needed — the query already restricts the rows.
         private void LoadStockInRecords() {
-            List<StockMovement> stockMovements = _stockMovementService.All();
-            dgvStockInLog.Rows.Clear();
+            try {
+                List<StockMovement> stockMovements = _stockMovementService.GetIncomingMovements();
+                dgvStockInLog.Rows.Clear();
 
-            stockMovements.ForEach(stockMovement => {
-                if (stockMovement.MovementType == Models.Enums.MovementType.In || stockMovement.MovementType == Models.Enums.MovementType.AdjustIn) {
+                for (int i = 0; i < stockMovements.Count; i++) {
+                    StockMovement m = stockMovements[i];
                     dgvStockInLog.Rows.Add(
-                        stockMovement.MovementId,
-                        stockMovement.ProductId,
-                        stockMovement.MovementType.ToString(),
-                        stockMovement.Quantity,
-                        stockMovement.StorageLocation,
-                        stockMovement.ReferenceNo,
-                        stockMovement.Remarks);
+                        m.MovementId,
+                        m.ProductId,
+                        m.MovementType.ToString(),
+                        m.Quantity,
+                        m.StorageLocation,
+                        m.ReferenceNo,
+                        m.Remarks);
                 }
-            });
+            } catch (Exception ex) {
+                MessageBox.Show($"Could not load stock-in records: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ImportProductsToProductSelection() {
-            List<Product> products = _productService.All();
-            cmbProducts.Items.Clear();
-            for (int i = 0; i < products.Count; i++) {
-                cmbProducts.Items.Add(products[i].ProductName);
+            try {
+                List<Product> products = _productService.All();
+                cmbProducts.Items.Clear();
+                for (int i = 0; i < products.Count; i++) {
+                    cmbProducts.Items.Add(products[i].ProductName);
+                }
+            } catch (Exception ex) {
+                MessageBox.Show($"Could not load products: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        // Resets all entry fields.
+        // Uses SelectedIndex = -1 so the combo is cleared even when the list is empty.
+        private void ClearEntry() {
+            NumQuantity.Value = NumQuantity.Minimum;
+            txtLocation.Clear();
+            txtRefNo.Clear();
+            rtxtRemarks.Clear();
+            cmbProducts.SelectedIndex = -1;
         }
 
         private void btnSaveStock_Click(object sender, EventArgs e) {
             if (cmbProducts.SelectedIndex == -1) {
-                MessageBox.Show(@"Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var selectedProduct = _productService.GetByName(cmbProducts.SelectedItem.ToString());
+            string productName = cmbProducts.SelectedItem.ToString();
+            Product selectedProduct = _productService.GetByName(productName);
+            if (selectedProduct == null) {
+                MessageBox.Show("The selected product could not be found. Please refresh and try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             decimal quantity = NumQuantity.Value;
             string storageLocation = txtLocation.Text;
             string referenceNo = txtRefNo.Text;
@@ -65,19 +90,19 @@ namespace InventorySystem.Forms.Staff
                     referenceNo,
                     remarks
                 );
+
+                // Only clear and refresh after a confirmed successful save.
                 LoadStockInRecords();
-                btnClear_Click(sender, e);
-                MessageBox.Show(@"Stock in recorded successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearEntry();
+                MessageBox.Show("Stock in recorded successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             } catch (Exception ex) {
-                MessageBox.Show($@"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Show the error but keep all entered values so the user can correct and retry.
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnClear_Click(object sender, EventArgs e) {
-            txtLocation.Clear();
-            txtRefNo.Clear();
-            rtxtRemarks.Clear();
-            cmbProducts.SelectedIndex = 0;
+            ClearEntry();
         }
 
         private void StockInControl_Load(object sender, EventArgs e) {

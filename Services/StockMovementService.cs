@@ -52,6 +52,22 @@ namespace InventorySystem.Services {
             return GetStockLevel(conn, productId);
         }
 
+        public List<StockMovement> GetIncomingMovements()
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand(@"
+                SELECT * FROM StockMovements
+                WHERE MovementType IN ('In', 'AdjustIn')
+                ORDER BY CreatedAt DESC, MovementId DESC", conn);
+            using MySqlDataReader reader = cmd.ExecuteReader();
+            List<StockMovement> movements = new();
+            while (reader.Read()) {
+                movements.Add(StockMovement.FromReader(reader));
+            }
+
+            return movements;
+        }
+
         public List<StockMovement> GetOutgoingMovements()
         {
             using MySqlConnection conn = Connection.GetConnection();
