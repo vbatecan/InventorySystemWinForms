@@ -4,6 +4,7 @@ using InventorySystem.Models;
 using InventorySystem.Services;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace InventorySystem.Forms.Admin
@@ -25,9 +26,221 @@ namespace InventorySystem.Forms.Admin
             cbxStatusFilter.SelectedIndex = 0;
             cbxCategoryStatusFilter.SelectedIndex = 0;
 
+            ShowView(pnlDashboardView, btnNavDashboard);
+            LoadDashboard();
             LoadUsers();
             LoadCategories();
             LoadUnits();
+        }
+
+        private void ShowView(Panel activePanel, Button activeButton)
+        {
+            pnlDashboardView.Visible = false;
+            pnlUsersView.Visible = false;
+            pnlCategoriesView.Visible = false;
+            pnlUnitsView.Visible = false;
+
+            btnNavDashboard.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavUsers.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavCategories.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavUnits.BackColor = Color.FromArgb(6, 38, 75);
+
+            activePanel.Visible = true;
+            activePanel.BringToFront();
+            activeButton.BackColor = Color.FromArgb(15, 75, 145);
+        }
+
+        private void btnNavDashboard_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlDashboardView, btnNavDashboard);
+            LoadDashboard();
+        }
+
+        private void btnNavUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
+        }
+
+        private void btnNavCategories_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlCategoriesView, btnNavCategories);
+            LoadCategories();
+        }
+
+        private void btnNavUnits_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUnitsView, btnNavUnits);
+            LoadUnits();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to logout?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm == DialogResult.Yes)
+            {
+                Form loginForm = Application.OpenForms["Login"];
+                if (loginForm != null)
+                {
+                    loginForm.Show();
+                }
+                else
+                {
+                    Login newLogin = new Login();
+                    newLogin.Show();
+                }
+
+                Close();
+            }
+        }
+
+        // ==========================================
+        // DASHBOARD
+        // ==========================================
+
+        private void LoadDashboard()
+        {
+            try
+            {
+                DataTable allUsers = userService.SearchUsers("", "All Roles", "All Status");
+                DataTable allCategories = categoryService.SearchCategories("", "All Status");
+                DataTable allUnits = unitsService.SearchUnits("");
+
+                int totalUsers = allUsers.Rows.Count;
+                int activeUsers = 0;
+                int adminCount = 0;
+                int managerCount = 0;
+                int staffCount = 0;
+
+                foreach (DataRow row in allUsers.Rows)
+                {
+                    bool isActive = Convert.ToBoolean(row["IsActive"]);
+                    if (isActive == true)
+                    {
+                        activeUsers++;
+                    }
+
+                    string role = row["UserRole"].ToString();
+                    if (role == "Admin")
+                    {
+                        adminCount++;
+                    }
+                    else if (role == "Manager")
+                    {
+                        managerCount++;
+                    }
+                    else if (role == "Staff")
+                    {
+                        staffCount++;
+                    }
+                }
+
+                lblNumTotalUsers.Text = totalUsers.ToString();
+                lblNumActiveUsers.Text = activeUsers.ToString();
+                lblNumTotalCategories.Text = allCategories.Rows.Count.ToString();
+                lblNumTotalUnits.Text = allUnits.Rows.Count.ToString();
+
+                chartOverview.Series["Counts"].Points.Clear();
+                chartOverview.Series["Counts"].Points.AddXY("Admins", adminCount);
+                chartOverview.Series["Counts"].Points.AddXY("Managers", managerCount);
+                chartOverview.Series["Counts"].Points.AddXY("Staff", staffCount);
+                chartOverview.Series["Counts"].Points.AddXY("Categories", allCategories.Rows.Count);
+                chartOverview.Series["Counts"].Points.AddXY("Units", allUnits.Rows.Count);
+
+                DataTable recentUsers = allUsers.Clone();
+                int maxRows = 5;
+                if (allUsers.Rows.Count < maxRows)
+                {
+                    maxRows = allUsers.Rows.Count;
+                }
+
+                for (int i = 0; i < maxRows; i++)
+                {
+                    recentUsers.ImportRow(allUsers.Rows[i]);
+                }
+
+                dgvRecentUsers.DataSource = recentUsers;
+
+                if (dgvRecentUsers.Columns.Contains("UserId"))
+                {
+                    dgvRecentUsers.Columns["UserId"].HeaderText = "User ID";
+                    dgvRecentUsers.Columns["UserId"].Width = 70;
+                }
+                if (dgvRecentUsers.Columns.Contains("Username"))
+                {
+                    dgvRecentUsers.Columns["Username"].HeaderText = "Username";
+                }
+                if (dgvRecentUsers.Columns.Contains("FullName"))
+                {
+                    dgvRecentUsers.Columns["FullName"].HeaderText = "Full Name";
+                }
+                if (dgvRecentUsers.Columns.Contains("UserRole"))
+                {
+                    dgvRecentUsers.Columns["UserRole"].HeaderText = "Role";
+                    dgvRecentUsers.Columns["UserRole"].Width = 90;
+                }
+                if (dgvRecentUsers.Columns.Contains("IsActive"))
+                {
+                    dgvRecentUsers.Columns["IsActive"].HeaderText = "Active";
+                    dgvRecentUsers.Columns["IsActive"].Width = 70;
+                }
+                if (dgvRecentUsers.Columns.Contains("CreatedAt"))
+                {
+                    dgvRecentUsers.Columns["CreatedAt"].HeaderText = "Created At";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading dashboard: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnQuickCreateUser_Click(object sender, EventArgs e)
+        {
+            UserEditDialog dialog = new UserEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadUsers();
+            }
+        }
+
+        private void btnQuickAddCategory_Click(object sender, EventArgs e)
+        {
+            CategoryEditDialog dialog = new CategoryEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadCategories();
+            }
+        }
+
+        private void btnQuickAddUnit_Click(object sender, EventArgs e)
+        {
+            UnitEditDialog dialog = new UnitEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadUnits();
+            }
+        }
+
+        private void btnQuickManageUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
+        }
+
+        private void btnViewAllUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
         }
 
         // ==========================================
@@ -115,6 +328,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadUsers();
+                LoadDashboard();
             }
         }
 
@@ -122,7 +336,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvUsers.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a user to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a user to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -137,6 +351,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadUsers();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -149,7 +364,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvUsers.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a user.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a user.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -162,7 +377,7 @@ namespace InventorySystem.Forms.Admin
 
                 if (currentStatus == true && role == "Admin" && userService.CountActiveAdmins() <= 1)
                 {
-                    MessageBox.Show(@"Cannot deactivate the only active Admin.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Cannot deactivate the only active Admin.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -183,6 +398,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     userService.ToggleUserStatus(userId, !currentStatus);
                     LoadUsers();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -265,6 +481,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadCategories();
+                LoadDashboard();
             }
         }
 
@@ -272,7 +489,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvCategories.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a category to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a category to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -287,6 +504,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -299,7 +517,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvCategories.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a category.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a category.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -326,6 +544,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     categoryService.ToggleStatus(categoryId, !currentStatus);
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -338,7 +557,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvCategories.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a category to delete.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a category to delete.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -369,6 +588,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     categoryService.Delete(categoryId);
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -446,6 +666,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadUnits();
+                LoadDashboard();
             }
         }
 
@@ -453,7 +674,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvUnits.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a unit to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a unit to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -468,6 +689,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadUnits();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -480,7 +702,7 @@ namespace InventorySystem.Forms.Admin
         {
             if (dgvUnits.CurrentRow == null)
             {
-                MessageBox.Show(@"Please select a unit to delete.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Please select a unit to delete.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -511,6 +733,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     unitsService.Delete(unitId);
                     LoadUnits();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)

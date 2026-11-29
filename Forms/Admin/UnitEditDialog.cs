@@ -16,12 +16,14 @@ namespace InventorySystem.Forms.Admin
         {
             InitializeComponent();
             Text = "Add Unit";
+            lblDialogTitle.Text = "Add Unit";
         }
 
         public UnitEditDialog(Units unit)
         {
             InitializeComponent();
             Text = "Edit Unit";
+            lblDialogTitle.Text = "Edit Unit";
 
             editingUnit = unit;
 

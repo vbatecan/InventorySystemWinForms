@@ -17,6 +17,7 @@ namespace InventorySystem.Forms.Admin
         {
             InitializeComponent();
             Text = "Create User";
+            lblDialogTitle.Text = "Create User";
 
             cbxUserRole.Items.Add("Admin");
             cbxUserRole.Items.Add("Manager");
@@ -30,6 +31,7 @@ namespace InventorySystem.Forms.Admin
         {
             InitializeComponent();
             Text = "Edit User";
+            lblDialogTitle.Text = "Edit User";
 
             cbxUserRole.Items.Add("Admin");
             cbxUserRole.Items.Add("Manager");

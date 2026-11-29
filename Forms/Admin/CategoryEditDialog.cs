@@ -16,6 +16,7 @@ namespace InventorySystem.Forms.Admin
         {
             InitializeComponent();
             Text = "Add Category";
+            lblDialogTitle.Text = "Add Category";
             chkIsActive.Checked = true;
         }
 
@@ -23,6 +24,7 @@ namespace InventorySystem.Forms.Admin
         {
             InitializeComponent();
             Text = "Edit Category";
+            lblDialogTitle.Text = "Edit Category";
 
             editingCategory = category;
 
