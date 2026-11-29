@@ -12,21 +12,37 @@ using System.Windows.Forms;
 namespace InventorySystem.Forms.Staff {
     public partial class StockOutControl : UserControl {
 
-        private readonly ProductService ProductService = new();
-        private readonly StockMovementService stockMovementService = new();
+        private readonly ProductService _productService = new ProductService();
+        private readonly StockMovementService _stockMovementService = new StockMovementService();
 
         public StockOutControl()
         {
             InitializeComponent();
         }
 
-        private void LoadRecords() {
-
+        private void LoadStockOutRecords(List<StockMovement> stockOutRecords)
+        {
+            dgvStockOutLog.Rows.Clear();
+            stockOutRecords.ForEach(stockMovement =>
+                {
+                    if (stockMovement.MovementType == Models.Enums.MovementType.In || stockMovement.MovementType == Models.Enums.MovementType.AdjustIn) {
+                        dgvStockOutLog.Rows.Add(
+                            stockMovement.MovementId,
+                            stockMovement.ProductId,
+                            stockMovement.MovementType.ToString(),
+                            stockMovement.Quantity,
+                            stockMovement.StorageLocation,
+                            stockMovement.ReferenceNo,
+                            stockMovement.Remarks
+                        );
+                    }
+                }
+            );
         }
 
         private void LoadComboBox()
         {
-            var products = ProductService.All();
+            var products = _productService.All();
             cmbStockOutProducts.Items.Clear();
             products.ForEach(product => { cmbStockOutProducts.Items.Add(product.ProductName); });
         }
@@ -41,20 +57,19 @@ namespace InventorySystem.Forms.Staff {
 
         private void btnSaveStockOut_Click(object sender, EventArgs e)
         {
-            if (cmbStockOutProducts.SelectedIndex == -1)
-            {
+            if (cmbStockOutProducts.SelectedIndex == -1) {
                 MessageBox.Show(@"Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var selectedProduct = ProductService.GetByName(cmbStockOutProducts.SelectedItem.ToString());
+            var selectedProduct = _productService.GetByName(cmbStockOutProducts.SelectedItem.ToString());
             decimal quantity = NumStockOutQuantity.Value;
             string storageLocation = txtStockOutLocation.Text;
             string referenceNo = txtStockOutRefNo.Text;
             string remarks = rtxtStockOutRemarks.Text;
 
             try {
-                stockMovementService.StockOut(
+                _stockMovementService.StockOut(
                     selectedProduct.ProductId,
                     quantity,
                     storageLocation,
@@ -70,7 +85,10 @@ namespace InventorySystem.Forms.Staff {
 
         private void StockOutControl_Load(object sender, EventArgs e)
         {
+            List<StockMovement> all = _stockMovementService.All();
+            
             LoadComboBox();
+            LoadStockOutRecords(all);
         }
     }
 }

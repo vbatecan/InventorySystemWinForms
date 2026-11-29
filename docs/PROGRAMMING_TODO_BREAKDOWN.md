@@ -8,10 +8,10 @@ Use this file to track implementation steps. The two assignments and their share
 
 [Login.cs](../Login.cs), [Shared/ValidationUtils.cs](../Shared/ValidationUtils.cs)
 
-- [ ] Compare the username rules in `Login` and `UserEditDialog` and apply the same rule at sign-in.
-- [ ] Fix the email validation condition wherever the sign-in rule requires an email.
-- [ ] Stop submission on invalid input before calling `AuthenticationService.Login`.
-- [ ] Test rejected input and a successful sign-in for each role.
+- [x] Compare the username rules in `Login` and `UserEditDialog` and apply the same rule at sign-in.
+- [x] Fix the email validation condition wherever the sign-in rule requires an email.
+- [x] Stop submission on invalid input before calling `AuthenticationService.Login`.
+- [x] Test rejected input and a successful sign-in for each role.
 
 ### Complete the staff Stock Out flow
 

@@ -36,8 +36,6 @@
             panel2 = new Panel();
             dgvStockOutLog = new DataGridView();
             panel1 = new Panel();
-            ProdAvail = new Label();
-            label7 = new Label();
             btnSaveStockOut = new Button();
             btnStockOutClear = new Button();
             NumStockOutQuantity = new NumericUpDown();
@@ -154,8 +152,6 @@
             // panel1
             // 
             panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(ProdAvail);
-            panel1.Controls.Add(label7);
             panel1.Controls.Add(btnSaveStockOut);
             panel1.Controls.Add(btnStockOutClear);
             panel1.Controls.Add(NumStockOutQuantity);
@@ -173,28 +169,6 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(353, 495);
             panel1.TabIndex = 7;
-            // 
-            // ProdAvail
-            // 
-            ProdAvail.AutoSize = true;
-            ProdAvail.Font = new Font("Franklin Gothic Medium", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            ProdAvail.ForeColor = Color.FromArgb(255, 192, 128);
-            ProdAvail.Location = new Point(198, 117);
-            ProdAvail.Name = "ProdAvail";
-            ProdAvail.Size = new Size(23, 16);
-            ProdAvail.TabIndex = 14;
-            ProdAvail.Text = "18";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Franklin Gothic Medium", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.ForeColor = Color.FromArgb(255, 192, 128);
-            label7.Location = new Point(133, 117);
-            label7.Name = "label7";
-            label7.Size = new Size(69, 16);
-            label7.TabIndex = 13;
-            label7.Text = "Available :";
             // 
             // btnSaveStockOut
             // 
@@ -381,7 +355,5 @@
         private Label label3;
         private Label label2;
         private Label label1;
-        private Label label7;
-        private Label ProdAvail;
     }
 }

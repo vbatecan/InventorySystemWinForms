@@ -8,11 +8,12 @@ using InventorySystem.Shared;
 
 namespace InventorySystem
 {
-    
-    public partial class Login : Form {
 
-        private readonly AuthenticationService authService = new AuthenticationService();
-        
+    public partial class Login : Form
+    {
+
+        private readonly AuthenticationService _authService = new AuthenticationService();
+
         public Login()
         {
             InitializeComponent();
@@ -30,30 +31,29 @@ namespace InventorySystem
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            if (ValidationUtils.ValidateEmail(txtUsername.Text))
-            {
-                MessageBox.Show(@"Email format is not valid", "Validation Error", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            } else if (!ValidationUtils.ValidatePassword(txtPassword.Text).Equals("valid"))
+            if (!ValidationUtils.ValidatePassword(txtPassword.Text).Equals("valid"))
             {
                 MessageBox.Show(ValidationUtils.ValidatePassword(txtPassword.Text));
+                return;
             }
 
-            try {
+            try
+            {
 
-                User user = authService.Login(txtUsername.Text, txtPassword.Text);
+                User user = _authService.Login(txtUsername.Text, txtPassword.Text);
 
-                switch (user.UserRole) {
+                switch (user.UserRole)
+                {
                     case UserRole.Admin:
-                        AdminForm superAdminForm = new();
+                        AdminForm superAdminForm = new AdminForm();
                         superAdminForm.Show();
                         break;
                     case UserRole.Staff:
-                        StaffForm staffForm = new();
+                        StaffForm staffForm = new StaffForm();
                         staffForm.Show();
                         break;
                     case UserRole.Manager:
-                        ManagerForm managerForm = new();
+                        ManagerForm managerForm = new ManagerForm();
                         managerForm.Show();
                         break;
                     default:
@@ -62,14 +62,16 @@ namespace InventorySystem
                 }
 
                 Hide();
-            } catch (InvalidLoginDetailsException) {
+            }
+            catch (InvalidLoginDetailsException)
+            {
                 MessageBox.Show(@"Username or password is invalid.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void txtEmail_TextChanged(object sender, EventArgs e)
         {
-            
+
         }
     }
 }

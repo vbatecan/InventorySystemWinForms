@@ -12,31 +12,33 @@ namespace InventorySystem.Forms.Staff
 {
     public partial class StockInControl : UserControl {
 
-        private readonly StockMovementService StockMovementService = new ();
-        private ProductService ProductService = new();
+        private readonly StockMovementService _stockMovementService = new StockMovementService();
+        private readonly ProductService _productService = new ProductService();
 
         public StockInControl() {
             InitializeComponent();
         }
 
         private void LoadStockInRecords() {
-            List<StockMovement> stockMovements = StockMovementService.All();
+            List<StockMovement> stockMovements = _stockMovementService.All();
             dgvStockInLog.Rows.Clear();
 
             stockMovements.ForEach(stockMovement => {
-                dgvStockInLog.Rows.Add(
-                    stockMovement.MovementId,
-                    stockMovement.ProductId,
-                    stockMovement.MovementType.ToString(),
-                    stockMovement.Quantity,
-                    stockMovement.StorageLocation,
-                    stockMovement.ReferenceNo,
-                    stockMovement.Remarks);
+                if (stockMovement.MovementType == Models.Enums.MovementType.In || stockMovement.MovementType == Models.Enums.MovementType.AdjustIn) {
+                    dgvStockInLog.Rows.Add(
+                        stockMovement.MovementId,
+                        stockMovement.ProductId,
+                        stockMovement.MovementType.ToString(),
+                        stockMovement.Quantity,
+                        stockMovement.StorageLocation,
+                        stockMovement.ReferenceNo,
+                        stockMovement.Remarks);
+                }
             });
         }
 
         private void ImportProductsToProductSelection() {
-            List<Product> products = ProductService.All();
+            List<Product> products = _productService.All();
             cmbProducts.Items.Clear();
             for (int i = 0; i < products.Count; i++) {
                 cmbProducts.Items.Add(products[i].ProductName);
@@ -49,14 +51,14 @@ namespace InventorySystem.Forms.Staff
                 return;
             }
 
-            var selectedProduct = ProductService.GetByName(cmbProducts.SelectedItem.ToString());
+            var selectedProduct = _productService.GetByName(cmbProducts.SelectedItem.ToString());
             decimal quantity = NumQuantity.Value;
             string storageLocation = txtLocation.Text;
             string referenceNo = txtRefNo.Text;
             string remarks = rtxtRemarks.Text;
 
             try {
-                StockMovementService.StockIn(
+                _stockMovementService.StockIn(
                     selectedProduct.ProductId,
                     quantity,
                     storageLocation,
