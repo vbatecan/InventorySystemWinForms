@@ -1,4 +1,4 @@
-﻿using InventorySystem.Exceptions;
+using InventorySystem.Exceptions;
 using InventorySystem.Models;
 using InventorySystem.Services;
 using MySql.Data.MySqlClient;
@@ -14,7 +14,7 @@ namespace InventorySystem.Forms.Staff {
             InitializeComponent();
         }
 
-        private void LoadStockOutRecords()
+        private void LoadRecords()
         {
             var stockOutRecords = _stockMovementService.GetOutgoingMovements();
             dgvStockOutLog.Rows.Clear();
@@ -59,17 +59,32 @@ namespace InventorySystem.Forms.Staff {
                 return;
             }
 
-            _stockMovementService.StockOut(
-                selectedProduct.ProductId,
-                NumStockOutQuantity.Value,
-                txtStockOutLocation.Text.Trim(),
-                txtStockOutRefNo.Text.Trim(),
-                rtxtStockOutRemarks.Text.Trim()
-            );
+            if (NumStockOutQuantity.Value <= 0) {
+                MessageBox.Show(this, "Quantity must be greater than zero.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try {
+                _stockMovementService.StockOut(
+                    selectedProduct.ProductId,
+                    NumStockOutQuantity.Value,
+                    string.IsNullOrWhiteSpace(txtStockOutLocation.Text) ? null : txtStockOutLocation.Text.Trim(),
+                    string.IsNullOrWhiteSpace(txtStockOutRefNo.Text) ? null : txtStockOutRefNo.Text.Trim(),
+                    string.IsNullOrWhiteSpace(rtxtStockOutRemarks.Text) ? null : rtxtStockOutRemarks.Text.Trim()
+                );
+            }
+            catch (OperationFailedException error) {
+                MessageBox.Show(this, error.Message, "Stock Out Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            catch (MySqlException error) {
+                MessageBox.Show(this, $"Could not save stock out.\n\n{error.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             ClearEntry();
             try {
-                LoadStockOutRecords();
+                LoadRecords();
                 MessageBox.Show(this, "Stock out recorded successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (MySqlException error) {
@@ -85,8 +100,19 @@ namespace InventorySystem.Forms.Staff {
 
         private void StockOutControl_Load(object sender, EventArgs e)
         {
-            LoadStockOutRecords();
-            LoadComboBox();
+            try {
+                LoadRecords();
+                LoadComboBox();
+            }
+            catch (MySqlException error) {
+                MessageBox.Show(
+                    this,
+                    $"Could not load stock out data.\n\n{error.Message}",
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
     }
 }

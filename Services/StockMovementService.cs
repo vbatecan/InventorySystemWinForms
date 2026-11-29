@@ -52,6 +52,22 @@ namespace InventorySystem.Services {
             return GetStockLevel(conn, productId);
         }
 
+        public List<StockMovement> GetIncomingMovements()
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand(@"
+                SELECT * FROM StockMovements
+                WHERE MovementType IN ('In', 'AdjustIn')
+                ORDER BY CreatedAt DESC, MovementId DESC", conn);
+            using MySqlDataReader reader = cmd.ExecuteReader();
+            List<StockMovement> movements = new();
+            while (reader.Read()) {
+                movements.Add(StockMovement.FromReader(reader));
+            }
+
+            return movements;
+        }
+
         public List<StockMovement> GetOutgoingMovements()
         {
             using MySqlConnection conn = Connection.GetConnection();
@@ -78,7 +94,7 @@ namespace InventorySystem.Services {
                     WHERE ProductId = @productId", conn, transaction);
             cmd.Parameters.AddWithValue("@productId", productId);
 
-            return (decimal)cmd.ExecuteScalar()!;
+            return Convert.ToDecimal(cmd.ExecuteScalar());
         }
 
         private void RecordMovement(MovementType movementType, long productId, decimal quantity, string? storageLocation, string? referenceNo, string? remarks, int? createdBy)
@@ -94,36 +110,42 @@ namespace InventorySystem.Services {
 
             using (MySqlConnection conn = Connection.GetConnection()) {
                 using MySqlTransaction? transaction = isOutgoing ? conn.BeginTransaction(IsolationLevel.ReadCommitted) : null;
-                if (transaction != null) {
-                    // Serialize deductions for this product until the movement commits.
-                    using MySqlCommand lockProduct = new MySqlCommand(
-                        "SELECT ProductId FROM Products WHERE ProductId = @productId FOR UPDATE", conn, transaction);
-                    lockProduct.Parameters.AddWithValue("@productId", productId);
-                    if (lockProduct.ExecuteScalar() == null) {
-                        throw new OperationFailedException("The selected product is no longer available.");
+                try {
+                    if (transaction != null) {
+                        // Serialize deductions for this product until the movement commits.
+                        using MySqlCommand lockProduct = new MySqlCommand(
+                            "SELECT ProductId FROM Products WHERE ProductId = @productId FOR UPDATE", conn, transaction);
+                        lockProduct.Parameters.AddWithValue("@productId", productId);
+                        if (lockProduct.ExecuteScalar() == null) {
+                            throw new OperationFailedException("The selected product is no longer available.");
+                        }
+
+                        decimal available = GetStockLevel(conn, productId, transaction);
+                        if (quantity > available) {
+                            throw new OperationFailedException($"Insufficient stock. Available quantity: {available:0.###}.");
+                        }
                     }
 
-                    decimal available = GetStockLevel(conn, productId, transaction);
-                    if (quantity > available) {
-                        throw new OperationFailedException($"Insufficient stock. Available quantity: {available:0.###}.");
+                    using MySqlCommand cmd = new MySqlCommand("INSERT INTO StockMovements (ProductId, MovementType, Quantity, StorageLocation, ReferenceNo, Remarks, CreatedBy) VALUES (@productId, @movementType, @quantity, @storageLocation, @referenceNo, @remarks, @createdBy)", conn, transaction);
+                    cmd.Parameters.AddWithValue("@productId", productId);
+                    cmd.Parameters.AddWithValue("@movementType", movementType.ToString());
+                    cmd.Parameters.AddWithValue("@quantity", quantity);
+                    cmd.Parameters.AddWithValue("@storageLocation", string.IsNullOrWhiteSpace(storageLocation) ? (object) DBNull.Value : storageLocation);
+                    cmd.Parameters.AddWithValue("@referenceNo", string.IsNullOrWhiteSpace(referenceNo) ? (object) DBNull.Value : referenceNo);
+                    cmd.Parameters.AddWithValue("@remarks", string.IsNullOrWhiteSpace(remarks) ? (object) DBNull.Value : remarks);
+                    cmd.Parameters.AddWithValue("@createdBy", createdBy ?? (object) DBNull.Value);
+
+                    int result = cmd.ExecuteNonQuery();
+                    if (result <= 0) {
+                        throw new OperationFailedException("Failed to create stock movement");
                     }
+
+                    transaction?.Commit();
                 }
-
-                using MySqlCommand cmd = new MySqlCommand("INSERT INTO StockMovements (ProductId, MovementType, Quantity, StorageLocation, ReferenceNo, Remarks, CreatedBy) VALUES (@productId, @movementType, @quantity, @storageLocation, @referenceNo, @remarks, @createdBy)", conn, transaction);
-                cmd.Parameters.AddWithValue("@productId", productId);
-                cmd.Parameters.AddWithValue("@movementType", movementType.ToString());
-                cmd.Parameters.AddWithValue("@quantity", quantity);
-                cmd.Parameters.AddWithValue("@storageLocation", storageLocation ?? (object) DBNull.Value);
-                cmd.Parameters.AddWithValue("@referenceNo", referenceNo ?? (object) DBNull.Value);
-                cmd.Parameters.AddWithValue("@remarks", remarks ?? (object) DBNull.Value);
-                cmd.Parameters.AddWithValue("@createdBy", createdBy ?? (object) DBNull.Value);
-
-                int result = cmd.ExecuteNonQuery();
-                if (result <= 0) {
-                    throw new OperationFailedException("Failed to create stock movement");
+                catch {
+                    transaction?.Rollback();
+                    throw;
                 }
-
-                transaction?.Commit();
             }
         }
         

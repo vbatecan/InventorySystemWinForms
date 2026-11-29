@@ -17,10 +17,10 @@ Use this file to track implementation steps. The two assignments and their share
 
 [Forms/Staff/StockControls/StockOutControl.cs](../Forms/Staff/StockControls/StockOutControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Implement `LoadRecords` with an outgoing-only movement query and bind the results to the log.
-- [ ] Call the loader when opening the screen and after a successful Stock Out.
-- [ ] Validate the quantity against available stock at write time. Coordinate the balance check and insert so concurrent writes cannot oversell.
-- [ ] Show the save result and keep entered values available after a failed save.
+- [x] Implement `LoadRecords` with an outgoing-only movement query and bind the results to the log.
+- [x] Call the loader when opening the screen and after a successful Stock Out.
+- [x] Validate the quantity against available stock at write time. Coordinate the balance check and insert so concurrent writes cannot oversell.
+- [x] Show the save result and keep entered values available after a failed save.
 - [ ] Test a valid issue, an issue above available stock, and two competing issues.
 
 ### Finish the staff Stock In log and clear action

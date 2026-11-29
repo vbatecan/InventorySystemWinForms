@@ -57,5 +57,10 @@ namespace InventorySystem.Models {
                 reader.GetDateTime("UpdatedAt")
             );
         }
+
+        public override string ToString()
+        {
+            return ProductName;
+        }
     }
 }
