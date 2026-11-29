@@ -1,13 +1,7 @@
 ﻿using InventorySystem.Exceptions;
 using InventorySystem.Models;
 using InventorySystem.Services;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace InventorySystem.Forms.Staff {
     public partial class StockOutControl : UserControl {
@@ -20,36 +14,39 @@ namespace InventorySystem.Forms.Staff {
             InitializeComponent();
         }
 
-        private void LoadStockOutRecords(List<StockMovement> stockOutRecords)
+        private void LoadStockOutRecords()
         {
+            var stockOutRecords = _stockMovementService.GetOutgoingMovements();
             dgvStockOutLog.Rows.Clear();
-            stockOutRecords.ForEach(stockMovement =>
-                {
-                    if (stockMovement.MovementType == Models.Enums.MovementType.In || stockMovement.MovementType == Models.Enums.MovementType.AdjustIn) {
-                        dgvStockOutLog.Rows.Add(
-                            stockMovement.MovementId,
-                            stockMovement.ProductId,
-                            stockMovement.MovementType.ToString(),
-                            stockMovement.Quantity,
-                            stockMovement.StorageLocation,
-                            stockMovement.ReferenceNo,
-                            stockMovement.Remarks
-                        );
-                    }
-                }
-            );
+            foreach (var movement in stockOutRecords) {
+                dgvStockOutLog.Rows.Add(
+                    movement.MovementId,
+                    movement.ProductId,
+                    movement.MovementType.ToString(),
+                    movement.Quantity,
+                    movement.StorageLocation ?? string.Empty,
+                    movement.ReferenceNo ?? string.Empty,
+                    movement.Remarks ?? string.Empty
+                );
+            }
         }
 
         private void LoadComboBox()
         {
             var products = _productService.All();
             cmbStockOutProducts.Items.Clear();
-            products.ForEach(product => { cmbStockOutProducts.Items.Add(product.ProductName); });
+            cmbStockOutProducts.Items.AddRange([.. products]);
         }
 
         private void btnStockOutClear_Click(object sender, EventArgs e)
         {
+            ClearEntry();
+        }
+
+        private void ClearEntry()
+        {
             cmbStockOutProducts.SelectedIndex = -1;
+            NumStockOutQuantity.Value = NumStockOutQuantity.Minimum;
             txtStockOutLocation.Clear();
             txtStockOutRefNo.Clear();
             rtxtStockOutRemarks.Clear();
@@ -57,38 +54,39 @@ namespace InventorySystem.Forms.Staff {
 
         private void btnSaveStockOut_Click(object sender, EventArgs e)
         {
-            if (cmbStockOutProducts.SelectedIndex == -1) {
-                MessageBox.Show(@"Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (cmbStockOutProducts.SelectedItem is not Product selectedProduct) {
+                MessageBox.Show(this, "Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var selectedProduct = _productService.GetByName(cmbStockOutProducts.SelectedItem.ToString());
-            decimal quantity = NumStockOutQuantity.Value;
-            string storageLocation = txtStockOutLocation.Text;
-            string referenceNo = txtStockOutRefNo.Text;
-            string remarks = rtxtStockOutRemarks.Text;
+            _stockMovementService.StockOut(
+                selectedProduct.ProductId,
+                NumStockOutQuantity.Value,
+                txtStockOutLocation.Text.Trim(),
+                txtStockOutRefNo.Text.Trim(),
+                rtxtStockOutRemarks.Text.Trim()
+            );
 
+            ClearEntry();
             try {
-                _stockMovementService.StockOut(
-                    selectedProduct.ProductId,
-                    quantity,
-                    storageLocation,
-                    referenceNo,
-                    remarks
-                );
+                LoadStockOutRecords();
+                MessageBox.Show(this, "Stock out recorded successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (OperationFailedException error) {
-                MessageBox.Show(error.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+            catch (MySqlException error) {
+                MessageBox.Show(
+                    this,
+                    $"Stock out was saved, but the records could not be refreshed. Reopen Stock Out to reload them.\n\n{error.Message}",
+                    "Stock Out Saved",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
             }
         }
 
         private void StockOutControl_Load(object sender, EventArgs e)
         {
-            List<StockMovement> all = _stockMovementService.All();
-            
+            LoadStockOutRecords();
             LoadComboBox();
-            LoadStockOutRecords(all);
         }
     }
 }

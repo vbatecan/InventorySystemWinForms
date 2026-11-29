@@ -35,6 +35,13 @@
             label6 = new Label();
             panel2 = new Panel();
             dgvStockOutLog = new DataGridView();
+            colMovementId = new DataGridViewTextBoxColumn();
+            colProductId = new DataGridViewTextBoxColumn();
+            colMovementType = new DataGridViewTextBoxColumn();
+            colQuantity = new DataGridViewTextBoxColumn();
+            colStorageLocation = new DataGridViewTextBoxColumn();
+            colReferenceNo = new DataGridViewTextBoxColumn();
+            colRemarks = new DataGridViewTextBoxColumn();
             panel1 = new Panel();
             btnSaveStockOut = new Button();
             btnStockOutClear = new Button();
@@ -142,12 +149,40 @@
             dgvStockOutLog.AllowUserToDeleteRows = false;
             dgvStockOutLog.BackgroundColor = Color.White;
             dgvStockOutLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvStockOutLog.Columns.AddRange(colMovementId, colProductId, colMovementType, colQuantity, colStorageLocation, colReferenceNo, colRemarks);
             dgvStockOutLog.GridColor = Color.FromArgb(215, 226, 242);
             dgvStockOutLog.Location = new Point(-1, 54);
             dgvStockOutLog.Name = "dgvStockOutLog";
             dgvStockOutLog.ReadOnly = true;
+            dgvStockOutLog.RowHeadersVisible = false;
             dgvStockOutLog.Size = new Size(586, 439);
             dgvStockOutLog.TabIndex = 0;
+            //
+            // Stock Out log columns
+            //
+            colMovementId.HeaderText = "Movement ID";
+            colMovementId.Name = "colMovementId";
+            colMovementId.Width = 74;
+            colProductId.HeaderText = "Product ID";
+            colProductId.Name = "colProductId";
+            colProductId.Width = 68;
+            colMovementType.HeaderText = "Type";
+            colMovementType.Name = "colMovementType";
+            colMovementType.Width = 75;
+            colQuantity.DefaultCellStyle.Format = "0.###";
+            colQuantity.HeaderText = "Quantity";
+            colQuantity.Name = "colQuantity";
+            colQuantity.Width = 65;
+            colStorageLocation.HeaderText = "Storage Location";
+            colStorageLocation.Name = "colStorageLocation";
+            colStorageLocation.Width = 89;
+            colReferenceNo.HeaderText = "Reference No.";
+            colReferenceNo.Name = "colReferenceNo";
+            colReferenceNo.Width = 85;
+            colRemarks.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colRemarks.HeaderText = "Remarks";
+            colRemarks.MinimumWidth = 90;
+            colRemarks.Name = "colRemarks";
             // 
             // panel1
             // 
@@ -202,7 +237,9 @@
             // 
             // NumStockOutQuantity
             // 
+            NumStockOutQuantity.DecimalPlaces = 3;
             NumStockOutQuantity.Location = new Point(134, 150);
+            NumStockOutQuantity.Maximum = 999999999.999M;
             NumStockOutQuantity.Name = "NumStockOutQuantity";
             NumStockOutQuantity.Size = new Size(199, 23);
             NumStockOutQuantity.TabIndex = 10;
@@ -219,6 +256,7 @@
             // txtStockOutLocation
             // 
             txtStockOutLocation.Location = new Point(134, 200);
+            txtStockOutLocation.MaxLength = 60;
             txtStockOutLocation.Name = "txtStockOutLocation";
             txtStockOutLocation.Size = new Size(199, 23);
             txtStockOutLocation.TabIndex = 8;
@@ -226,6 +264,7 @@
             // txtStockOutRefNo
             // 
             txtStockOutRefNo.Location = new Point(134, 250);
+            txtStockOutRefNo.MaxLength = 60;
             txtStockOutRefNo.Name = "txtStockOutRefNo";
             txtStockOutRefNo.Size = new Size(199, 23);
             txtStockOutRefNo.TabIndex = 7;
@@ -233,6 +272,7 @@
             // rtxtStockOutRemarks
             // 
             rtxtStockOutRemarks.Location = new Point(134, 300);
+            rtxtStockOutRemarks.MaxLength = 255;
             rtxtStockOutRemarks.Name = "rtxtStockOutRemarks";
             rtxtStockOutRemarks.Size = new Size(199, 96);
             rtxtStockOutRemarks.TabIndex = 6;
@@ -340,6 +380,13 @@
         private Label label6;
         private Panel panel2;
         private DataGridView dgvStockOutLog;
+        private DataGridViewTextBoxColumn colMovementId;
+        private DataGridViewTextBoxColumn colProductId;
+        private DataGridViewTextBoxColumn colMovementType;
+        private DataGridViewTextBoxColumn colQuantity;
+        private DataGridViewTextBoxColumn colStorageLocation;
+        private DataGridViewTextBoxColumn colReferenceNo;
+        private DataGridViewTextBoxColumn colRemarks;
         private Panel panel1;
         private Button btnSaveStockOut;
         private Button btnStockOutClear;
