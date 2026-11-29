@@ -2,19 +2,19 @@ using MySql.Data.MySqlClient;
 
 namespace InventorySystem.Models {
     public class Product {
-        public long ProductId;
-        public string Sku = string.Empty;
-        public string ProductName = string.Empty;
-        public string? Description;
-        public int CategoryId;
-        public short UnitId;
-        public int? SupplierId;
-        public decimal CostPrice;
-        public decimal SellingPrice;
-        public decimal ReorderLevel;
-        public bool IsActive;
-        public DateTime CreatedAt;
-        public DateTime UpdatedAt;
+        public long ProductId { get; set; }
+        public string Sku { get; set; } = string.Empty;
+        public string ProductName { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public int CategoryId { get; set; }
+        public short UnitId { get; set; }
+        public int? SupplierId { get; set; }
+        public decimal CostPrice { get; set; }
+        public decimal SellingPrice { get; set; }
+        public decimal ReorderLevel { get; set; }
+        public bool IsActive { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public Product()
         {

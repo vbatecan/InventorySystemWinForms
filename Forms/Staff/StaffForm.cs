@@ -1,4 +1,4 @@
-﻿using InventorySystem.Forms.Staff;
+using InventorySystem.Forms.Staff;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,10 +11,20 @@ namespace InventorySystem.Forms.Manager
 {
     public partial class StaffForm : Form
     {
-        public StaffForm()
+        private readonly int _currentUserId;
+
+        public StaffForm() : this(0)
         {
+        }
+
+        public StaffForm(int userId)
+        {
+            _currentUserId = userId;
             InitializeComponent();
         }
+
+        public int CurrentUserId => _currentUserId;
+
         private void LoadUserControl(UserControl uc)
         {
             panelContainer.Controls.Clear();
@@ -34,12 +44,12 @@ namespace InventorySystem.Forms.Manager
 
         private void btnStockIn_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new StockInControl());
+            LoadUserControl(new StockInControl(_currentUserId));
         }
 
         private void btnStockOut_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new StockOutControl());
+            LoadUserControl(new StockOutControl(_currentUserId));
         }
 
         private void btnStockHistory_Click(object sender, EventArgs e)

@@ -49,7 +49,7 @@ namespace InventorySystem
                         superAdminForm.Show();
                         break;
                     case UserRole.Staff:
-                        StaffForm staffForm = new StaffForm();
+                        StaffForm staffForm = new StaffForm(user.UserId);
                         staffForm.Show();
                         break;
                     case UserRole.Manager:

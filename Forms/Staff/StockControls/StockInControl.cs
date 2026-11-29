@@ -14,8 +14,13 @@ namespace InventorySystem.Forms.Staff
 
         private readonly StockMovementService _stockMovementService = new StockMovementService();
         private readonly ProductService _productService = new ProductService();
+        private readonly int? _currentUserId;
 
-        public StockInControl() {
+        public StockInControl() : this(null) {
+        }
+
+        public StockInControl(int? currentUserId) {
+            _currentUserId = currentUserId;
             InitializeComponent();
         }
 
@@ -45,10 +50,11 @@ namespace InventorySystem.Forms.Staff
         private void ImportProductsToProductSelection() {
             try {
                 List<Product> products = _productService.All();
-                cmbProducts.Items.Clear();
-                for (int i = 0; i < products.Count; i++) {
-                    cmbProducts.Items.Add(products[i].ProductName);
-                }
+                cmbProducts.DataSource = null;
+                cmbProducts.DisplayMember = "ProductName";
+                cmbProducts.ValueMember = "ProductId";
+                cmbProducts.DataSource = products;
+                cmbProducts.SelectedIndex = -1;
             } catch (Exception ex) {
                 MessageBox.Show($"Could not load products: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -65,30 +71,26 @@ namespace InventorySystem.Forms.Staff
         }
 
         private void btnSaveStock_Click(object sender, EventArgs e) {
-            if (cmbProducts.SelectedIndex == -1) {
+            if (cmbProducts.SelectedIndex == -1 || cmbProducts.SelectedValue == null) {
                 MessageBox.Show("Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            string productName = cmbProducts.SelectedItem.ToString();
-            Product selectedProduct = _productService.GetByName(productName);
-            if (selectedProduct == null) {
-                MessageBox.Show("The selected product could not be found. Please refresh and try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
+            long productId = Convert.ToInt64(cmbProducts.SelectedValue);
             decimal quantity = NumQuantity.Value;
             string storageLocation = txtLocation.Text;
             string referenceNo = txtRefNo.Text;
             string remarks = rtxtRemarks.Text;
+            int? createdBy = (_currentUserId.HasValue && _currentUserId.Value > 0) ? _currentUserId.Value : null;
 
             try {
                 _stockMovementService.StockIn(
-                    selectedProduct.ProductId,
+                    productId,
                     quantity,
                     storageLocation,
                     referenceNo,
-                    remarks
+                    remarks,
+                    createdBy
                 );
 
                 // Only clear and refresh after a confirmed successful save.

@@ -8,9 +8,15 @@ namespace InventorySystem.Forms.Staff {
 
         private readonly ProductService _productService = new ProductService();
         private readonly StockMovementService _stockMovementService = new StockMovementService();
+        private readonly int? _currentUserId;
 
-        public StockOutControl()
+        public StockOutControl() : this(null)
         {
+        }
+
+        public StockOutControl(int? currentUserId)
+        {
+            _currentUserId = currentUserId;
             InitializeComponent();
         }
 
@@ -34,8 +40,11 @@ namespace InventorySystem.Forms.Staff {
         private void LoadComboBox()
         {
             var products = _productService.All();
-            cmbStockOutProducts.Items.Clear();
-            cmbStockOutProducts.Items.AddRange([.. products]);
+            cmbStockOutProducts.DataSource = null;
+            cmbStockOutProducts.DisplayMember = "ProductName";
+            cmbStockOutProducts.ValueMember = "ProductId";
+            cmbStockOutProducts.DataSource = products;
+            cmbStockOutProducts.SelectedIndex = -1;
         }
 
         private void btnStockOutClear_Click(object sender, EventArgs e)
@@ -54,7 +63,7 @@ namespace InventorySystem.Forms.Staff {
 
         private void btnSaveStockOut_Click(object sender, EventArgs e)
         {
-            if (cmbStockOutProducts.SelectedItem is not Product selectedProduct) {
+            if (cmbStockOutProducts.SelectedIndex == -1 || cmbStockOutProducts.SelectedValue == null) {
                 MessageBox.Show(this, "Please select a product.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -64,13 +73,17 @@ namespace InventorySystem.Forms.Staff {
                 return;
             }
 
+            long productId = Convert.ToInt64(cmbStockOutProducts.SelectedValue);
+            int? createdBy = (_currentUserId.HasValue && _currentUserId.Value > 0) ? _currentUserId.Value : null;
+
             try {
                 _stockMovementService.StockOut(
-                    selectedProduct.ProductId,
+                    productId,
                     NumStockOutQuantity.Value,
                     string.IsNullOrWhiteSpace(txtStockOutLocation.Text) ? null : txtStockOutLocation.Text.Trim(),
                     string.IsNullOrWhiteSpace(txtStockOutRefNo.Text) ? null : txtStockOutRefNo.Text.Trim(),
-                    string.IsNullOrWhiteSpace(rtxtStockOutRemarks.Text) ? null : rtxtStockOutRemarks.Text.Trim()
+                    string.IsNullOrWhiteSpace(rtxtStockOutRemarks.Text) ? null : rtxtStockOutRemarks.Text.Trim(),
+                    createdBy
                 );
             }
             catch (OperationFailedException error) {

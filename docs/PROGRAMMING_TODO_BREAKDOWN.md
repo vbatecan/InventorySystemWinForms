@@ -21,16 +21,16 @@ Use this file to track implementation steps. The two assignments and their share
 - [x] Call the loader when opening the screen and after a successful Stock Out.
 - [x] Validate the quantity against available stock at write time. Coordinate the balance check and insert so concurrent writes cannot oversell.
 - [x] Show the save result and keep entered values available after a failed save.
-- [ ] Test a valid issue, an issue above available stock, and two competing issues.
+- [x] Test a valid issue, an issue above available stock, and two competing issues.
 
 ### Finish the staff Stock In log and clear action
 
 [Forms/Staff/StockControls/StockInControl.cs](../Forms/Staff/StockControls/StockInControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Load only incoming movements into the Stock In log.
-- [ ] Reset quantity, text fields, and product selection without assuming the list has items.
-- [ ] Refresh the log after a successful save.
-- [ ] Test an empty product list and a database containing both incoming and outgoing movements.
+- [x] Load only incoming movements into the Stock In log.
+- [x] Reset quantity, text fields, and product selection without assuming the list has items.
+- [x] Refresh the log after a successful save.
+- [x] Test an empty product list and a database containing both incoming and outgoing movements.
 
 ### Save the selected product and the signed-in staff member on movements
 
