@@ -28,7 +28,6 @@ namespace InventorySystem.Forms.Manager
         private void LoadUserControl(UserControl uc)
         {
             panelContainer.Controls.Clear();
-            uc.Dock = DockStyle.Fill;
             panelContainer.Controls.Add(uc);
             uc.BringToFront();
         }

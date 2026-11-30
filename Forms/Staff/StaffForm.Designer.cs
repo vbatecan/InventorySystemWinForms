@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent() {
             panel1 = new Panel();
-            button4 = new Button();
             btnStockHistory = new Button();
+            btnStockOut = new Button();
             btnStockIn = new Button();
             btnDashboard = new Button();
             label1 = new Label();
@@ -40,8 +40,8 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(6, 38, 75);
-            panel1.Controls.Add(button4);
             panel1.Controls.Add(btnStockHistory);
+            panel1.Controls.Add(btnStockOut);
             panel1.Controls.Add(btnStockIn);
             panel1.Controls.Add(btnDashboard);
             panel1.Controls.Add(label1);
@@ -53,21 +53,6 @@
             panel1.Size = new Size(240, 681);
             panel1.TabIndex = 1;
             // 
-            // button4
-            // 
-            button4.FlatAppearance.BorderSize = 0;
-            button4.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Font = new Font("Franklin Gothic Medium", 11.25F, FontStyle.Bold);
-            button4.ForeColor = Color.WhiteSmoke;
-            button4.Location = new Point(3, 276);
-            button4.Name = "button4";
-            button4.Size = new Size(237, 34);
-            button4.TabIndex = 5;
-            button4.Text = "Stock History";
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += btnStockHistory_Click;
-            // 
             // btnStockHistory
             // 
             btnStockHistory.FlatAppearance.BorderSize = 0;
@@ -75,13 +60,28 @@
             btnStockHistory.FlatStyle = FlatStyle.Flat;
             btnStockHistory.Font = new Font("Franklin Gothic Medium", 11.25F, FontStyle.Bold);
             btnStockHistory.ForeColor = Color.WhiteSmoke;
-            btnStockHistory.Location = new Point(3, 236);
+            btnStockHistory.Location = new Point(3, 276);
             btnStockHistory.Name = "btnStockHistory";
             btnStockHistory.Size = new Size(237, 34);
-            btnStockHistory.TabIndex = 4;
-            btnStockHistory.Text = "Stock Out";
+            btnStockHistory.TabIndex = 5;
+            btnStockHistory.Text = "Stock History";
             btnStockHistory.UseVisualStyleBackColor = true;
-            btnStockHistory.Click += btnStockOut_Click;
+            btnStockHistory.Click += btnStockHistory_Click;
+            //
+            // btnStockOut
+            //
+            btnStockOut.FlatAppearance.BorderSize = 0;
+            btnStockOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnStockOut.FlatStyle = FlatStyle.Flat;
+            btnStockOut.Font = new Font("Franklin Gothic Medium", 11.25F, FontStyle.Bold);
+            btnStockOut.ForeColor = Color.WhiteSmoke;
+            btnStockOut.Location = new Point(3, 236);
+            btnStockOut.Name = "btnStockOut";
+            btnStockOut.Size = new Size(237, 34);
+            btnStockOut.TabIndex = 4;
+            btnStockOut.Text = "Stock Out";
+            btnStockOut.UseVisualStyleBackColor = true;
+            btnStockOut.Click += btnStockOut_Click;
             // 
             // btnStockIn
             // 
@@ -152,8 +152,8 @@
         #endregion
 
         private Panel panel1;
-        private Button button4;
         private Button btnStockHistory;
+        private Button btnStockOut;
         private Button btnStockIn;
         private Button btnDashboard;
         private Label label1;

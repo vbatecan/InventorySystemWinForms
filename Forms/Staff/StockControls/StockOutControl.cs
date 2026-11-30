@@ -37,9 +37,6 @@ namespace InventorySystem.Forms.Staff {
         private void LoadComboBox()
         {
             var products = _productService.All();
-            cmbStockOutProducts.DataSource = null;
-            cmbStockOutProducts.DisplayMember = "ProductName";
-            cmbStockOutProducts.ValueMember = "ProductId";
             cmbStockOutProducts.DataSource = products;
             cmbStockOutProducts.SelectedIndex = -1;
         }

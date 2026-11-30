@@ -44,6 +44,16 @@
             ProdCategory = new ComboBox();
             Category = new Label();
             dgvTransactionLedger = new DataGridView();
+            colMovementId = new DataGridViewTextBoxColumn();
+            colCreatedAt = new DataGridViewTextBoxColumn();
+            colProductName = new DataGridViewTextBoxColumn();
+            colCategoryName = new DataGridViewTextBoxColumn();
+            colMovementType = new DataGridViewTextBoxColumn();
+            colQuantity = new DataGridViewTextBoxColumn();
+            colLocation = new DataGridViewTextBoxColumn();
+            colReference = new DataGridViewTextBoxColumn();
+            colRemarks = new DataGridViewTextBoxColumn();
+            colCreatedBy = new DataGridViewTextBoxColumn();
             panel2 = new Panel();
             panel3 = new Panel();
             label6 = new Label();
@@ -132,10 +142,12 @@
             // cbxCreatedBy
             // 
             cbxCreatedBy.FormattingEnabled = true;
+            cbxCreatedBy.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxCreatedBy.Location = new Point(156, 72);
             cbxCreatedBy.Name = "cbxCreatedBy";
             cbxCreatedBy.Size = new Size(211, 23);
             cbxCreatedBy.TabIndex = 18;
+            cbxCreatedBy.SelectedIndexChanged += FilterChanged;
             // 
             // btnSearch
             // 
@@ -188,6 +200,8 @@
             Movement.Name = "Movement";
             Movement.Size = new Size(223, 23);
             Movement.TabIndex = 5;
+            Movement.Items.AddRange(new object[] { "All Types", "In", "Out", "AdjustIn", "AdjustOut" });
+            Movement.SelectedIndexChanged += FilterChanged;
             // 
             // ProductSearch
             // 
@@ -198,7 +212,7 @@
             ProductSearch.PlaceholderText = "Enter product name...";
             ProductSearch.Size = new Size(211, 23);
             ProductSearch.TabIndex = 9;
-            ProductSearch.TextChanged += ProductSearch_TextChanged;
+            ProductSearch.TextChanged += FilterChanged;
             // 
             // MovementType
             // 
@@ -233,6 +247,7 @@
             ProdCategory.Name = "ProdCategory";
             ProdCategory.Size = new Size(223, 23);
             ProdCategory.TabIndex = 7;
+            ProdCategory.SelectedIndexChanged += FilterChanged;
             // 
             // Category
             // 
@@ -249,14 +264,78 @@
             // 
             dgvTransactionLedger.AllowUserToAddRows = false;
             dgvTransactionLedger.AllowUserToDeleteRows = false;
+            dgvTransactionLedger.AutoGenerateColumns = false;
             dgvTransactionLedger.BackgroundColor = Color.White;
             dgvTransactionLedger.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTransactionLedger.EnableHeadersVisualStyles = false;
+            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvTransactionLedger.DefaultCellStyle.SelectionBackColor = Color.FromArgb(65, 145, 225);
+            dgvTransactionLedger.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvTransactionLedger.RowHeadersVisible = false;
+            dgvTransactionLedger.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTransactionLedger.MultiSelect = false;
+            dgvTransactionLedger.Columns.AddRange(new DataGridViewColumn[] { colMovementId, colCreatedAt, colProductName, colCategoryName, colMovementType, colQuantity, colLocation, colReference, colRemarks, colCreatedBy });
             dgvTransactionLedger.GridColor = Color.FromArgb(215, 226, 242);
             dgvTransactionLedger.Location = new Point(0, 50);
             dgvTransactionLedger.Name = "dgvTransactionLedger";
             dgvTransactionLedger.ReadOnly = true;
             dgvTransactionLedger.Size = new Size(988, 324);
             dgvTransactionLedger.TabIndex = 5;
+
+            colMovementId.Name = "colMovementId";
+            colMovementId.HeaderText = "ID";
+            colMovementId.DataPropertyName = "MovementId";
+            colMovementId.Width = 55;
+
+            colCreatedAt.Name = "colCreatedAt";
+            colCreatedAt.HeaderText = "Date / Time";
+            colCreatedAt.DataPropertyName = "CreatedAt";
+            colCreatedAt.Width = 135;
+            colCreatedAt.DefaultCellStyle.Format = "yyyy-MM-dd HH:mm";
+
+            colProductName.Name = "colProductName";
+            colProductName.HeaderText = "Product Name";
+            colProductName.DataPropertyName = "ProductName";
+            colProductName.Width = 175;
+
+            colCategoryName.Name = "colCategoryName";
+            colCategoryName.HeaderText = "Category";
+            colCategoryName.DataPropertyName = "CategoryName";
+            colCategoryName.Width = 110;
+
+            colMovementType.Name = "colMovementType";
+            colMovementType.HeaderText = "Type";
+            colMovementType.DataPropertyName = "MovementType";
+            colMovementType.Width = 80;
+
+            colQuantity.Name = "colQuantity";
+            colQuantity.HeaderText = "Quantity";
+            colQuantity.DataPropertyName = "Quantity";
+            colQuantity.Width = 80;
+            colQuantity.DefaultCellStyle.Format = "0.###";
+            colQuantity.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            colLocation.Name = "colLocation";
+            colLocation.HeaderText = "Location";
+            colLocation.DataPropertyName = "StorageLocation";
+            colLocation.Width = 95;
+
+            colReference.Name = "colReference";
+            colReference.HeaderText = "Reference No";
+            colReference.DataPropertyName = "ReferenceNo";
+            colReference.Width = 110;
+
+            colRemarks.Name = "colRemarks";
+            colRemarks.HeaderText = "Remarks";
+            colRemarks.DataPropertyName = "Remarks";
+            colRemarks.Width = 130;
+
+            colCreatedBy.Name = "colCreatedBy";
+            colCreatedBy.HeaderText = "Created By";
+            colCreatedBy.DataPropertyName = "CreatedBy";
+            colCreatedBy.Width = 110;
             // 
             // panel2
             // 
@@ -297,6 +376,7 @@
             Controls.Add(pnlPageHeader);
             Controls.Add(label1);
             Name = "StockHistoryControl";
+            Dock = DockStyle.Fill;
             Size = new Size(1024, 681);
             Load += StockHistoryControl_Load;
             pnlPageHeader.ResumeLayout(false);
@@ -327,6 +407,16 @@
         private Label Category;
         private Label label2;
         private DataGridView dgvTransactionLedger;
+        private DataGridViewTextBoxColumn colMovementId;
+        private DataGridViewTextBoxColumn colCreatedAt;
+        private DataGridViewTextBoxColumn colProductName;
+        private DataGridViewTextBoxColumn colCategoryName;
+        private DataGridViewTextBoxColumn colMovementType;
+        private DataGridViewTextBoxColumn colQuantity;
+        private DataGridViewTextBoxColumn colLocation;
+        private DataGridViewTextBoxColumn colReference;
+        private DataGridViewTextBoxColumn colRemarks;
+        private DataGridViewTextBoxColumn colCreatedBy;
         private Panel panel2;
         private Panel panel3;
         private Button btnSearch;

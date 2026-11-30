@@ -400,6 +400,7 @@
             Controls.Add(TotAvailProd);
             Controls.Add(pnlPageHeader);
             Name = "StaffDashboardControl";
+            Dock = DockStyle.Fill;
             Size = new Size(1024, 681);
             Load += DashboardControl_Load;
             pnlPageHeader.ResumeLayout(false);

@@ -44,9 +44,6 @@ namespace InventorySystem.Forms.Staff
         private void ImportProductsToProductSelection() {
             try {
                 List<Product> products = _productService.All();
-                cmbProducts.DataSource = null;
-                cmbProducts.DisplayMember = "ProductName";
-                cmbProducts.ValueMember = "ProductId";
                 cmbProducts.DataSource = products;
                 cmbProducts.SelectedIndex = -1;
             } catch (Exception ex) {

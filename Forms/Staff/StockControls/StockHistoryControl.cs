@@ -5,7 +5,6 @@ using InventorySystem.Services;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace InventorySystem.Forms.Staff
@@ -22,9 +21,6 @@ namespace InventorySystem.Forms.Staff
 
         public StockHistoryControl() {
             InitializeComponent();
-            ProdCategory.SelectedIndexChanged += (s, e) => { _currentPage = 0; ApplyFilters(); };
-            Movement.SelectedIndexChanged += (s, e) => { _currentPage = 0; ApplyFilters(); };
-            cbxCreatedBy.SelectedIndexChanged += (s, e) => { _currentPage = 0; ApplyFilters(); };
         }
 
         private class ComboItem
@@ -44,104 +40,11 @@ namespace InventorySystem.Forms.Staff
             }
         }
 
-        private void SetupLedgerColumns()
-        {
-            dgvTransactionLedger.AutoGenerateColumns = false;
-            dgvTransactionLedger.Columns.Clear();
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "MovementId",
-                HeaderText = "ID",
-                DataPropertyName = "MovementId",
-                Width = 55
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "CreatedAt",
-                HeaderText = "Date / Time",
-                DataPropertyName = "CreatedAt",
-                Width = 135,
-                DefaultCellStyle = new DataGridViewCellStyle { Format = "yyyy-MM-dd HH:mm" }
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "ProductName",
-                HeaderText = "Product Name",
-                DataPropertyName = "ProductName",
-                Width = 175
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "CategoryName",
-                HeaderText = "Category",
-                DataPropertyName = "CategoryName",
-                Width = 110
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "MovementType",
-                HeaderText = "Type",
-                DataPropertyName = "MovementType",
-                Width = 80
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "Quantity",
-                HeaderText = "Quantity",
-                DataPropertyName = "Quantity",
-                Width = 80,
-                DefaultCellStyle = new DataGridViewCellStyle {
-                    Format = "0.###",
-                    Alignment = DataGridViewContentAlignment.MiddleRight
-                }
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "StorageLocation",
-                HeaderText = "Location",
-                DataPropertyName = "StorageLocation",
-                Width = 95
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "ReferenceNo",
-                HeaderText = "Reference No",
-                DataPropertyName = "ReferenceNo",
-                Width = 110
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "Remarks",
-                HeaderText = "Remarks",
-                DataPropertyName = "Remarks",
-                Width = 130
-            });
-
-            dgvTransactionLedger.Columns.Add(new DataGridViewTextBoxColumn {
-                Name = "CreatedBy",
-                HeaderText = "Created By",
-                DataPropertyName = "CreatedBy",
-                Width = 110
-            });
-
-            // Styling matching project theme
-            dgvTransactionLedger.EnableHeadersVisualStyles = false;
-            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvTransactionLedger.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dgvTransactionLedger.DefaultCellStyle.SelectionBackColor = Color.FromArgb(65, 145, 225);
-            dgvTransactionLedger.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvTransactionLedger.RowHeadersVisible = false;
-            dgvTransactionLedger.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTransactionLedger.MultiSelect = false;
-        }
-
         private void LoadFilterOptions()
         {
             _isLoadingFilters = true;
 
             try {
-                // Category filter
                 ProdCategory.Items.Clear();
                 ProdCategory.Items.Add(new ComboItem("All Categories", 0));
                 List<Category> categories = _categoryService.All();
@@ -150,22 +53,16 @@ namespace InventorySystem.Forms.Staff
                 }
                 ProdCategory.SelectedIndex = 0;
 
-                // Movement Type filter
-                Movement.Items.Clear();
-                Movement.Items.Add("All Types");
-                Movement.Items.Add("In");
-                Movement.Items.Add("Out");
-                Movement.Items.Add("AdjustIn");
-                Movement.Items.Add("AdjustOut");
                 Movement.SelectedIndex = 0;
 
-                // Creator filter
-                cbxCreatedBy.DropDownStyle = ComboBoxStyle.DropDownList;
                 cbxCreatedBy.Items.Clear();
                 cbxCreatedBy.Items.Add(new ComboItem("All Users", 0));
                 List<User> users = _userService.All();
                 for (int i = 0; i < users.Count; i++) {
-                    string displayName = !string.IsNullOrWhiteSpace(users[i].FullName) ? users[i].FullName : users[i].Username;
+                    string displayName = users[i].FullName;
+                    if (string.IsNullOrWhiteSpace(displayName)) {
+                        displayName = users[i].Username;
+                    }
                     cbxCreatedBy.Items.Add(new ComboItem(displayName, users[i].UserId));
                 }
                 cbxCreatedBy.SelectedIndex = 0;
@@ -224,22 +121,23 @@ namespace InventorySystem.Forms.Staff
         }
 
         private void btnStockOutClear_Click(object sender, EventArgs e) {
+            _isLoadingFilters = true;
             ProductSearch.Clear();
             if (ProdCategory.Items.Count > 0) ProdCategory.SelectedIndex = 0;
             if (Movement.Items.Count > 0) Movement.SelectedIndex = 0;
             if (cbxCreatedBy.Items.Count > 0) cbxCreatedBy.SelectedIndex = 0;
+            _isLoadingFilters = false;
 
             _currentPage = 0;
             ApplyFilters();
         }
 
         private void StockHistoryControl_Load(object sender, EventArgs e) {
-            SetupLedgerColumns();
             LoadFilterOptions();
             ApplyFilters();
         }
 
-        private void ProductSearch_TextChanged(object sender, EventArgs e) {
+        private void FilterChanged(object sender, EventArgs e) {
             _currentPage = 0;
             ApplyFilters();
         }

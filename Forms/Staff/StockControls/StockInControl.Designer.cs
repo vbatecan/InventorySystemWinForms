@@ -181,6 +181,8 @@
             cmbProducts.FormattingEnabled = true;
             cmbProducts.Location = new Point(134, 100);
             cmbProducts.Name = "cmbProducts";
+            cmbProducts.DisplayMember = "ProductName";
+            cmbProducts.ValueMember = "ProductId";
             cmbProducts.Size = new Size(199, 23);
             cmbProducts.TabIndex = 9;
             // 
@@ -372,6 +374,7 @@
             Controls.Add(panel1);
             Controls.Add(pnlPageHeader);
             Name = "StockInControl";
+            Dock = DockStyle.Fill;
             Size = new Size(1024, 681);
             Load += StockInControl_Load;
             pnlPageHeader.ResumeLayout(false);

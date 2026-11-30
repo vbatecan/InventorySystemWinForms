@@ -277,6 +277,8 @@
             cmbStockOutProducts.FormattingEnabled = true;
             cmbStockOutProducts.Location = new Point(134, 90);
             cmbStockOutProducts.Name = "cmbStockOutProducts";
+            cmbStockOutProducts.DisplayMember = "ProductName";
+            cmbStockOutProducts.ValueMember = "ProductId";
             cmbStockOutProducts.Size = new Size(199, 23);
             cmbStockOutProducts.TabIndex = 9;
             // 
@@ -381,6 +383,7 @@
             Controls.Add(panel1);
             Controls.Add(pnlPageHeader);
             Name = "StockOutControl";
+            Dock = DockStyle.Fill;
             Size = new Size(1024, 681);
             Load += StockOutControl_Load;
             pnlPageHeader.ResumeLayout(false);
