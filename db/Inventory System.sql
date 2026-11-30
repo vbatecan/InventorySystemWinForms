@@ -3,7 +3,7 @@ CREATE TABLE Users (
   Username varchar(50) UNIQUE NOT NULL,
   Password varchar(255) NOT NULL,
   FullName varchar(120) NOT NULL,
-  UserRole ENUM ('Admin', 'Staff') NOT NULL DEFAULT 'Staff',
+  UserRole ENUM ('Admin', 'Staff', 'Manager') NOT NULL DEFAULT 'Staff',
   IsActive boolean NOT NULL DEFAULT true,
   CreatedAt datetime NOT NULL DEFAULT (CURRENT_TIMESTAMP)
 );
