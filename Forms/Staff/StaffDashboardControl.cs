@@ -37,21 +37,12 @@ namespace InventorySystem.Forms.Staff {
                         movement.ProductId,
                         movement.MovementType.ToString(),
                         movement.Quantity,
-                        movement.StorageLocation,
-                        movement.ReferenceNo
+                        movement.StorageLocation ?? "",
+                        movement.ReferenceNo ?? "",
+                        movement.CreatedBy?.ToString() ?? ""
                     );
                 }
             );
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
 
         private void DashboardControl_Load(object sender, EventArgs e)
@@ -79,8 +70,9 @@ namespace InventorySystem.Forms.Staff {
                         movement.ProductId,
                         movement.MovementType.ToString(),
                         movement.Quantity,
-                        movement.StorageLocation,
-                        movement.ReferenceNo
+                        movement.StorageLocation ?? "",
+                        movement.ReferenceNo ?? "",
+                        movement.CreatedBy?.ToString() ?? ""
                     );
                 }
             );

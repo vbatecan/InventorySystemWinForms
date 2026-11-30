@@ -35,9 +35,9 @@ namespace InventorySystem.Forms.Staff
                     m.ProductId,
                     m.MovementType.ToString(),
                     m.Quantity,
-                    m.StorageLocation,
-                    m.ReferenceNo,
-                    m.Remarks);
+                    m.StorageLocation ?? "",
+                    m.ReferenceNo ?? "",
+                    m.Remarks ?? "");
             }
         }
 

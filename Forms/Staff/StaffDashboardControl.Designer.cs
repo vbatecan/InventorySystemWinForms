@@ -1,48 +1,60 @@
-﻿namespace InventorySystem.Forms.Staff
-{
-    partial class StaffDashboardControl
-    {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+namespace InventorySystem.Forms.Staff {
+    partial class StaffDashboardControl {
+        private TableLayoutPanel pageLayout;
+        private Panel pnlPageHeader;
+        private Label StaffPageTitle;
+        private Label lblPageDescription;
+        private TableLayoutPanel metricsLayout;
+        private Panel pnlMetric1;
+        private Label lblProductsTitle;
+        private Label lblTotalProducts;
+        private Panel pnlMetric2;
+        private Label lblLowStockTitle;
+        private Label lblLowStock;
+        private Panel pnlMetric3;
+        private Label lblMovementsTitle;
+        private Label lblTransactions;
+        private Panel pnlFilters;
+        private TableLayoutPanel filterLayout;
+        private Label lblSearch;
+        private TextBox txtSearch;
+        private FlowLayoutPanel filterActions;
+        private Button btnRefresh;
+        private Button btnSearch;
+        private DataGridView dgvTransactions;
+        private DataGridViewTextBoxColumn ProductID;
+        private DataGridViewTextBoxColumn MovementType;
+        private DataGridViewTextBoxColumn Quantity;
+        private DataGridViewTextBoxColumn StorageLocation;
+        private DataGridViewTextBoxColumn ReferenceNo;
+        private DataGridViewTextBoxColumn CreatedBy;
+        private Panel pnlTransactions;
+        private Panel pnlTransactionsHeader;
+        private Label lblTransactionsHeader;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        private void InitializeComponent()
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent() {
+            pageLayout = new TableLayoutPanel();
             pnlPageHeader = new Panel();
-            picPageIcon = new PictureBox();
-            lblPageDescription = new Label();
             StaffPageTitle = new Label();
-            TotAvailProd = new Panel();
+            lblPageDescription = new Label();
+            metricsLayout = new TableLayoutPanel();
+            pnlMetric1 = new Panel();
+            lblProductsTitle = new Label();
             lblTotalProducts = new Label();
-            TotAvailProdHeader = new Panel();
-            LblTotAvailProd = new Label();
-            LowStockProd = new Panel();
-            LowStockProdHeader = new Panel();
-            LSPLbl = new Label();
+            pnlMetric2 = new Panel();
+            lblLowStockTitle = new Label();
             lblLowStock = new Label();
-            RecentTransaction = new Panel();
+            pnlMetric3 = new Panel();
+            lblMovementsTitle = new Label();
             lblTransactions = new Label();
-            TransactLbl = new Label();
-            RecentTransactionHeader = new Panel();
+            pnlFilters = new Panel();
+            filterLayout = new TableLayoutPanel();
+            lblSearch = new Label();
+            txtSearch = new TextBox();
+            filterActions = new FlowLayoutPanel();
+            btnRefresh = new Button();
+            btnSearch = new Button();
             dgvTransactions = new DataGridView();
             ProductID = new DataGridViewTextBoxColumn();
             MovementType = new DataGridViewTextBoxColumn();
@@ -50,413 +62,330 @@
             StorageLocation = new DataGridViewTextBoxColumn();
             ReferenceNo = new DataGridViewTextBoxColumn();
             CreatedBy = new DataGridViewTextBoxColumn();
-            panel1 = new Panel();
-            panel2 = new Panel();
-            label2 = new Label();
-            pnlFilters = new Panel();
-            txtSearch = new TextBox();
-            lblSearch = new Label();
-            btnRefresh = new Button();
-            btnSearch = new Button();
-            pnlPageHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picPageIcon).BeginInit();
-            TotAvailProd.SuspendLayout();
-            TotAvailProdHeader.SuspendLayout();
-            LowStockProd.SuspendLayout();
-            LowStockProdHeader.SuspendLayout();
-            RecentTransaction.SuspendLayout();
-            RecentTransactionHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvTransactions).BeginInit();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            pnlFilters.SuspendLayout();
+            pnlTransactions = new Panel();
+            pnlTransactionsHeader = new Panel();
+            lblTransactionsHeader = new Label();
+
             SuspendLayout();
-            // 
-            // pnlPageHeader
-            // 
-            pnlPageHeader.BackColor = Color.FromArgb(245, 248, 253);
-            pnlPageHeader.BorderStyle = BorderStyle.Fixed3D;
-            pnlPageHeader.Controls.Add(picPageIcon);
-            pnlPageHeader.Controls.Add(lblPageDescription);
-            pnlPageHeader.Controls.Add(StaffPageTitle);
-            pnlPageHeader.Location = new Point(20, 10);
+            pageLayout.SuspendLayout();
+            pnlPageHeader.SuspendLayout();
+            metricsLayout.SuspendLayout();
+            pnlMetric1.SuspendLayout();
+            pnlMetric2.SuspendLayout();
+            pnlMetric3.SuspendLayout();
+            pnlFilters.SuspendLayout();
+            filterLayout.SuspendLayout();
+            filterActions.SuspendLayout();
+            pnlTransactions.SuspendLayout();
+            pnlTransactionsHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize) dgvTransactions).BeginInit();
+
+            pageLayout.Name = "pageLayout";
+            pageLayout.ColumnCount = 1;
+            pageLayout.RowCount = 4;
+            pageLayout.Margin = new Padding(0);
+            pageLayout.Dock = DockStyle.Fill;
+
             pnlPageHeader.Name = "pnlPageHeader";
-            pnlPageHeader.Size = new Size(988, 83);
-            pnlPageHeader.TabIndex = 1;
-            // 
-            // picPageIcon
-            // 
-            picPageIcon.BackColor = Color.Transparent;
-            picPageIcon.Location = new Point(10, 13);
-            picPageIcon.Name = "picPageIcon";
-            picPageIcon.Size = new Size(64, 50);
-            picPageIcon.SizeMode = PictureBoxSizeMode.Zoom;
-            picPageIcon.TabIndex = 2;
-            picPageIcon.TabStop = false;
-            // 
-            // lblPageDescription
-            // 
-            lblPageDescription.BackColor = Color.Transparent;
-            lblPageDescription.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblPageDescription.ForeColor = Color.FromArgb(20, 45, 85);
-            lblPageDescription.Location = new Point(88, 48);
-            lblPageDescription.Name = "lblPageDescription";
-            lblPageDescription.Size = new Size(600, 22);
-            lblPageDescription.TabIndex = 1;
-            lblPageDescription.Text = "Monitor stock availability, track stock changes, and recent transactions";
-            lblPageDescription.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // StaffPageTitle
-            // 
-            StaffPageTitle.BackColor = Color.Transparent;
-            StaffPageTitle.Font = new Font("Franklin Gothic Medium", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            StaffPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
-            StaffPageTitle.Location = new Point(88, 13);
+            pnlPageHeader.Dock = DockStyle.Fill;
+            pnlPageHeader.Margin = new Padding(0, 0, 0, 14);
+            pnlPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+
             StaffPageTitle.Name = "StaffPageTitle";
-            StaffPageTitle.Size = new Size(370, 32);
-            StaffPageTitle.TabIndex = 1;
-            StaffPageTitle.Text = "Staff Dashboard";
-            StaffPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // TotAvailProd
-            // 
-            TotAvailProd.BackColor = Color.White;
-            TotAvailProd.BorderStyle = BorderStyle.FixedSingle;
-            TotAvailProd.Controls.Add(lblTotalProducts);
-            TotAvailProd.Controls.Add(TotAvailProdHeader);
-            TotAvailProd.Location = new Point(20, 127);
-            TotAvailProd.Name = "TotAvailProd";
-            TotAvailProd.Size = new Size(270, 97);
-            TotAvailProd.TabIndex = 2;
-            // 
-            // lblTotalProducts
-            // 
-            lblTotalProducts.AutoSize = true;
-            lblTotalProducts.Font = new Font("Franklin Gothic Medium", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalProducts.Location = new Point(102, 51);
+            StaffPageTitle.Text = "Dashboard";
+            StaffPageTitle.AutoSize = true;
+            StaffPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            StaffPageTitle.Location = new Point(10, 10);
+            StaffPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            lblPageDescription.Name = "lblPageDescription";
+            lblPageDescription.Text = "Review stock levels and recent movements.";
+            lblPageDescription.AutoSize = true;
+            lblPageDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblPageDescription.Location = new Point(11, 48);
+            lblPageDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+
+            metricsLayout.Name = "metricsLayout";
+            metricsLayout.ColumnCount = 3;
+            metricsLayout.RowCount = 1;
+            metricsLayout.Margin = new Padding(0, 0, 0, 14);
+            metricsLayout.Dock = DockStyle.Fill;
+
+            pnlMetric1.Name = "pnlMetric1";
+            pnlMetric1.Dock = DockStyle.Fill;
+            pnlMetric1.Margin = new Padding(0, 0, 12, 0);
+            pnlMetric1.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric1.BorderStyle = BorderStyle.FixedSingle;
+
+            lblProductsTitle.Name = "lblProductsTitle";
+            lblProductsTitle.Text = "Total Products";
+            lblProductsTitle.AutoSize = true;
+            lblProductsTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblProductsTitle.Location = new Point(14, 10);
+            lblProductsTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblTotalProducts.Name = "lblTotalProducts";
-            lblTotalProducts.Size = new Size(58, 30);
-            lblTotalProducts.TabIndex = 1;
-            lblTotalProducts.Text = "251";
-            // 
-            // TotAvailProdHeader
-            // 
-            TotAvailProdHeader.BackColor = Color.FromArgb(6, 38, 75);
-            TotAvailProdHeader.Controls.Add(LblTotAvailProd);
-            TotAvailProdHeader.Location = new Point(0, 0);
-            TotAvailProdHeader.Name = "TotAvailProdHeader";
-            TotAvailProdHeader.Size = new Size(270, 36);
-            TotAvailProdHeader.TabIndex = 5;
-            // 
-            // LblTotAvailProd
-            // 
-            LblTotAvailProd.AutoSize = true;
-            LblTotAvailProd.Font = new Font("Franklin Gothic Medium", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            LblTotAvailProd.ForeColor = Color.White;
-            LblTotAvailProd.Location = new Point(35, 7);
-            LblTotAvailProd.Name = "LblTotAvailProd";
-            LblTotAvailProd.Size = new Size(200, 21);
-            LblTotAvailProd.TabIndex = 0;
-            LblTotAvailProd.Text = "Total Available Products";
-            // 
-            // LowStockProd
-            // 
-            LowStockProd.BackColor = Color.White;
-            LowStockProd.BorderStyle = BorderStyle.FixedSingle;
-            LowStockProd.Controls.Add(LowStockProdHeader);
-            LowStockProd.Controls.Add(lblLowStock);
-            LowStockProd.Location = new Point(382, 127);
-            LowStockProd.Name = "LowStockProd";
-            LowStockProd.Size = new Size(270, 97);
-            LowStockProd.TabIndex = 3;
-            // 
-            // LowStockProdHeader
-            // 
-            LowStockProdHeader.BackColor = Color.FromArgb(6, 38, 75);
-            LowStockProdHeader.Controls.Add(LSPLbl);
-            LowStockProdHeader.Location = new Point(0, 0);
-            LowStockProdHeader.Name = "LowStockProdHeader";
-            LowStockProdHeader.Size = new Size(270, 36);
-            LowStockProdHeader.TabIndex = 6;
-            // 
-            // LSPLbl
-            // 
-            LSPLbl.AutoSize = true;
-            LSPLbl.Font = new Font("Franklin Gothic Medium", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            LSPLbl.ForeColor = Color.White;
-            LSPLbl.Location = new Point(59, 7);
-            LSPLbl.Name = "LSPLbl";
-            LSPLbl.Size = new Size(161, 21);
-            LSPLbl.TabIndex = 2;
-            LSPLbl.Text = "Low Stock Products";
-            // 
-            // lblLowStock
-            // 
-            lblLowStock.AutoSize = true;
-            lblLowStock.Font = new Font("Franklin Gothic Medium", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblLowStock.Location = new Point(116, 51);
+            lblTotalProducts.Text = "0";
+            lblTotalProducts.AutoSize = true;
+            lblTotalProducts.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalProducts.Location = new Point(13, 32);
+            lblTotalProducts.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            pnlMetric2.Name = "pnlMetric2";
+            pnlMetric2.Dock = DockStyle.Fill;
+            pnlMetric2.Margin = new Padding(0, 0, 12, 0);
+            pnlMetric2.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric2.BorderStyle = BorderStyle.FixedSingle;
+
+            lblLowStockTitle.Name = "lblLowStockTitle";
+            lblLowStockTitle.Text = "Low Stock";
+            lblLowStockTitle.AutoSize = true;
+            lblLowStockTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblLowStockTitle.Location = new Point(14, 10);
+            lblLowStockTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblLowStock.Name = "lblLowStock";
-            lblLowStock.Size = new Size(43, 30);
-            lblLowStock.TabIndex = 2;
-            lblLowStock.Text = "18";
-            // 
-            // RecentTransaction
-            // 
-            RecentTransaction.BackColor = Color.White;
-            RecentTransaction.BorderStyle = BorderStyle.FixedSingle;
-            RecentTransaction.Controls.Add(lblTransactions);
-            RecentTransaction.Location = new Point(738, 127);
-            RecentTransaction.Name = "RecentTransaction";
-            RecentTransaction.Size = new Size(270, 97);
-            RecentTransaction.TabIndex = 4;
-            // 
-            // lblTransactions
-            // 
-            lblTransactions.AutoSize = true;
-            lblTransactions.Font = new Font("Franklin Gothic Medium", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTransactions.Location = new Point(114, 51);
+            lblLowStock.Text = "0";
+            lblLowStock.AutoSize = true;
+            lblLowStock.ForeColor = Color.FromArgb(10, 39, 93);
+            lblLowStock.Location = new Point(13, 32);
+            lblLowStock.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            pnlMetric3.Name = "pnlMetric3";
+            pnlMetric3.Dock = DockStyle.Fill;
+            pnlMetric3.Margin = new Padding(0, 0, 0, 0);
+            pnlMetric3.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric3.BorderStyle = BorderStyle.FixedSingle;
+
+            lblMovementsTitle.Name = "lblMovementsTitle";
+            lblMovementsTitle.Text = "Transactions Today";
+            lblMovementsTitle.AutoSize = true;
+            lblMovementsTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblMovementsTitle.Location = new Point(14, 10);
+            lblMovementsTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblTransactions.Name = "lblTransactions";
-            lblTransactions.Size = new Size(43, 30);
-            lblTransactions.TabIndex = 3;
-            lblTransactions.Text = "18";
-            // 
-            // TransactLbl
-            // 
-            TransactLbl.AutoSize = true;
-            TransactLbl.Font = new Font("Franklin Gothic Medium", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            TransactLbl.ForeColor = Color.White;
-            TransactLbl.Location = new Point(54, 7);
-            TransactLbl.Name = "TransactLbl";
-            TransactLbl.Size = new Size(172, 21);
-            TransactLbl.TabIndex = 3;
-            TransactLbl.Text = "Today's Transactions";
-            // 
-            // RecentTransactionHeader
-            // 
-            RecentTransactionHeader.BackColor = Color.FromArgb(6, 38, 75);
-            RecentTransactionHeader.Controls.Add(TransactLbl);
-            RecentTransactionHeader.Location = new Point(738, 127);
-            RecentTransactionHeader.Name = "RecentTransactionHeader";
-            RecentTransactionHeader.Size = new Size(270, 36);
-            RecentTransactionHeader.TabIndex = 7;
-            // 
-            // dgvTransactions
-            // 
-            dgvTransactions.AllowUserToAddRows = false;
-            dgvTransactions.AllowUserToDeleteRows = false;
-            dgvTransactions.BackgroundColor = Color.White;
-            dgvTransactions.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dgvTransactions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTransactions.Columns.AddRange(new DataGridViewColumn[] { ProductID, MovementType, Quantity, StorageLocation, ReferenceNo, CreatedBy });
-            dgvTransactions.GridColor = Color.FromArgb(215, 226, 242);
-            dgvTransactions.Location = new Point(0, 37);
-            dgvTransactions.Name = "dgvTransactions";
-            dgvTransactions.ReadOnly = true;
-            dgvTransactions.RowHeadersVisible = false;
-            dgvTransactions.Size = new Size(988, 254);
-            dgvTransactions.TabIndex = 8;
-            dgvTransactions.CellContentClick += dataGridView1_CellContentClick;
-            // 
-            // ProductID
-            // 
-            ProductID.HeaderText = "Product ID";
-            ProductID.Name = "ProductID";
-            ProductID.ReadOnly = true;
-            // 
-            // MovementType
-            // 
-            MovementType.HeaderText = "Movement Type";
-            MovementType.Name = "MovementType";
-            MovementType.ReadOnly = true;
-            // 
-            // Quantity
-            // 
-            Quantity.HeaderText = "Quantity";
-            Quantity.Name = "Quantity";
-            Quantity.ReadOnly = true;
-            // 
-            // StorageLocation
-            // 
-            StorageLocation.HeaderText = "Location";
-            StorageLocation.Name = "StorageLocation";
-            StorageLocation.ReadOnly = true;
-            // 
-            // ReferenceNo
-            // 
-            ReferenceNo.HeaderText = "Reference";
-            ReferenceNo.Name = "ReferenceNo";
-            ReferenceNo.ReadOnly = true;
-            // 
-            // CreatedBy
-            // 
-            CreatedBy.HeaderText = "Created By";
-            CreatedBy.Name = "CreatedBy";
-            CreatedBy.ReadOnly = true;
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(dgvTransactions);
-            panel1.Location = new Point(20, 327);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(988, 291);
-            panel1.TabIndex = 6;
-            // 
-            // panel2
-            // 
-            panel2.BackColor = Color.FromArgb(6, 38, 75);
-            panel2.Controls.Add(label2);
-            panel2.Location = new Point(20, 327);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(988, 38);
-            panel2.TabIndex = 9;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Franklin Gothic Medium", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.White;
-            label2.Location = new Point(35, 7);
-            label2.Name = "label2";
-            label2.Size = new Size(167, 21);
-            label2.TabIndex = 1;
-            label2.Text = "Recent Transactions";
-            // 
-            // pnlFilters
-            // 
-            pnlFilters.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlFilters.BackColor = Color.White;
-            pnlFilters.BorderStyle = BorderStyle.FixedSingle;
-            pnlFilters.Controls.Add(btnRefresh);
-            pnlFilters.Controls.Add(txtSearch);
-            pnlFilters.Controls.Add(lblSearch);
-            pnlFilters.Controls.Add(btnSearch);
-            pnlFilters.Location = new Point(21, 264);
-            pnlFilters.Margin = new Padding(0);
+            lblTransactions.Text = "0";
+            lblTransactions.AutoSize = true;
+            lblTransactions.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTransactions.Location = new Point(13, 32);
+            lblTransactions.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
             pnlFilters.Name = "pnlFilters";
-            pnlFilters.Padding = new Padding(8, 5, 8, 5);
-            pnlFilters.Size = new Size(988, 57);
-            pnlFilters.TabIndex = 10;
-            // 
-            // txtSearch
-            // 
-            txtSearch.ForeColor = Color.FromArgb(30, 45, 70);
-            txtSearch.Location = new Point(110, 15);
-            txtSearch.MaxLength = 100;
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Enter product name...";
-            txtSearch.Size = new Size(555, 23);
-            txtSearch.TabIndex = 2;
-            // 
-            // lblSearch
-            // 
-            lblSearch.BackColor = Color.Transparent;
-            lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSearch.Location = new Point(10, 14);
+            pnlFilters.Dock = DockStyle.Fill;
+            pnlFilters.Margin = new Padding(0, 0, 0, 14);
+            pnlFilters.Padding = new Padding(12, 7, 12, 7);
+            pnlFilters.BorderStyle = BorderStyle.FixedSingle;
+            pnlFilters.BackColor = Color.FromArgb(220, 233, 252);
+
+            filterLayout.Name = "filterLayout";
+            filterLayout.ColumnCount = 2;
+            filterLayout.RowCount = 2;
+            filterLayout.Margin = new Padding(0);
+            filterLayout.Dock = DockStyle.Fill;
+
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(105, 23);
-            lblSearch.TabIndex = 2;
-            lblSearch.Text = "Search Product:";
-            lblSearch.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(10, 48, 104);
-            btnRefresh.Cursor = Cursors.Hand;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(825, 9);
+            lblSearch.Text = "Search movements";
+            lblSearch.AutoSize = true;
+            lblSearch.ForeColor = Color.FromArgb(10, 30, 70);
+            lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSearch.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+            lblSearch.Margin = new Padding(3, 0, 0, 1);
+
+            txtSearch.Name = "txtSearch";
+            txtSearch.ForeColor = Color.FromArgb(10, 30, 70);
+            txtSearch.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtSearch.Margin = new Padding(4, 3, 10, 2);
+            txtSearch.Dock = DockStyle.Fill;
+            txtSearch.PlaceholderText = "Reference or remarks";
+
+            filterActions.Name = "filterActions";
+            filterActions.Dock = DockStyle.Fill;
+            filterActions.Margin = new Padding(0);
+            filterActions.FlowDirection = FlowDirection.RightToLeft;
+            filterActions.WrapContents = false;
+            filterActions.Padding = new Padding(0, 1, 0, 0);
+
             btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(150, 34);
-            btnRefresh.TabIndex = 2;
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Cursor = Cursors.Hand;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearch.Location = new Point(671, 8);
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.FlatAppearance.BorderSize = 1;
+            btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            btnRefresh.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnRefresh.BackColor = Color.White;
+            btnRefresh.ForeColor = Color.FromArgb(15, 75, 145);
+            btnRefresh.Cursor = Cursors.Hand;
+            btnRefresh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnRefresh.Size = new Size(110, 31);
+            btnRefresh.Margin = new Padding(8, 2, 0, 2);
+
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(148, 34);
-            btnSearch.TabIndex = 2;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnSearch.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnSearch.BackColor = Color.FromArgb(15, 75, 145);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Cursor = Cursors.Hand;
+            btnSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnSearch.Size = new Size(105, 31);
+            btnSearch.Margin = new Padding(8, 2, 0, 2);
+
+            dgvTransactions.Name = "dgvTransactions";
+            dgvTransactions.AllowUserToAddRows = false;
+            dgvTransactions.AllowUserToDeleteRows = false;
+            dgvTransactions.AllowUserToResizeRows = false;
+            dgvTransactions.AutoGenerateColumns = false;
+            dgvTransactions.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTransactions.BackgroundColor = Color.White;
+            dgvTransactions.GridColor = Color.FromArgb(215, 226, 242);
+            dgvTransactions.BorderStyle = BorderStyle.None;
+            dgvTransactions.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvTransactions.ColumnHeadersHeight = 36;
+            dgvTransactions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTransactions.EnableHeadersVisualStyles = false;
+            dgvTransactions.MultiSelect = false;
+            dgvTransactions.ReadOnly = true;
+            dgvTransactions.RowHeadersVisible = false;
+            dgvTransactions.RowTemplate.Height = 30;
+            dgvTransactions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTransactions.Dock = DockStyle.Fill;
+            dgvTransactions.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvTransactions.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvTransactions.DefaultCellStyle.BackColor = Color.White;
+            dgvTransactions.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvTransactions.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvTransactions.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvTransactions.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
+
+            ProductID.Name = "ProductID";
+            ProductID.HeaderText = "Product ID";
+            ProductID.FillWeight = 88F;
+            ProductID.MinimumWidth = 54;
+            ProductID.ReadOnly = true;
+
+            MovementType.Name = "MovementType";
+            MovementType.HeaderText = "Type";
+            MovementType.FillWeight = 95F;
+            MovementType.MinimumWidth = 54;
+            MovementType.ReadOnly = true;
+
+            Quantity.Name = "Quantity";
+            Quantity.HeaderText = "Quantity";
+            Quantity.FillWeight = 88F;
+            Quantity.MinimumWidth = 54;
+            Quantity.ReadOnly = true;
+            Quantity.DefaultCellStyle.Format = "0.###";
+            Quantity.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            StorageLocation.Name = "StorageLocation";
+            StorageLocation.HeaderText = "Location";
+            StorageLocation.FillWeight = 130F;
+            StorageLocation.MinimumWidth = 54;
+            StorageLocation.ReadOnly = true;
+
+            ReferenceNo.Name = "ReferenceNo";
+            ReferenceNo.HeaderText = "Reference";
+            ReferenceNo.FillWeight = 145F;
+            ReferenceNo.MinimumWidth = 54;
+            ReferenceNo.ReadOnly = true;
+
+            CreatedBy.Name = "CreatedBy";
+            CreatedBy.HeaderText = "Creator ID";
+            CreatedBy.FillWeight = 94F;
+            CreatedBy.MinimumWidth = 54;
+            CreatedBy.ReadOnly = true;
+
+            pnlTransactions.Name = "pnlTransactions";
+            pnlTransactions.Dock = DockStyle.Fill;
+            pnlTransactions.Margin = new Padding(0);
+            pnlTransactions.BackColor = Color.White;
+            pnlTransactions.BorderStyle = BorderStyle.FixedSingle;
+
+            pnlTransactionsHeader.Name = "pnlTransactionsHeader";
+            pnlTransactionsHeader.Dock = DockStyle.Top;
+            pnlTransactionsHeader.Height = 40;
+            pnlTransactionsHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblTransactionsHeader.Name = "lblTransactionsHeader";
+            lblTransactionsHeader.Text = "Recent Transactions";
+            lblTransactionsHeader.AutoSize = true;
+            lblTransactionsHeader.ForeColor = Color.White;
+            lblTransactionsHeader.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblTransactionsHeader.Location = new Point(12, 8);
+
+            pageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 89F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 101F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 81F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlPageHeader.Controls.Add(StaffPageTitle);
+            pnlPageHeader.Controls.Add(lblPageDescription);
+            pageLayout.Controls.Add(pnlPageHeader, 0, 0);
+            Controls.Add(pageLayout);
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.333333333333336F));
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.333333333333336F));
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.333333333333336F));
+            metricsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlMetric1.Controls.Add(lblProductsTitle);
+            pnlMetric1.Controls.Add(lblTotalProducts);
+            metricsLayout.Controls.Add(pnlMetric1, 0, 0);
+            pnlMetric2.Controls.Add(lblLowStockTitle);
+            pnlMetric2.Controls.Add(lblLowStock);
+            metricsLayout.Controls.Add(pnlMetric2, 1, 0);
+            pnlMetric3.Controls.Add(lblMovementsTitle);
+            pnlMetric3.Controls.Add(lblTransactions);
+            metricsLayout.Controls.Add(pnlMetric3, 2, 0);
+            pageLayout.Controls.Add(metricsLayout, 0, 1);
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 236F));
+            filterLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 19F));
+            filterLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            pnlFilters.Controls.Add(filterLayout);
+            filterLayout.Controls.Add(lblSearch, 0, 0);
+            filterLayout.Controls.Add(txtSearch, 0, 1);
+            btnRefresh.Click += btnRefresh_Click;
+            filterActions.Controls.Add(btnRefresh);
             btnSearch.Click += btnSearch_Click;
-            // 
-            // StaffDashboardControl
-            // 
+            filterActions.Controls.Add(btnSearch);
+            filterLayout.Controls.Add(filterActions, 1, 1);
+            pageLayout.Controls.Add(pnlFilters, 0, 2);
+            dgvTransactions.Columns.AddRange(new DataGridViewColumn[] { ProductID, MovementType, Quantity, StorageLocation, ReferenceNo, CreatedBy });
+            pnlTransactionsHeader.Controls.Add(lblTransactionsHeader);
+            pnlTransactions.Controls.Add(dgvTransactions);
+            pnlTransactions.Controls.Add(pnlTransactionsHeader);
+            pageLayout.Controls.Add(pnlTransactions, 0, 3);
+
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 248, 253);
-            Controls.Add(pnlFilters);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            Controls.Add(RecentTransactionHeader);
-            Controls.Add(RecentTransaction);
-            Controls.Add(LowStockProd);
-            Controls.Add(TotAvailProd);
-            Controls.Add(pnlPageHeader);
-            Name = "StaffDashboardControl";
             Dock = DockStyle.Fill;
-            Size = new Size(1024, 681);
+            Padding = new Padding(12, 14, 12, 12);
+            MinimumSize = new Size(820, 555);
+            Size = new Size(1004, 636);
+            Name = "StaffDashboardControl";
             Load += DashboardControl_Load;
-            pnlPageHeader.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)picPageIcon).EndInit();
-            TotAvailProd.ResumeLayout(false);
-            TotAvailProd.PerformLayout();
-            TotAvailProdHeader.ResumeLayout(false);
-            TotAvailProdHeader.PerformLayout();
-            LowStockProd.ResumeLayout(false);
-            LowStockProd.PerformLayout();
-            LowStockProdHeader.ResumeLayout(false);
-            LowStockProdHeader.PerformLayout();
-            RecentTransaction.ResumeLayout(false);
-            RecentTransaction.PerformLayout();
-            RecentTransactionHeader.ResumeLayout(false);
-            RecentTransactionHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvTransactions).EndInit();
-            panel1.ResumeLayout(false);
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize) dgvTransactions).EndInit();
+            pnlTransactionsHeader.ResumeLayout(false);
+            pnlTransactions.ResumeLayout(false);
+            filterActions.ResumeLayout(false);
+            filterLayout.ResumeLayout(false);
             pnlFilters.ResumeLayout(false);
-            pnlFilters.PerformLayout();
+            pnlMetric3.ResumeLayout(false);
+            pnlMetric2.ResumeLayout(false);
+            pnlMetric1.ResumeLayout(false);
+            metricsLayout.ResumeLayout(false);
+            pnlPageHeader.ResumeLayout(false);
+            pageLayout.ResumeLayout(false);
             ResumeLayout(false);
         }
-
-        #endregion
-        private Panel pnlPageHeader;
-        private PictureBox picPageIcon;
-        private Label lblPageDescription;
-        private Label StaffPageTitle;
-        private Panel TotAvailProd;
-        private Panel LowStockProd;
-        private Panel RecentTransaction;
-        private Label lblTotalProducts;
-        private Label LblTotAvailProd;
-        private Label lblLowStock;
-        private Label LSPLbl;
-        private Label TransactLbl;
-        private Label lblTransactions;
-        private Panel TotAvailProdHeader;
-        private Panel LowStockProdHeader;
-        private Panel RecentTransactionHeader;
-        private DataGridView dgvTransactions;
-        private Panel panel1;
-        private Panel panel2;
-        private Label label2;
-        private Panel pnlFilters;
-        private Button btnRefresh;
-        private Button btnSearch;
-        private TextBox txtSearch;
-        private Label lblSearch;
-        private DataGridViewTextBoxColumn ProductID;
-        private DataGridViewTextBoxColumn MovementType;
-        private DataGridViewTextBoxColumn Quantity;
-        private DataGridViewTextBoxColumn StorageLocation;
-        private DataGridViewTextBoxColumn ReferenceNo;
-        private DataGridViewTextBoxColumn CreatedBy;
     }
 }
