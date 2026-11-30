@@ -51,7 +51,7 @@ namespace InventorySystem.Forms.Admin
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Size = new Size(135, 21);
             lblDialogTitle.TabIndex = 0;
-            lblDialogTitle.Text = "Category Details";
+            lblDialogTitle.Text = "Add Category";
             // 
             // lblCategoryName
             // 
@@ -160,7 +160,7 @@ namespace InventorySystem.Forms.Admin
             MinimizeBox = false;
             Name = "CategoryEditDialog";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Category";
+            Text = "Add Category";
             pnlDialogHeader.ResumeLayout(false);
             pnlDialogHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();

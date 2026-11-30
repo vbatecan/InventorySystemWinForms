@@ -76,6 +76,12 @@ namespace InventorySystem.Forms.Admin
             lblRecentUsers = new Label();
             btnViewAllUsers = new Button();
             dgvRecentUsers = new DataGridView();
+            colRecentUserId = new DataGridViewTextBoxColumn();
+            colRecentUsername = new DataGridViewTextBoxColumn();
+            colRecentUserFullName = new DataGridViewTextBoxColumn();
+            colRecentUserRole = new DataGridViewTextBoxColumn();
+            colRecentUserActive = new DataGridViewCheckBoxColumn();
+            colRecentUserCreatedAt = new DataGridViewTextBoxColumn();
 
             // Users View
             pnlUsersView = new Panel();
@@ -95,6 +101,12 @@ namespace InventorySystem.Forms.Admin
             btnEditUser = new Button();
             btnToggleUserStatus = new Button();
             dgvUsers = new DataGridView();
+            colUserId = new DataGridViewTextBoxColumn();
+            colUsername = new DataGridViewTextBoxColumn();
+            colUserFullName = new DataGridViewTextBoxColumn();
+            colUserRole = new DataGridViewTextBoxColumn();
+            colUserActive = new DataGridViewCheckBoxColumn();
+            colUserCreatedAt = new DataGridViewTextBoxColumn();
 
             // Categories View
             pnlCategoriesView = new Panel();
@@ -114,6 +126,11 @@ namespace InventorySystem.Forms.Admin
             btnToggleCategoryStatus = new Button();
             btnDeleteCategory = new Button();
             dgvCategories = new DataGridView();
+            colCategoryId = new DataGridViewTextBoxColumn();
+            colCategoryName = new DataGridViewTextBoxColumn();
+            colCategoryDescription = new DataGridViewTextBoxColumn();
+            colCategoryActive = new DataGridViewCheckBoxColumn();
+            colCategoryProductCount = new DataGridViewTextBoxColumn();
 
             // Units View
             pnlUnitsView = new Panel();
@@ -131,6 +148,11 @@ namespace InventorySystem.Forms.Admin
             btnEditUnit = new Button();
             btnDeleteUnit = new Button();
             dgvUnits = new DataGridView();
+            colUnitId = new DataGridViewTextBoxColumn();
+            colUnitName = new DataGridViewTextBoxColumn();
+            colUnitSymbol = new DataGridViewTextBoxColumn();
+            colAllowsFraction = new DataGridViewCheckBoxColumn();
+            colUnitProductCount = new DataGridViewTextBoxColumn();
 
             pnlHeader.SuspendLayout();
             pnlSideBar.SuspendLayout();
@@ -803,6 +825,29 @@ namespace InventorySystem.Forms.Admin
             dgvRecentUsers.Location = new Point(0, 44);
             dgvRecentUsers.MultiSelect = false;
             dgvRecentUsers.Name = "dgvRecentUsers";
+            dgvRecentUsers.AutoGenerateColumns = false;
+            dgvRecentUsers.Columns.AddRange(new DataGridViewColumn[] { colRecentUserId, colRecentUsername, colRecentUserFullName, colRecentUserRole, colRecentUserActive, colRecentUserCreatedAt });
+            colRecentUserId.Name = "colRecentUserId";
+            colRecentUserId.DataPropertyName = "UserId";
+            colRecentUserId.HeaderText = "User ID";
+            colRecentUserId.Width = 70;
+            colRecentUsername.Name = "colRecentUsername";
+            colRecentUsername.DataPropertyName = "Username";
+            colRecentUsername.HeaderText = "Username";
+            colRecentUserFullName.Name = "colRecentUserFullName";
+            colRecentUserFullName.DataPropertyName = "FullName";
+            colRecentUserFullName.HeaderText = "Full Name";
+            colRecentUserRole.Name = "colRecentUserRole";
+            colRecentUserRole.DataPropertyName = "UserRole";
+            colRecentUserRole.HeaderText = "Role";
+            colRecentUserRole.Width = 90;
+            colRecentUserActive.Name = "colRecentUserActive";
+            colRecentUserActive.DataPropertyName = "IsActive";
+            colRecentUserActive.HeaderText = "Active";
+            colRecentUserActive.Width = 70;
+            colRecentUserCreatedAt.Name = "colRecentUserCreatedAt";
+            colRecentUserCreatedAt.DataPropertyName = "CreatedAt";
+            colRecentUserCreatedAt.HeaderText = "Created At";
             dgvRecentUsers.ReadOnly = true;
             dgvRecentUsers.RowHeadersVisible = false;
             dgvRecentUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -901,6 +946,7 @@ namespace InventorySystem.Forms.Admin
             cbxRoleFilter.Name = "cbxRoleFilter";
             cbxRoleFilter.Size = new Size(120, 23);
             cbxRoleFilter.TabIndex = 2;
+            cbxRoleFilter.SelectedIndex = 0;
             cbxRoleFilter.SelectedIndexChanged += cbxRoleFilter_SelectedIndexChanged;
             // 
             // cbxStatusFilter
@@ -913,6 +959,7 @@ namespace InventorySystem.Forms.Admin
             cbxStatusFilter.Name = "cbxStatusFilter";
             cbxStatusFilter.Size = new Size(115, 23);
             cbxStatusFilter.TabIndex = 3;
+            cbxStatusFilter.SelectedIndex = 0;
             cbxStatusFilter.SelectedIndexChanged += cbxStatusFilter_SelectedIndexChanged;
             // 
             // btnSearchUser
@@ -1044,6 +1091,29 @@ namespace InventorySystem.Forms.Admin
             dgvUsers.Location = new Point(0, 44);
             dgvUsers.MultiSelect = false;
             dgvUsers.Name = "dgvUsers";
+            dgvUsers.AutoGenerateColumns = false;
+            dgvUsers.Columns.AddRange(new DataGridViewColumn[] { colUserId, colUsername, colUserFullName, colUserRole, colUserActive, colUserCreatedAt });
+            colUserId.Name = "colUserId";
+            colUserId.DataPropertyName = "UserId";
+            colUserId.HeaderText = "User ID";
+            colUserId.Width = 70;
+            colUsername.Name = "colUsername";
+            colUsername.DataPropertyName = "Username";
+            colUsername.HeaderText = "Username";
+            colUserFullName.Name = "colUserFullName";
+            colUserFullName.DataPropertyName = "FullName";
+            colUserFullName.HeaderText = "Full Name";
+            colUserRole.Name = "colUserRole";
+            colUserRole.DataPropertyName = "UserRole";
+            colUserRole.HeaderText = "Role";
+            colUserRole.Width = 90;
+            colUserActive.Name = "colUserActive";
+            colUserActive.DataPropertyName = "IsActive";
+            colUserActive.HeaderText = "Active";
+            colUserActive.Width = 70;
+            colUserCreatedAt.Name = "colUserCreatedAt";
+            colUserCreatedAt.DataPropertyName = "CreatedAt";
+            colUserCreatedAt.HeaderText = "Created At";
             dgvUsers.ReadOnly = true;
             dgvUsers.RowHeadersVisible = false;
             dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -1141,6 +1211,7 @@ namespace InventorySystem.Forms.Admin
             cbxCategoryStatusFilter.Name = "cbxCategoryStatusFilter";
             cbxCategoryStatusFilter.Size = new Size(120, 23);
             cbxCategoryStatusFilter.TabIndex = 2;
+            cbxCategoryStatusFilter.SelectedIndex = 0;
             cbxCategoryStatusFilter.SelectedIndexChanged += cbxCategoryStatusFilter_SelectedIndexChanged;
             // 
             // btnSearchCategory
@@ -1289,6 +1360,26 @@ namespace InventorySystem.Forms.Admin
             dgvCategories.Location = new Point(0, 44);
             dgvCategories.MultiSelect = false;
             dgvCategories.Name = "dgvCategories";
+            dgvCategories.AutoGenerateColumns = false;
+            dgvCategories.Columns.AddRange(new DataGridViewColumn[] { colCategoryId, colCategoryName, colCategoryDescription, colCategoryActive, colCategoryProductCount });
+            colCategoryId.Name = "colCategoryId";
+            colCategoryId.DataPropertyName = "CategoryId";
+            colCategoryId.HeaderText = "Category ID";
+            colCategoryId.Width = 90;
+            colCategoryName.Name = "colCategoryName";
+            colCategoryName.DataPropertyName = "CategoryName";
+            colCategoryName.HeaderText = "Category Name";
+            colCategoryDescription.Name = "colCategoryDescription";
+            colCategoryDescription.DataPropertyName = "Description";
+            colCategoryDescription.HeaderText = "Description";
+            colCategoryActive.Name = "colCategoryActive";
+            colCategoryActive.DataPropertyName = "IsActive";
+            colCategoryActive.HeaderText = "Active";
+            colCategoryActive.Width = 70;
+            colCategoryProductCount.Name = "colCategoryProductCount";
+            colCategoryProductCount.DataPropertyName = "ProductCount";
+            colCategoryProductCount.HeaderText = "Products Count";
+            colCategoryProductCount.Width = 110;
             dgvCategories.ReadOnly = true;
             dgvCategories.RowHeadersVisible = false;
             dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -1504,6 +1595,27 @@ namespace InventorySystem.Forms.Admin
             dgvUnits.Location = new Point(0, 44);
             dgvUnits.MultiSelect = false;
             dgvUnits.Name = "dgvUnits";
+            dgvUnits.AutoGenerateColumns = false;
+            dgvUnits.Columns.AddRange(new DataGridViewColumn[] { colUnitId, colUnitName, colUnitSymbol, colAllowsFraction, colUnitProductCount });
+            colUnitId.Name = "colUnitId";
+            colUnitId.DataPropertyName = "UnitId";
+            colUnitId.HeaderText = "Unit ID";
+            colUnitId.Width = 80;
+            colUnitName.Name = "colUnitName";
+            colUnitName.DataPropertyName = "UnitName";
+            colUnitName.HeaderText = "Unit Name";
+            colUnitSymbol.Name = "colUnitSymbol";
+            colUnitSymbol.DataPropertyName = "UnitSymbol";
+            colUnitSymbol.HeaderText = "Symbol";
+            colUnitSymbol.Width = 100;
+            colAllowsFraction.Name = "colAllowsFraction";
+            colAllowsFraction.DataPropertyName = "AllowsFraction";
+            colAllowsFraction.HeaderText = "Allows Fraction";
+            colAllowsFraction.Width = 120;
+            colUnitProductCount.Name = "colUnitProductCount";
+            colUnitProductCount.DataPropertyName = "ProductCount";
+            colUnitProductCount.HeaderText = "Products Count";
+            colUnitProductCount.Width = 110;
             dgvUnits.ReadOnly = true;
             dgvUnits.RowHeadersVisible = false;
             dgvUnits.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -1691,5 +1803,27 @@ namespace InventorySystem.Forms.Admin
         private Button btnEditUnit;
         private Button btnDeleteUnit;
         private DataGridView dgvUnits;
+        private DataGridViewTextBoxColumn colRecentUserId;
+        private DataGridViewTextBoxColumn colRecentUsername;
+        private DataGridViewTextBoxColumn colRecentUserFullName;
+        private DataGridViewTextBoxColumn colRecentUserRole;
+        private DataGridViewCheckBoxColumn colRecentUserActive;
+        private DataGridViewTextBoxColumn colRecentUserCreatedAt;
+        private DataGridViewTextBoxColumn colUserId;
+        private DataGridViewTextBoxColumn colUsername;
+        private DataGridViewTextBoxColumn colUserFullName;
+        private DataGridViewTextBoxColumn colUserRole;
+        private DataGridViewCheckBoxColumn colUserActive;
+        private DataGridViewTextBoxColumn colUserCreatedAt;
+        private DataGridViewTextBoxColumn colCategoryId;
+        private DataGridViewTextBoxColumn colCategoryName;
+        private DataGridViewTextBoxColumn colCategoryDescription;
+        private DataGridViewCheckBoxColumn colCategoryActive;
+        private DataGridViewTextBoxColumn colCategoryProductCount;
+        private DataGridViewTextBoxColumn colUnitId;
+        private DataGridViewTextBoxColumn colUnitName;
+        private DataGridViewTextBoxColumn colUnitSymbol;
+        private DataGridViewCheckBoxColumn colAllowsFraction;
+        private DataGridViewTextBoxColumn colUnitProductCount;
     }
 }

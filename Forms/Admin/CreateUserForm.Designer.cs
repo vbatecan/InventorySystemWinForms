@@ -164,6 +164,7 @@ namespace InventorySystem.Forms.Admin
             cbxUserRole.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxUserRole.FormattingEnabled = true;
             cbxUserRole.Items.AddRange(new object[] { "Manager", "Staff", "Admin" });
+            cbxUserRole.SelectedIndex = 1;
             cbxUserRole.Location = new Point(20, 194);
             cbxUserRole.Name = "cbxUserRole";
             cbxUserRole.Size = new Size(156, 23);
@@ -186,6 +187,7 @@ namespace InventorySystem.Forms.Admin
             cbxActive.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxActive.FormattingEnabled = true;
             cbxActive.Items.AddRange(new object[] { "True", "False" });
+            cbxActive.SelectedIndex = 0;
             cbxActive.Location = new Point(192, 194);
             cbxActive.Name = "cbxActive";
             cbxActive.Size = new Size(156, 23);

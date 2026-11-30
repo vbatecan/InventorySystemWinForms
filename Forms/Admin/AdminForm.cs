@@ -14,18 +14,18 @@ namespace InventorySystem.Forms.Admin
         private UserService userService = new UserService();
         private CategoryService categoryService = new CategoryService();
         private UnitsService unitsService = new UnitsService();
+        private readonly Color activeNavColor;
+        private readonly Color inactiveNavColor;
 
         public AdminForm()
         {
             InitializeComponent();
+            activeNavColor = btnNavDashboard.BackColor;
+            inactiveNavColor = btnNavUsers.BackColor;
         }
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
-            cbxRoleFilter.SelectedIndex = 0;
-            cbxStatusFilter.SelectedIndex = 0;
-            cbxCategoryStatusFilter.SelectedIndex = 0;
-
             ShowView(pnlDashboardView, btnNavDashboard);
             LoadDashboard();
             LoadUsers();
@@ -40,14 +40,14 @@ namespace InventorySystem.Forms.Admin
             pnlCategoriesView.Visible = false;
             pnlUnitsView.Visible = false;
 
-            btnNavDashboard.BackColor = Color.FromArgb(6, 38, 75);
-            btnNavUsers.BackColor = Color.FromArgb(6, 38, 75);
-            btnNavCategories.BackColor = Color.FromArgb(6, 38, 75);
-            btnNavUnits.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavDashboard.BackColor = inactiveNavColor;
+            btnNavUsers.BackColor = inactiveNavColor;
+            btnNavCategories.BackColor = inactiveNavColor;
+            btnNavUnits.BackColor = inactiveNavColor;
 
             activePanel.Visible = true;
             activePanel.BringToFront();
-            activeButton.BackColor = Color.FromArgb(15, 75, 145);
+            activeButton.BackColor = activeNavColor;
         }
 
         private void btnNavDashboard_Click(object sender, EventArgs e)
@@ -162,34 +162,6 @@ namespace InventorySystem.Forms.Admin
                 }
 
                 dgvRecentUsers.DataSource = recentUsers;
-
-                if (dgvRecentUsers.Columns.Contains("UserId"))
-                {
-                    dgvRecentUsers.Columns["UserId"].HeaderText = "User ID";
-                    dgvRecentUsers.Columns["UserId"].Width = 70;
-                }
-                if (dgvRecentUsers.Columns.Contains("Username"))
-                {
-                    dgvRecentUsers.Columns["Username"].HeaderText = "Username";
-                }
-                if (dgvRecentUsers.Columns.Contains("FullName"))
-                {
-                    dgvRecentUsers.Columns["FullName"].HeaderText = "Full Name";
-                }
-                if (dgvRecentUsers.Columns.Contains("UserRole"))
-                {
-                    dgvRecentUsers.Columns["UserRole"].HeaderText = "Role";
-                    dgvRecentUsers.Columns["UserRole"].Width = 90;
-                }
-                if (dgvRecentUsers.Columns.Contains("IsActive"))
-                {
-                    dgvRecentUsers.Columns["IsActive"].HeaderText = "Active";
-                    dgvRecentUsers.Columns["IsActive"].Width = 70;
-                }
-                if (dgvRecentUsers.Columns.Contains("CreatedAt"))
-                {
-                    dgvRecentUsers.Columns["CreatedAt"].HeaderText = "Created At";
-                }
             }
             catch (Exception ex)
             {
@@ -249,39 +221,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = userService.SearchUsers(search, role, status);
                 dgvUsers.DataSource = table;
-
-                if (dgvUsers.Columns.Contains("UserId"))
-                {
-                    dgvUsers.Columns["UserId"].HeaderText = "User ID";
-                    dgvUsers.Columns["UserId"].Width = 70;
-                }
-
-                if (dgvUsers.Columns.Contains("Username"))
-                {
-                    dgvUsers.Columns["Username"].HeaderText = "Username";
-                }
-
-                if (dgvUsers.Columns.Contains("FullName"))
-                {
-                    dgvUsers.Columns["FullName"].HeaderText = "Full Name";
-                }
-
-                if (dgvUsers.Columns.Contains("UserRole"))
-                {
-                    dgvUsers.Columns["UserRole"].HeaderText = "Role";
-                    dgvUsers.Columns["UserRole"].Width = 90;
-                }
-
-                if (dgvUsers.Columns.Contains("IsActive"))
-                {
-                    dgvUsers.Columns["IsActive"].HeaderText = "Active";
-                    dgvUsers.Columns["IsActive"].Width = 70;
-                }
-
-                if (dgvUsers.Columns.Contains("CreatedAt"))
-                {
-                    dgvUsers.Columns["CreatedAt"].HeaderText = "Created At";
-                }
             }
             catch (Exception ex)
             {
@@ -334,7 +273,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells["UserId"].Value);
+                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells[colUserId.Index].Value);
                 User user = userService.GetById(userId);
 
                 UserEditDialog dialog = new UserEditDialog(user);
@@ -362,10 +301,10 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells["UserId"].Value);
-                string username = dgvUsers.CurrentRow.Cells["Username"].Value.ToString();
-                string role = dgvUsers.CurrentRow.Cells["UserRole"].Value.ToString();
-                bool currentStatus = Convert.ToBoolean(dgvUsers.CurrentRow.Cells["IsActive"].Value);
+                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells[colUserId.Index].Value);
+                string username = dgvUsers.CurrentRow.Cells[colUsername.Index].Value.ToString();
+                string role = dgvUsers.CurrentRow.Cells[colUserRole.Index].Value.ToString();
+                bool currentStatus = Convert.ToBoolean(dgvUsers.CurrentRow.Cells[colUserActive.Index].Value);
 
                 if (currentStatus == true && role == "Admin" && userService.CountActiveAdmins() <= 1)
                 {
@@ -408,34 +347,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = categoryService.SearchCategories(search, status);
                 dgvCategories.DataSource = table;
-
-                if (dgvCategories.Columns.Contains("CategoryId"))
-                {
-                    dgvCategories.Columns["CategoryId"].HeaderText = "Category ID";
-                    dgvCategories.Columns["CategoryId"].Width = 90;
-                }
-
-                if (dgvCategories.Columns.Contains("CategoryName"))
-                {
-                    dgvCategories.Columns["CategoryName"].HeaderText = "Category Name";
-                }
-
-                if (dgvCategories.Columns.Contains("Description"))
-                {
-                    dgvCategories.Columns["Description"].HeaderText = "Description";
-                }
-
-                if (dgvCategories.Columns.Contains("IsActive"))
-                {
-                    dgvCategories.Columns["IsActive"].HeaderText = "Active";
-                    dgvCategories.Columns["IsActive"].Width = 70;
-                }
-
-                if (dgvCategories.Columns.Contains("ProductCount"))
-                {
-                    dgvCategories.Columns["ProductCount"].HeaderText = "Products Count";
-                    dgvCategories.Columns["ProductCount"].Width = 110;
-                }
             }
             catch (Exception ex)
             {
@@ -483,7 +394,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
                 Category category = categoryService.Get(categoryId);
 
                 CategoryEditDialog dialog = new CategoryEditDialog(category);
@@ -511,9 +422,9 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
-                string categoryName = dgvCategories.CurrentRow.Cells["CategoryName"].Value.ToString();
-                bool currentStatus = Convert.ToBoolean(dgvCategories.CurrentRow.Cells["IsActive"].Value);
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
+                string categoryName = dgvCategories.CurrentRow.Cells[colCategoryName.Index].Value.ToString();
+                bool currentStatus = Convert.ToBoolean(dgvCategories.CurrentRow.Cells[colCategoryActive.Index].Value);
 
                 string action = "activate";
                 if (currentStatus == true)
@@ -551,8 +462,8 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
-                string categoryName = dgvCategories.CurrentRow.Cells["CategoryName"].Value.ToString();
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
+                string categoryName = dgvCategories.CurrentRow.Cells[colCategoryName.Index].Value.ToString();
 
                 if (categoryService.HasAssociatedProducts(categoryId))
                 {
@@ -593,35 +504,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = unitsService.SearchUnits(search);
                 dgvUnits.DataSource = table;
-
-                if (dgvUnits.Columns.Contains("UnitId"))
-                {
-                    dgvUnits.Columns["UnitId"].HeaderText = "Unit ID";
-                    dgvUnits.Columns["UnitId"].Width = 80;
-                }
-
-                if (dgvUnits.Columns.Contains("UnitName"))
-                {
-                    dgvUnits.Columns["UnitName"].HeaderText = "Unit Name";
-                }
-
-                if (dgvUnits.Columns.Contains("UnitSymbol"))
-                {
-                    dgvUnits.Columns["UnitSymbol"].HeaderText = "Symbol";
-                    dgvUnits.Columns["UnitSymbol"].Width = 100;
-                }
-
-                if (dgvUnits.Columns.Contains("AllowsFraction"))
-                {
-                    dgvUnits.Columns["AllowsFraction"].HeaderText = "Allows Fraction";
-                    dgvUnits.Columns["AllowsFraction"].Width = 120;
-                }
-
-                if (dgvUnits.Columns.Contains("ProductCount"))
-                {
-                    dgvUnits.Columns["ProductCount"].HeaderText = "Products Count";
-                    dgvUnits.Columns["ProductCount"].Width = 110;
-                }
             }
             catch (Exception ex)
             {
@@ -664,7 +546,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells["UnitId"].Value);
+                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells[colUnitId.Index].Value);
                 Units unit = unitsService.Get(unitId);
 
                 UnitEditDialog dialog = new UnitEditDialog(unit);
@@ -692,8 +574,8 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells["UnitId"].Value);
-                string unitName = dgvUnits.CurrentRow.Cells["UnitName"].Value.ToString();
+                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells[colUnitId.Index].Value);
+                string unitName = dgvUnits.CurrentRow.Cells[colUnitName.Index].Value.ToString();
 
                 if (unitsService.HasAssociatedProducts(unitId))
                 {

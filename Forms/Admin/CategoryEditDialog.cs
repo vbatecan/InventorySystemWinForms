@@ -15,9 +15,6 @@ namespace InventorySystem.Forms.Admin
         public CategoryEditDialog()
         {
             InitializeComponent();
-            Text = "Add Category";
-            lblDialogTitle.Text = "Add Category";
-            chkIsActive.Checked = true;
         }
 
         public CategoryEditDialog(Category category)

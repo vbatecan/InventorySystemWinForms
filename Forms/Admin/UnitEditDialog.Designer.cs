@@ -51,7 +51,7 @@ namespace InventorySystem.Forms.Admin
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Size = new Size(100, 21);
             lblDialogTitle.TabIndex = 0;
-            lblDialogTitle.Text = "Unit Details";
+            lblDialogTitle.Text = "Add Unit";
             // 
             // lblUnitName
             // 
@@ -157,7 +157,7 @@ namespace InventorySystem.Forms.Admin
             MinimizeBox = false;
             Name = "UnitEditDialog";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Unit";
+            Text = "Add Unit";
             pnlDialogHeader.ResumeLayout(false);
             pnlDialogHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();

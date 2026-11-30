@@ -57,7 +57,7 @@ namespace InventorySystem.Forms.Admin
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Size = new Size(102, 21);
             lblDialogTitle.TabIndex = 0;
-            lblDialogTitle.Text = "User Details";
+            lblDialogTitle.Text = "Create User";
             // 
             // lblUsername
             // 
@@ -148,6 +148,8 @@ namespace InventorySystem.Forms.Admin
             // 
             cbxUserRole.BackColor = Color.White;
             cbxUserRole.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxUserRole.Items.AddRange(new object[] { "Admin", "Manager", "Staff" });
+            cbxUserRole.SelectedIndex = 2;
             cbxUserRole.FormattingEnabled = true;
             cbxUserRole.Location = new Point(24, 288);
             cbxUserRole.Name = "cbxUserRole";
@@ -230,7 +232,7 @@ namespace InventorySystem.Forms.Admin
             MinimizeBox = false;
             Name = "UserEditDialog";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "User";
+            Text = "Create User";
             pnlDialogHeader.ResumeLayout(false);
             pnlDialogHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();

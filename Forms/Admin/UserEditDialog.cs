@@ -16,15 +16,6 @@ namespace InventorySystem.Forms.Admin
         public UserEditDialog()
         {
             InitializeComponent();
-            Text = "Create User";
-            lblDialogTitle.Text = "Create User";
-
-            cbxUserRole.Items.Add("Admin");
-            cbxUserRole.Items.Add("Manager");
-            cbxUserRole.Items.Add("Staff");
-            cbxUserRole.SelectedIndex = 2;
-
-            chkIsActive.Checked = true;
         }
 
         public UserEditDialog(User user)
@@ -32,10 +23,6 @@ namespace InventorySystem.Forms.Admin
             InitializeComponent();
             Text = "Edit User";
             lblDialogTitle.Text = "Edit User";
-
-            cbxUserRole.Items.Add("Admin");
-            cbxUserRole.Items.Add("Manager");
-            cbxUserRole.Items.Add("Staff");
 
             editingUser = user;
 

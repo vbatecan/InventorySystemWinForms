@@ -15,8 +15,6 @@ namespace InventorySystem.Forms.Admin
         public UnitEditDialog()
         {
             InitializeComponent();
-            Text = "Add Unit";
-            lblDialogTitle.Text = "Add Unit";
         }
 
         public UnitEditDialog(Units unit)
