@@ -53,7 +53,7 @@ namespace InventorySystem
                         staffForm.Show();
                         break;
                     case UserRole.Manager:
-                        ManagerForm managerForm = new ManagerForm();
+                        ManagerForm managerForm = new ManagerForm(this);
                         managerForm.Show();
                         break;
                     default:
@@ -72,6 +72,12 @@ namespace InventorySystem
         private void txtEmail_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        internal void ShowAfterManagerLogout()
+        {
+            txtPassword.Clear();
+            Show();
         }
     }
 }
