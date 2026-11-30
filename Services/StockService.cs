@@ -57,7 +57,7 @@ namespace InventorySystem.Services {
             }
         }
 
-        public int CountLowStock(int lowStockAlert = 20)
+        public int CountLowStock(int lowStockAlert = InventoryRow.LowStockLevel)
         {
             int count;
             
