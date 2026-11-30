@@ -36,18 +36,18 @@ Use this file to track implementation steps. The two assignments and their share
 
 [Login.cs](../Login.cs), [Forms/Staff/StaffForm.cs](../Forms/Staff/StaffForm.cs), [Forms/Staff/StockControls/StockInControl.cs](../Forms/Staff/StockControls/StockInControl.cs), [Forms/Staff/StockControls/StockOutControl.cs](../Forms/Staff/StockControls/StockOutControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Pass the authenticated user's ID from Login to the staff form and its two stock controls.
-- [ ] Bind both product selectors to product IDs and display the product names.
-- [ ] Pass the selected product ID and user ID into each movement write.
+- [x] Pass the authenticated user's ID from Login to the staff form and its two stock controls.
+- [x] Bind both product selectors to product IDs and display the product names.
+- [x] Pass the selected product ID and user ID into each movement write.
 - [ ] Test with two products that share a name and verify the saved product and creator IDs.
 
 ### Correct the staff dashboard's daily count and refresh
 
 [Forms/Staff/StaffDashboardControl.cs](../Forms/Staff/StaffDashboardControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Change the movement count query to return the number of matching rows.
-- [ ] Use the start of today and the start of tomorrow as the date range.
-- [ ] Clear the existing transaction rows before loading the latest results. Refresh both totals and rows.
+- [x] Change the movement count query to return the number of matching rows.
+- [x] Use the start of today and the start of tomorrow as the date range.
+- [x] Clear the existing transaction rows before loading the latest results. Refresh both totals and rows.
 - [ ] Test records near midnight and repeated use of Refresh.
 
 ### Implement the staff Stock History ledger and filters
