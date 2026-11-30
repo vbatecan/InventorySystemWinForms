@@ -28,12 +28,70 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@productId", productId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return Product.FromReader(reader);
                 }
 
                 throw new EntityNotFoundException($"Product with id {productId} is not found");
             }
+        }
+
+        public Product GetByName(string productName)
+        {
+            using (MySqlConnection conn = Connection.GetConnection()) {
+                MySqlCommand cmd = new MySqlCommand("SELECT * FROM Products WHERE ProductName = @productName", conn);
+                cmd.Parameters.AddWithValue("@productName", productName);
+                MySqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read()) {
+                    return Product.FromReader(reader);
+                }
+                
+                throw new EntityNotFoundException($"Product with name {productName} is not found");
+            }
+        }
+
+        public List<Product> GetAllByProductId(List<int> productIds)
+        {
+            if (productIds == null || productIds.Count == 0) {
+                return new List<Product>();
+            }
+
+            List<long> longIds = new List<long>();
+            for (int i = 0; i < productIds.Count; i++) {
+                longIds.Add(productIds[i]);
+            }
+
+            return GetAllByProductId(longIds);
+        }
+
+        public List<Product> GetAllByProductId(List<long> productIds)
+        {
+            if (productIds == null || productIds.Count == 0) {
+                return new List<Product>();
+            }
+
+            List<Product> products = new();
+            using (MySqlConnection conn = Connection.GetConnection()) {
+                List<string> paramNames = new List<string>();
+                using MySqlCommand cmd = new MySqlCommand();
+                cmd.Connection = conn;
+
+                for (int i = 0; i < productIds.Count; i++) {
+                    string paramName = "@id" + i;
+                    paramNames.Add(paramName);
+                    cmd.Parameters.AddWithValue(paramName, productIds[i]);
+                }
+
+                cmd.CommandText = $"SELECT * FROM Products WHERE ProductId IN ({string.Join(", ", paramNames)})";
+
+                using MySqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read()) {
+                    products.Add(Product.FromReader(reader));
+                }
+            }
+
+            return products;
         }
 
         public void Save(Product product)
@@ -53,7 +111,7 @@ namespace InventorySystem.Services {
                 int result = cmd.ExecuteNonQuery();
 
                 if (result <= 0) {
-                    throw new OperationFailedException("Failed to create product");
+                    throw new InvalidOperationException("Failed to create product");
                 }
             }
         }
@@ -91,6 +149,33 @@ namespace InventorySystem.Services {
                 if (result <= 0) {
                     throw new EntityNotFoundException($"Product with id {productId} is not found");
                 }
+            }
+        }
+
+        public int Count()
+        {
+            MySqlConnection conn = Connection.GetConnection();
+            MySqlCommand cmd = new MySqlCommand("SELECT COUNT(*) FROM Products", conn);
+
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        public bool SkuExists(string sku, long productId)
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand("SELECT COUNT(*) FROM Products WHERE Sku = @sku AND ProductId <> @productId", conn);
+            cmd.Parameters.AddWithValue("@sku", sku);
+            cmd.Parameters.AddWithValue("@productId", productId);
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+
+        public void Deactivate(long productId)
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand("UPDATE Products SET IsActive = 0 WHERE ProductId = @productId", conn);
+            cmd.Parameters.AddWithValue("@productId", productId);
+            if (cmd.ExecuteNonQuery() == 0) {
+                throw new EntityNotFoundException($"Product with id {productId} is not found");
             }
         }
     }

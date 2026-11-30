@@ -38,10 +38,10 @@ namespace InventorySystem.Models {
                 reader.GetInt64("ProductId"),
                 (MovementType) Enum.Parse(typeof(MovementType), reader.GetString("MovementType")),
                 reader.GetDecimal("Quantity"),
-                reader.IsDBNull(reader.GetOrdinal("StorageLocation")) ? null : reader.GetString("StorageLocation"),
-                reader.IsDBNull(reader.GetOrdinal("ReferenceNo")) ? null : reader.GetString("ReferenceNo"),
-                reader.IsDBNull(reader.GetOrdinal("Remarks")) ? null : reader.GetString("Remarks"),
-                reader.IsDBNull(reader.GetOrdinal("CreatedBy")) ? null : reader.GetInt32("CreatedBy"),
+                reader["StorageLocation"] as string,
+                reader["ReferenceNo"] as string,
+                reader["Remarks"] as string,
+                reader["CreatedBy"] as int?,
                 reader.GetDateTime("CreatedAt")
             );
         }

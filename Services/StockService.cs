@@ -30,7 +30,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@movementId", movementId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return StockMovement.FromReader(reader);
                 }
 
@@ -52,9 +52,22 @@ namespace InventorySystem.Services {
                 int result = cmd.ExecuteNonQuery();
 
                 if (result <= 0) {
-                    throw new OperationFailedException("Failed to create stock movement");
+                    throw new InvalidOperationException("Failed to create stock movement");
                 }
             }
+        }
+
+        public int CountLowStock(int lowStockAlert = InventoryRow.LowStockLevel)
+        {
+            int count;
+            
+            using (MySqlConnection conn = Connection.GetConnection()) {
+                MySqlCommand cmd = new("SELECT COUNT(*) FROM Products p WHERE GetCurrentStock(p.ProductId) < @LowStockAlert", conn);
+                cmd.Parameters.AddWithValue("@LowStockAlert", lowStockAlert);
+                count = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+
+            return count;
         }
     }
 }

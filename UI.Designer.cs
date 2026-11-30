@@ -42,7 +42,7 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.FromArgb(120, 17, 17);
+            button1.BackColor = Color.FromArgb(15, 75, 145);
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.White;
@@ -51,7 +51,7 @@
             button1.Name = "button1";
             button1.Size = new Size(91, 33);
             button1.TabIndex = 0;
-            button1.Text = "button1";
+            button1.Text = "Save";
             button1.UseVisualStyleBackColor = false;
             // 
             // label1
@@ -74,16 +74,17 @@
             // 
             // button2
             // 
-            button2.BackColor = Color.FromArgb(120, 69, 17);
+            button2.BackColor = Color.White;
             button2.FlatStyle = FlatStyle.Flat;
             button2.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.White;
+            button2.ForeColor = Color.FromArgb(15, 75, 145);
+            button2.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
             button2.Location = new Point(56, 131);
             button2.Margin = new Padding(3, 2, 3, 2);
             button2.Name = "button2";
             button2.Size = new Size(91, 33);
             button2.TabIndex = 2;
-            button2.Text = "button2";
+            button2.Text = "Cancel";
             button2.UseVisualStyleBackColor = false;
             // 
             // label3
@@ -93,11 +94,11 @@
             label3.Name = "label3";
             label3.Size = new Size(44, 15);
             label3.TabIndex = 5;
-            label3.Text = "Accent";
+            label3.Text = "Selected navigation";
             // 
             // button3
             // 
-            button3.BackColor = Color.FromArgb(120, 17, 69);
+            button3.BackColor = Color.FromArgb(15, 75, 145);
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.White;
@@ -106,7 +107,7 @@
             button3.Name = "button3";
             button3.Size = new Size(91, 33);
             button3.TabIndex = 4;
-            button3.Text = "button3";
+            button3.Text = "Dashboard";
             button3.UseVisualStyleBackColor = false;
             // 
             // label4
@@ -116,11 +117,11 @@
             label4.Name = "label4";
             label4.Size = new Size(46, 15);
             label4.TabIndex = 7;
-            label4.Text = "Neutral";
+            label4.Text = "Default navigation";
             // 
             // button4
             // 
-            button4.BackColor = Color.FromArgb(60, 64, 72);
+            button4.BackColor = Color.FromArgb(6, 38, 75);
             button4.FlatStyle = FlatStyle.Flat;
             button4.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button4.ForeColor = Color.White;
@@ -129,7 +130,7 @@
             button4.Name = "button4";
             button4.Size = new Size(91, 33);
             button4.TabIndex = 6;
-            button4.Text = "button4";
+            button4.Text = "Stock In";
             button4.UseVisualStyleBackColor = false;
             // 
             // label5
@@ -139,11 +140,11 @@
             label5.Name = "label5";
             label5.Size = new Size(45, 15);
             label5.TabIndex = 9;
-            label5.Text = "Danger";
+            label5.Text = "Logout";
             // 
             // button5
             // 
-            button5.BackColor = Color.FromArgb(210, 30, 30);
+            button5.BackColor = Color.FromArgb(173, 39, 50);
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button5.ForeColor = Color.White;
@@ -152,14 +153,15 @@
             button5.Name = "button5";
             button5.Size = new Size(91, 33);
             button5.TabIndex = 8;
-            button5.Text = "button5";
+            button5.Text = "Logout";
             button5.UseVisualStyleBackColor = false;
             // 
             // UI
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(700, 498);
+            BackColor = Color.FromArgb(245, 248, 253);
+            ClientSize = new Size(320, 402);
             Controls.Add(label5);
             Controls.Add(button5);
             Controls.Add(label4);

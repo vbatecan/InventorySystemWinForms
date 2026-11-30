@@ -1,46 +1,105 @@
-using InventorySystem.Exceptions;
+#nullable disable
+
 using InventorySystem.Models;
 using InventorySystem.Models.Enums;
 using InventorySystem.Services;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
-namespace InventorySystem.Forms.Admin {
-    public partial class CreateUserForm : Form {
+namespace InventorySystem.Forms.Admin
+{
+    public partial class CreateUserForm : Form
+    {
+        private UserService userService = new UserService();
 
-        private readonly UserService UserService = new UserService();
-        
-        public CreateUserForm() {
+        public CreateUserForm()
+        {
             InitializeComponent();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            bool isActive = cbxUserRole.Text == "True";
-            
+            errorProvider1.Clear();
+
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Text;
+            string fullName = txtFullName.Text.Trim();
+            string selectedRole = cbxUserRole.Text;
+            string selectedActive = cbxActive.Text;
+
+            if (username == "")
+            {
+                errorProvider1.SetError(txtUsername, "Username is required.");
+                return;
+            }
+
+            if (userService.UsernameExists(username))
+            {
+                errorProvider1.SetError(txtUsername, "Username already exists.");
+                return;
+            }
+
+            if (password == "")
+            {
+                errorProvider1.SetError(txtPassword, "Password is required.");
+                return;
+            }
+
+            if (password.Length < 8)
+            {
+                errorProvider1.SetError(txtPassword, "Password must be at least 8 characters.");
+                return;
+            }
+
+            if (fullName == "")
+            {
+                errorProvider1.SetError(txtFullName, "Full name is required.");
+                return;
+            }
+
+            if (selectedRole == "")
+            {
+                errorProvider1.SetError(cbxUserRole, "Please select a role.");
+                return;
+            }
+
+            UserRole role = UserRole.Staff;
+            if (selectedRole == "Admin")
+            {
+                role = UserRole.Admin;
+            }
+            else if (selectedRole == "Manager")
+            {
+                role = UserRole.Manager;
+            }
+
+            bool isActive = selectedActive == "True";
+
             User userForm = new User(
-                txtUsername.Text,
-                txtPassword.Text,
-                txtFullName.Text,
-                UserRole.Admin,
-                true
+                username,
+                password,
+                fullName,
+                role,
+                isActive
             );
 
-            try {
-                UserService.SaveUser(userForm);
-                MessageBox.Show("User successfully created", "User", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            } catch (FailedCreateUserException) {
-                MessageBox.Show(" Failed to create user", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            try
+            {
+                userService.SaveUser(userForm);
+                MessageBox.Show("User successfully created.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to create user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void btnCancel_Click(object sender, EventArgs e) {
-
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
         }
     }
 }

@@ -67,7 +67,7 @@ namespace InventorySystem.Services
                 int result = cmd.ExecuteNonQuery();
                 if (result <= 0)
                 {
-                    throw new OperationFailedException("Failed to create category");
+                    throw new InvalidOperationException("Failed to create category");
                 }
             }
         }
@@ -111,6 +111,23 @@ namespace InventorySystem.Services
                 {
                     throw new EntityNotFoundException("Category with id " + categoryId + " is not found");
                 }
+            }
+        }
+        
+        public Category GetByName(string categoryName)
+        {
+            using (MySqlConnection conn = Connection.GetConnection())
+            {
+                MySqlCommand cmd = new MySqlCommand("SELECT * FROM Categories WHERE CategoryName = @categoryName", conn);
+                cmd.Parameters.AddWithValue("@categoryName", categoryName);
+                MySqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    return Category.FromReader(reader);
+                }
+
+                throw new EntityNotFoundException("Category with name " + categoryName + " is not found");
             }
         }
 

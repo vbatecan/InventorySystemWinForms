@@ -28,7 +28,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@supplierId", supplierId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return Supplier.FromReader(reader);
                 }
 
@@ -49,7 +49,7 @@ namespace InventorySystem.Services {
                 int result = cmd.ExecuteNonQuery();
 
                 if (result <= 0) {
-                    throw new OperationFailedException("Failed to create supplier");
+                    throw new InvalidOperationException("Failed to create supplier");
                 }
             }
         }

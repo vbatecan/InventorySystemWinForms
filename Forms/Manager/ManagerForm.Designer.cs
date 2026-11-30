@@ -1,674 +1,794 @@
-﻿namespace InventorySystem.Forms.Manager {
+namespace InventorySystem.Forms.Manager {
     partial class ManagerForm {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private Panel pnlHeader;
+        private Label lblHeaderTitle;
+        private Button btnLogout;
+        private Panel pnlSideBar;
+        private Label lblMenuSection;
+        private Button btnNavDashboard;
+        private Button btnNavProducts;
+        private Button btnNavInventory;
+        private Button btnNavReports;
+        private Button btnNavSuppliers;
+        private Button btnNavCategories;
+        private Button btnNavUnits;
+        private Panel pnlContent;
+        private Panel pnlDashboardView;
+        private ManagerDashboard dashboard;
+        private Panel pnlProductsView;
+        private ProductManagement products;
+        private Panel pnlInventoryView;
+        private InventoryMonitoring monitoring;
+        private Panel pnlReportsView;
+        private InventoryReports reports;
+        private Panel pnlSuppliersView;
+        private TableLayoutPanel suppliersLayout;
+        private Panel pnlSuppliersPageHeader;
+        private Label lblSuppliersPageTitle;
+        private Label lblSuppliersDescription;
+        private Panel pnlSuppliersCard;
+        private Panel pnlSuppliersListHeader;
+        private Label lblSuppliersListTitle;
+        private DataGridView dgvSuppliers;
+        private DataGridViewTextBoxColumn colSupplier;
+        private DataGridViewTextBoxColumn colContact;
+        private DataGridViewTextBoxColumn colPhone;
+        private DataGridViewTextBoxColumn colEmail;
+        private DataGridViewTextBoxColumn colAddress;
+        private DataGridViewCheckBoxColumn colSupplierActive;
+        private Panel pnlCategoriesView;
+        private TableLayoutPanel categoriesLayout;
+        private Panel pnlCategoriesPageHeader;
+        private Label lblCategoriesPageTitle;
+        private Label lblCategoriesDescription;
+        private Panel pnlCategoriesCard;
+        private Panel pnlCategoriesListHeader;
+        private Label lblCategoriesListTitle;
+        private DataGridView dgvCategories;
+        private DataGridViewTextBoxColumn colCategory;
+        private DataGridViewTextBoxColumn colDescription;
+        private DataGridViewCheckBoxColumn colCategoryActive;
+        private Panel pnlUnitsView;
+        private TableLayoutPanel unitsLayout;
+        private Panel pnlUnitsPageHeader;
+        private Label lblUnitsPageTitle;
+        private Label lblUnitsDescription;
+        private Panel pnlUnitsCard;
+        private Panel pnlUnitsListHeader;
+        private Label lblUnitsListTitle;
+        private DataGridView dgvUnits;
+        private DataGridViewTextBoxColumn colUnit;
+        private DataGridViewTextBoxColumn colSymbol;
+        private DataGridViewCheckBoxColumn colFractional;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if (disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+        private void InitializeComponent()
+        {
+            pnlHeader = new Panel();
+            lblHeaderTitle = new Label();
+            btnLogout = new Button();
+            pnlSideBar = new Panel();
+            lblMenuSection = new Label();
+            btnNavDashboard = new Button();
+            btnNavProducts = new Button();
+            btnNavInventory = new Button();
+            btnNavReports = new Button();
+            btnNavSuppliers = new Button();
+            btnNavCategories = new Button();
+            btnNavUnits = new Button();
+            pnlContent = new Panel();
+            pnlDashboardView = new Panel();
+            dashboard = new ManagerDashboard();
+            pnlProductsView = new Panel();
+            products = new ProductManagement();
+            pnlInventoryView = new Panel();
+            monitoring = new InventoryMonitoring();
+            pnlReportsView = new Panel();
+            reports = new InventoryReports();
+            pnlSuppliersView = new Panel();
+            suppliersLayout = new TableLayoutPanel();
+            pnlSuppliersPageHeader = new Panel();
+            lblSuppliersPageTitle = new Label();
+            lblSuppliersDescription = new Label();
+            pnlSuppliersCard = new Panel();
+            pnlSuppliersListHeader = new Panel();
+            lblSuppliersListTitle = new Label();
+            dgvSuppliers = new DataGridView();
+            colSupplier = new DataGridViewTextBoxColumn();
+            colContact = new DataGridViewTextBoxColumn();
+            colPhone = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            colAddress = new DataGridViewTextBoxColumn();
+            colSupplierActive = new DataGridViewCheckBoxColumn();
+            pnlCategoriesView = new Panel();
+            categoriesLayout = new TableLayoutPanel();
+            pnlCategoriesPageHeader = new Panel();
+            lblCategoriesPageTitle = new Label();
+            lblCategoriesDescription = new Label();
+            pnlCategoriesCard = new Panel();
+            pnlCategoriesListHeader = new Panel();
+            lblCategoriesListTitle = new Label();
+            dgvCategories = new DataGridView();
+            colCategory = new DataGridViewTextBoxColumn();
+            colDescription = new DataGridViewTextBoxColumn();
+            colCategoryActive = new DataGridViewCheckBoxColumn();
+            pnlUnitsView = new Panel();
+            unitsLayout = new TableLayoutPanel();
+            pnlUnitsPageHeader = new Panel();
+            lblUnitsPageTitle = new Label();
+            lblUnitsDescription = new Label();
+            pnlUnitsCard = new Panel();
+            pnlUnitsListHeader = new Panel();
+            lblUnitsListTitle = new Label();
+            dgvUnits = new DataGridView();
+            colUnit = new DataGridViewTextBoxColumn();
+            colSymbol = new DataGridViewTextBoxColumn();
+            colFractional = new DataGridViewCheckBoxColumn();
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent() {
-            panel1 = new Panel();
-            button1 = new Button();
-            label2 = new Label();
-            label1 = new Label();
-            panel2 = new Panel();
-            tabControl1 = new TabControl();
-            tabDashboard = new TabPage();
-            label3 = new Label();
-            dgvLowStocks = new DataGridView();
-            panel5 = new Panel();
-            panel4 = new Panel();
-            panel3 = new Panel();
-            tabProducts = new TabPage();
-            panel8 = new Panel();
-            label12 = new Label();
-            richTextBox2 = new RichTextBox();
-            label11 = new Label();
-            textBox6 = new TextBox();
-            label10 = new Label();
-            textBox5 = new TextBox();
-            txtIsActive = new TextBox();
-            richTextBox1 = new RichTextBox();
-            label9 = new Label();
-            textBox4 = new TextBox();
-            label8 = new Label();
-            textBox3 = new TextBox();
-            label7 = new Label();
-            textBox2 = new TextBox();
-            label6 = new Label();
-            textBox1 = new TextBox();
-            pictureBox3 = new PictureBox();
-            panel7 = new Panel();
-            cbxStatus = new ComboBox();
-            btnAddProduct = new Button();
-            cbxSuppliers = new ComboBox();
-            cbxCategories = new ComboBox();
-            txtSearch = new TextBox();
-            dgvProducts = new DataGridView();
-            btnDeactivate = new Button();
-            btnEdit = new Button();
-            btnDelete = new Button();
-            panel6 = new Panel();
-            pictureBox1 = new PictureBox();
-            label5 = new Label();
-            label4 = new Label();
-            tabStock = new TabPage();
-            tabSuppliers = new TabPage();
-            tabCategories = new TabPage();
-            tabUnits = new TabPage();
-            tabReports = new TabPage();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            tabControl1.SuspendLayout();
-            tabDashboard.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvLowStocks).BeginInit();
-            tabProducts.SuspendLayout();
-            panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
-            panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.MidnightBlue;
-            panel1.Controls.Add(button1);
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
-            panel1.Dock = DockStyle.Top;
-            panel1.ForeColor = Color.WhiteSmoke;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1264, 52);
-            panel1.TabIndex = 1;
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.DarkRed;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Location = new Point(1185, 9);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 32);
-            button1.TabIndex = 2;
-            button1.Text = "Logout";
-            button1.UseVisualStyleBackColor = false;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(1125, 18);
-            label2.Name = "label2";
-            label2.Size = new Size(54, 15);
-            label2.TabIndex = 1;
-            label2.Text = "Manager";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(12, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(198, 32);
-            label1.TabIndex = 0;
-            label1.Text = "Inventory System";
-            // 
-            // panel2
-            // 
-            panel2.Controls.Add(tabControl1);
-            panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(0, 52);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(1264, 629);
-            panel2.TabIndex = 2;
-            // 
-            // tabControl1
-            // 
-            tabControl1.Controls.Add(tabDashboard);
-            tabControl1.Controls.Add(tabProducts);
-            tabControl1.Controls.Add(tabStock);
-            tabControl1.Controls.Add(tabSuppliers);
-            tabControl1.Controls.Add(tabCategories);
-            tabControl1.Controls.Add(tabUnits);
-            tabControl1.Controls.Add(tabReports);
-            tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            tabControl1.Location = new Point(0, 0);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1264, 629);
-            tabControl1.TabIndex = 0;
-            // 
-            // tabDashboard
-            // 
-            tabDashboard.Controls.Add(label3);
-            tabDashboard.Controls.Add(dgvLowStocks);
-            tabDashboard.Controls.Add(panel5);
-            tabDashboard.Controls.Add(panel4);
-            tabDashboard.Controls.Add(panel3);
-            tabDashboard.Location = new Point(4, 30);
-            tabDashboard.Name = "tabDashboard";
-            tabDashboard.Padding = new Padding(3);
-            tabDashboard.Size = new Size(1256, 595);
-            tabDashboard.TabIndex = 0;
-            tabDashboard.Text = "Dashboard";
-            tabDashboard.UseVisualStyleBackColor = true;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(8, 109);
-            label3.Name = "label3";
-            label3.Size = new Size(145, 21);
-            label3.TabIndex = 4;
-            label3.Text = "Low Stock Products";
-            // 
-            // dgvLowStocks
-            // 
-            dgvLowStocks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLowStocks.Location = new Point(8, 133);
-            dgvLowStocks.Name = "dgvLowStocks";
-            dgvLowStocks.Size = new Size(1245, 465);
-            dgvLowStocks.TabIndex = 3;
-            // 
-            // panel5
-            // 
-            panel5.BackColor = Color.Gainsboro;
-            panel5.Location = new Point(848, 6);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(405, 100);
-            panel5.TabIndex = 2;
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.Gainsboro;
-            panel4.Location = new Point(428, 6);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(414, 100);
-            panel4.TabIndex = 1;
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.Gainsboro;
-            panel3.Location = new Point(8, 6);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(414, 100);
-            panel3.TabIndex = 0;
-            // 
-            // tabProducts
-            // 
-            tabProducts.Controls.Add(panel8);
-            tabProducts.Controls.Add(panel7);
-            tabProducts.Controls.Add(panel6);
-            tabProducts.Location = new Point(4, 30);
-            tabProducts.Name = "tabProducts";
-            tabProducts.Padding = new Padding(3);
-            tabProducts.Size = new Size(1256, 595);
-            tabProducts.TabIndex = 1;
-            tabProducts.Text = "Products";
-            tabProducts.UseVisualStyleBackColor = true;
-            // 
-            // panel8
-            // 
-            panel8.BackColor = Color.WhiteSmoke;
-            panel8.Controls.Add(label12);
-            panel8.Controls.Add(richTextBox2);
-            panel8.Controls.Add(label11);
-            panel8.Controls.Add(textBox6);
-            panel8.Controls.Add(label10);
-            panel8.Controls.Add(textBox5);
-            panel8.Controls.Add(txtIsActive);
-            panel8.Controls.Add(richTextBox1);
-            panel8.Controls.Add(label9);
-            panel8.Controls.Add(textBox4);
-            panel8.Controls.Add(label8);
-            panel8.Controls.Add(textBox3);
-            panel8.Controls.Add(label7);
-            panel8.Controls.Add(textBox2);
-            panel8.Controls.Add(label6);
-            panel8.Controls.Add(textBox1);
-            panel8.Controls.Add(pictureBox3);
-            panel8.Location = new Point(923, 109);
-            panel8.Name = "panel8";
-            panel8.Size = new Size(330, 483);
-            panel8.TabIndex = 2;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Location = new Point(4, 352);
-            label12.Name = "label12";
-            label12.Size = new Size(89, 21);
-            label12.TabIndex = 16;
-            label12.Text = "Description";
-            // 
-            // richTextBox2
-            // 
-            richTextBox2.Location = new Point(4, 376);
-            richTextBox2.Name = "richTextBox2";
-            richTextBox2.Size = new Size(321, 104);
-            richTextBox2.TabIndex = 15;
-            richTextBox2.Text = "A4 Bond Paper";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(3, 316);
-            label11.Name = "label11";
-            label11.Size = new Size(72, 21);
-            label11.TabIndex = 14;
-            label11.Text = "On Hand";
-            // 
-            // textBox6
-            // 
-            textBox6.Location = new Point(104, 313);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(221, 29);
-            textBox6.TabIndex = 13;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(3, 281);
-            label10.Name = "label10";
-            label10.Size = new Size(95, 21);
-            label10.TabIndex = 12;
-            label10.Text = "Selling Price";
-            // 
-            // textBox5
-            // 
-            textBox5.Location = new Point(104, 278);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(221, 29);
-            textBox5.TabIndex = 11;
-            // 
-            // txtIsActive
-            // 
-            txtIsActive.BorderStyle = BorderStyle.FixedSingle;
-            txtIsActive.Location = new Point(130, 74);
-            txtIsActive.Name = "txtIsActive";
-            txtIsActive.Size = new Size(195, 29);
-            txtIsActive.TabIndex = 10;
-            txtIsActive.Text = "Active";
-            // 
-            // richTextBox1
-            // 
-            richTextBox1.Location = new Point(130, 8);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(195, 60);
-            richTextBox1.TabIndex = 9;
-            richTextBox1.Text = "A4 Bond Paper";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(3, 246);
-            label9.Name = "label9";
-            label9.Size = new Size(79, 21);
-            label9.TabIndex = 8;
-            label9.Text = "Cost Price";
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(104, 243);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(221, 29);
-            textBox4.TabIndex = 7;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(3, 211);
-            label8.Name = "label8";
-            label8.Size = new Size(68, 21);
-            label8.TabIndex = 6;
-            label8.Text = "Supplier";
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(104, 208);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(221, 29);
-            textBox3.TabIndex = 5;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(3, 176);
-            label7.Name = "label7";
-            label7.Size = new Size(39, 21);
-            label7.TabIndex = 4;
-            label7.Text = "Unit";
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(104, 173);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(221, 29);
-            textBox2.TabIndex = 3;
-            textBox2.TextChanged += textBox2_TextChanged;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(3, 141);
-            label6.Name = "label6";
-            label6.Size = new Size(73, 21);
-            label6.TabIndex = 2;
-            label6.Text = "Category";
-            label6.Click += label6_Click;
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(104, 138);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(221, 29);
-            textBox1.TabIndex = 1;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.Location = new Point(4, 3);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(122, 126);
-            pictureBox3.TabIndex = 0;
-            pictureBox3.TabStop = false;
-            // 
-            // panel7
-            // 
-            panel7.BackColor = Color.WhiteSmoke;
-            panel7.Controls.Add(cbxStatus);
-            panel7.Controls.Add(btnAddProduct);
-            panel7.Controls.Add(cbxSuppliers);
-            panel7.Controls.Add(cbxCategories);
-            panel7.Controls.Add(txtSearch);
-            panel7.Controls.Add(dgvProducts);
-            panel7.Controls.Add(btnDeactivate);
-            panel7.Controls.Add(btnEdit);
-            panel7.Controls.Add(btnDelete);
-            panel7.Location = new Point(3, 109);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(914, 483);
-            panel7.TabIndex = 1;
-            // 
-            // cbxStatus
-            // 
-            cbxStatus.FormattingEnabled = true;
-            cbxStatus.Location = new Point(674, 8);
-            cbxStatus.Name = "cbxStatus";
-            cbxStatus.Size = new Size(121, 29);
-            cbxStatus.TabIndex = 8;
-            // 
-            // btnAddProduct
-            // 
-            btnAddProduct.BackColor = Color.Navy;
-            btnAddProduct.FlatStyle = FlatStyle.Flat;
-            btnAddProduct.ForeColor = SystemColors.Control;
-            btnAddProduct.Location = new Point(801, 5);
-            btnAddProduct.Name = "btnAddProduct";
-            btnAddProduct.Size = new Size(110, 36);
-            btnAddProduct.TabIndex = 7;
-            btnAddProduct.Text = "Add Product";
-            btnAddProduct.UseVisualStyleBackColor = false;
-            // 
-            // cbxSuppliers
-            // 
-            cbxSuppliers.FormattingEnabled = true;
-            cbxSuppliers.Location = new Point(547, 8);
-            cbxSuppliers.Name = "cbxSuppliers";
-            cbxSuppliers.Size = new Size(121, 29);
-            cbxSuppliers.TabIndex = 6;
-            // 
-            // cbxCategories
-            // 
-            cbxCategories.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxCategories.FlatStyle = FlatStyle.System;
-            cbxCategories.FormattingEnabled = true;
-            cbxCategories.Items.AddRange(new object[] { "All Categories" });
-            cbxCategories.Location = new Point(420, 8);
-            cbxCategories.Name = "cbxCategories";
-            cbxCategories.Size = new Size(121, 29);
-            cbxCategories.TabIndex = 5;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Location = new Point(5, 8);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Search by SKU, Product Name, or Description";
-            txtSearch.Size = new Size(409, 29);
-            txtSearch.TabIndex = 4;
-            // 
-            // dgvProducts
-            // 
-            dgvProducts.BackgroundColor = SystemColors.ButtonFace;
-            dgvProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvProducts.Location = new Point(5, 43);
-            dgvProducts.Name = "dgvProducts";
-            dgvProducts.Size = new Size(906, 393);
-            dgvProducts.TabIndex = 3;
-            // 
-            // btnDeactivate
-            // 
-            btnDeactivate.BackColor = Color.Gainsboro;
-            btnDeactivate.FlatAppearance.BorderColor = Color.Gray;
-            btnDeactivate.FlatStyle = FlatStyle.Flat;
-            btnDeactivate.ForeColor = SystemColors.ActiveCaptionText;
-            btnDeactivate.Location = new Point(569, 442);
-            btnDeactivate.Name = "btnDeactivate";
-            btnDeactivate.Size = new Size(110, 36);
-            btnDeactivate.TabIndex = 2;
-            btnDeactivate.Text = "Deactivate";
-            btnDeactivate.UseVisualStyleBackColor = false;
-            // 
-            // btnEdit
-            // 
-            btnEdit.BackColor = Color.Navy;
-            btnEdit.FlatStyle = FlatStyle.Flat;
-            btnEdit.ForeColor = SystemColors.Control;
-            btnEdit.Location = new Point(685, 442);
-            btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(110, 36);
-            btnEdit.TabIndex = 1;
-            btnEdit.Text = "Edit";
-            btnEdit.UseVisualStyleBackColor = false;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = Color.Maroon;
-            btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.ForeColor = SystemColors.Control;
-            btnDelete.Location = new Point(801, 442);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(110, 36);
-            btnDelete.TabIndex = 0;
-            btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = false;
-            // 
-            // panel6
-            // 
-            panel6.Controls.Add(pictureBox1);
-            panel6.Controls.Add(label5);
-            panel6.Controls.Add(label4);
-            panel6.Dock = DockStyle.Top;
-            panel6.Location = new Point(3, 3);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(1250, 100);
-            panel6.TabIndex = 0;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Location = new Point(11, 13);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(72, 72);
-            pictureBox1.TabIndex = 2;
-            pictureBox1.TabStop = false;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(96, 58);
-            label5.Name = "label5";
-            label5.Size = new Size(420, 21);
-            label5.TabIndex = 1;
-            label5.Text = "Manage product information, pricing, and inventory details.";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(89, 13);
-            label4.Name = "label4";
-            label4.Size = new Size(153, 45);
-            label4.TabIndex = 0;
-            label4.Text = "Products";
-            label4.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // tabStock
-            // 
-            tabStock.Location = new Point(4, 30);
-            tabStock.Name = "tabStock";
-            tabStock.Size = new Size(1256, 595);
-            tabStock.TabIndex = 2;
-            tabStock.Text = "Stock";
-            tabStock.UseVisualStyleBackColor = true;
-            // 
-            // tabSuppliers
-            // 
-            tabSuppliers.Location = new Point(4, 30);
-            tabSuppliers.Name = "tabSuppliers";
-            tabSuppliers.Size = new Size(1256, 595);
-            tabSuppliers.TabIndex = 3;
-            tabSuppliers.Text = "Suppliers";
-            tabSuppliers.UseVisualStyleBackColor = true;
-            // 
-            // tabCategories
-            // 
-            tabCategories.Location = new Point(4, 30);
-            tabCategories.Name = "tabCategories";
-            tabCategories.Size = new Size(1256, 595);
-            tabCategories.TabIndex = 4;
-            tabCategories.Text = "Categories";
-            tabCategories.UseVisualStyleBackColor = true;
-            // 
-            // tabUnits
-            // 
-            tabUnits.Location = new Point(4, 30);
-            tabUnits.Name = "tabUnits";
-            tabUnits.Size = new Size(1256, 595);
-            tabUnits.TabIndex = 5;
-            tabUnits.Text = "Units";
-            tabUnits.UseVisualStyleBackColor = true;
-            // 
-            // tabReports
-            // 
-            tabReports.Location = new Point(4, 30);
-            tabReports.Name = "tabReports";
-            tabReports.Size = new Size(1256, 595);
-            tabReports.TabIndex = 6;
-            tabReports.Text = "Reports";
-            tabReports.UseVisualStyleBackColor = true;
-            // 
-            // ManagerForm
-            // 
+            pnlHeader.SuspendLayout();
+            pnlSideBar.SuspendLayout();
+            pnlContent.SuspendLayout();
+            pnlDashboardView.SuspendLayout();
+            pnlProductsView.SuspendLayout();
+            pnlInventoryView.SuspendLayout();
+            pnlReportsView.SuspendLayout();
+            pnlSuppliersView.SuspendLayout();
+            suppliersLayout.SuspendLayout();
+            pnlSuppliersPageHeader.SuspendLayout();
+            pnlSuppliersCard.SuspendLayout();
+            pnlSuppliersListHeader.SuspendLayout();
+            pnlCategoriesView.SuspendLayout();
+            categoriesLayout.SuspendLayout();
+            pnlCategoriesPageHeader.SuspendLayout();
+            pnlCategoriesCard.SuspendLayout();
+            pnlCategoriesListHeader.SuspendLayout();
+            pnlUnitsView.SuspendLayout();
+            unitsLayout.SuspendLayout();
+            pnlUnitsPageHeader.SuspendLayout();
+            pnlUnitsCard.SuspendLayout();
+            pnlUnitsListHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize) dgvSuppliers).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) dgvCategories).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) dgvUnits).BeginInit();
+
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Height = 45;
+            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlHeader.Size = new Size(1264, 45);
+
+            lblHeaderTitle.Name = "lblHeaderTitle";
+            lblHeaderTitle.Text = "Manager";
+            lblHeaderTitle.AutoSize = true;
+            lblHeaderTitle.ForeColor = Color.White;
+            lblHeaderTitle.Location = new Point(12, 7);
+            lblHeaderTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
+
+            btnLogout.Name = "btnLogout";
+            btnLogout.Text = "Logout";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(173, 39, 50);
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(144, 31, 40);
+            btnLogout.BackColor = Color.FromArgb(173, 39, 50);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Cursor = Cursors.Hand;
+            btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnLogout.Location = new Point(1171, 9);
+            btnLogout.Size = new Size(80, 27);
+            btnLogout.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLogout.TabIndex = 0;
+
+            pnlSideBar.Name = "pnlSideBar";
+            pnlSideBar.Dock = DockStyle.Left;
+            pnlSideBar.Width = 260;
+            pnlSideBar.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblMenuSection.Name = "lblMenuSection";
+            lblMenuSection.Text = "MANAGEMENT";
+            lblMenuSection.AutoSize = true;
+            lblMenuSection.ForeColor = Color.FromArgb(160, 185, 220);
+            lblMenuSection.Location = new Point(20, 28);
+            lblMenuSection.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+
+            btnNavDashboard.Name = "btnNavDashboard";
+            btnNavDashboard.Text = "Dashboard";
+            btnNavDashboard.UseVisualStyleBackColor = false;
+            btnNavDashboard.FlatStyle = FlatStyle.Flat;
+            btnNavDashboard.FlatAppearance.BorderSize = 0;
+            btnNavDashboard.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnNavDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavDashboard.BackColor = Color.FromArgb(15, 75, 145);
+            btnNavDashboard.ForeColor = Color.WhiteSmoke;
+            btnNavDashboard.Cursor = Cursors.Hand;
+            btnNavDashboard.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavDashboard.Location = new Point(0, 56);
+            btnNavDashboard.Size = new Size(260, 44);
+            btnNavDashboard.Padding = new Padding(20, 0, 0, 0);
+            btnNavDashboard.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavDashboard.TabIndex = 1;
+
+            btnNavProducts.Name = "btnNavProducts";
+            btnNavProducts.Text = "Product Management";
+            btnNavProducts.UseVisualStyleBackColor = false;
+            btnNavProducts.FlatStyle = FlatStyle.Flat;
+            btnNavProducts.FlatAppearance.BorderSize = 0;
+            btnNavProducts.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavProducts.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavProducts.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavProducts.ForeColor = Color.WhiteSmoke;
+            btnNavProducts.Cursor = Cursors.Hand;
+            btnNavProducts.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavProducts.Location = new Point(0, 106);
+            btnNavProducts.Size = new Size(260, 44);
+            btnNavProducts.Padding = new Padding(20, 0, 0, 0);
+            btnNavProducts.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavProducts.TabIndex = 2;
+
+            btnNavInventory.Name = "btnNavInventory";
+            btnNavInventory.Text = "Inventory Monitoring";
+            btnNavInventory.UseVisualStyleBackColor = false;
+            btnNavInventory.FlatStyle = FlatStyle.Flat;
+            btnNavInventory.FlatAppearance.BorderSize = 0;
+            btnNavInventory.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavInventory.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavInventory.ForeColor = Color.WhiteSmoke;
+            btnNavInventory.Cursor = Cursors.Hand;
+            btnNavInventory.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavInventory.Location = new Point(0, 156);
+            btnNavInventory.Size = new Size(260, 44);
+            btnNavInventory.Padding = new Padding(20, 0, 0, 0);
+            btnNavInventory.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavInventory.TabIndex = 3;
+
+            btnNavReports.Name = "btnNavReports";
+            btnNavReports.Text = "Inventory Reports";
+            btnNavReports.UseVisualStyleBackColor = false;
+            btnNavReports.FlatStyle = FlatStyle.Flat;
+            btnNavReports.FlatAppearance.BorderSize = 0;
+            btnNavReports.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavReports.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavReports.ForeColor = Color.WhiteSmoke;
+            btnNavReports.Cursor = Cursors.Hand;
+            btnNavReports.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavReports.Location = new Point(0, 206);
+            btnNavReports.Size = new Size(260, 44);
+            btnNavReports.Padding = new Padding(20, 0, 0, 0);
+            btnNavReports.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavReports.TabIndex = 4;
+
+            btnNavSuppliers.Name = "btnNavSuppliers";
+            btnNavSuppliers.Text = "Suppliers";
+            btnNavSuppliers.UseVisualStyleBackColor = false;
+            btnNavSuppliers.FlatStyle = FlatStyle.Flat;
+            btnNavSuppliers.FlatAppearance.BorderSize = 0;
+            btnNavSuppliers.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavSuppliers.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavSuppliers.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavSuppliers.ForeColor = Color.WhiteSmoke;
+            btnNavSuppliers.Cursor = Cursors.Hand;
+            btnNavSuppliers.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavSuppliers.Location = new Point(0, 256);
+            btnNavSuppliers.Size = new Size(260, 44);
+            btnNavSuppliers.Padding = new Padding(20, 0, 0, 0);
+            btnNavSuppliers.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavSuppliers.TabIndex = 5;
+
+            btnNavCategories.Name = "btnNavCategories";
+            btnNavCategories.Text = "Categories";
+            btnNavCategories.UseVisualStyleBackColor = false;
+            btnNavCategories.FlatStyle = FlatStyle.Flat;
+            btnNavCategories.FlatAppearance.BorderSize = 0;
+            btnNavCategories.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavCategories.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavCategories.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavCategories.ForeColor = Color.WhiteSmoke;
+            btnNavCategories.Cursor = Cursors.Hand;
+            btnNavCategories.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavCategories.Location = new Point(0, 306);
+            btnNavCategories.Size = new Size(260, 44);
+            btnNavCategories.Padding = new Padding(20, 0, 0, 0);
+            btnNavCategories.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavCategories.TabIndex = 6;
+
+            btnNavUnits.Name = "btnNavUnits";
+            btnNavUnits.Text = "Units";
+            btnNavUnits.UseVisualStyleBackColor = false;
+            btnNavUnits.FlatStyle = FlatStyle.Flat;
+            btnNavUnits.FlatAppearance.BorderSize = 0;
+            btnNavUnits.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
+            btnNavUnits.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnNavUnits.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavUnits.ForeColor = Color.WhiteSmoke;
+            btnNavUnits.Cursor = Cursors.Hand;
+            btnNavUnits.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnNavUnits.Location = new Point(0, 356);
+            btnNavUnits.Size = new Size(260, 44);
+            btnNavUnits.Padding = new Padding(20, 0, 0, 0);
+            btnNavUnits.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavUnits.TabIndex = 7;
+
+            pnlContent.Name = "pnlContent";
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.BackColor = Color.FromArgb(245, 248, 253);
+
+            pnlDashboardView.Name = "pnlDashboardView";
+            pnlDashboardView.Dock = DockStyle.Fill;
+            pnlDashboardView.AutoScroll = true;
+            pnlDashboardView.AutoScrollMinSize = new Size(820, 635);
+            pnlDashboardView.Visible = true;
+
+            dashboard.Name = "dashboard";
+            dashboard.Dock = DockStyle.Fill;
+
+            pnlProductsView.Name = "pnlProductsView";
+            pnlProductsView.Dock = DockStyle.Fill;
+            pnlProductsView.AutoScroll = true;
+            pnlProductsView.AutoScrollMinSize = new Size(820, 635);
+            pnlProductsView.Visible = false;
+
+            products.Name = "products";
+            products.Dock = DockStyle.Fill;
+
+            pnlInventoryView.Name = "pnlInventoryView";
+            pnlInventoryView.Dock = DockStyle.Fill;
+            pnlInventoryView.AutoScroll = true;
+            pnlInventoryView.AutoScrollMinSize = new Size(820, 780);
+            pnlInventoryView.Visible = false;
+
+            monitoring.Name = "monitoring";
+            monitoring.Dock = DockStyle.Fill;
+
+            pnlReportsView.Name = "pnlReportsView";
+            pnlReportsView.Dock = DockStyle.Fill;
+            pnlReportsView.AutoScroll = true;
+            pnlReportsView.AutoScrollMinSize = new Size(820, 805);
+            pnlReportsView.Visible = false;
+
+            reports.Name = "reports";
+            reports.Dock = DockStyle.Fill;
+
+            pnlSuppliersView.Name = "pnlSuppliersView";
+            pnlSuppliersView.Dock = DockStyle.Fill;
+            pnlSuppliersView.Visible = false;
+            pnlSuppliersView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlSuppliersView.Padding = new Padding(12, 14, 12, 12);
+
+            suppliersLayout.Name = "suppliersLayout";
+            suppliersLayout.ColumnCount = 1;
+            suppliersLayout.RowCount = 2;
+            suppliersLayout.Margin = new Padding(0);
+            suppliersLayout.Dock = DockStyle.Fill;
+
+            pnlSuppliersPageHeader.Name = "pnlSuppliersPageHeader";
+            pnlSuppliersPageHeader.Dock = DockStyle.Fill;
+            pnlSuppliersPageHeader.Margin = new Padding(0, 0, 0, 14);
+            pnlSuppliersPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+
+            lblSuppliersPageTitle.Name = "lblSuppliersPageTitle";
+            lblSuppliersPageTitle.Text = "Suppliers";
+            lblSuppliersPageTitle.AutoSize = true;
+            lblSuppliersPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblSuppliersPageTitle.Location = new Point(10, 10);
+            lblSuppliersPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            lblSuppliersDescription.Name = "lblSuppliersDescription";
+            lblSuppliersDescription.Text = "View supplier contacts and status.";
+            lblSuppliersDescription.AutoSize = true;
+            lblSuppliersDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblSuppliersDescription.Location = new Point(11, 48);
+            lblSuppliersDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+
+            pnlSuppliersCard.Name = "pnlSuppliersCard";
+            pnlSuppliersCard.Dock = DockStyle.Fill;
+            pnlSuppliersCard.Margin = new Padding(0);
+            pnlSuppliersCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlSuppliersCard.BackColor = Color.White;
+
+            pnlSuppliersListHeader.Name = "pnlSuppliersListHeader";
+            pnlSuppliersListHeader.Dock = DockStyle.Top;
+            pnlSuppliersListHeader.Height = 40;
+            pnlSuppliersListHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblSuppliersListTitle.Name = "lblSuppliersListTitle";
+            lblSuppliersListTitle.Text = "Suppliers List";
+            lblSuppliersListTitle.AutoSize = true;
+            lblSuppliersListTitle.ForeColor = Color.White;
+            lblSuppliersListTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblSuppliersListTitle.Location = new Point(12, 8);
+
+            dgvSuppliers.Name = "dgvSuppliers";
+            dgvSuppliers.AllowUserToAddRows = false;
+            dgvSuppliers.AllowUserToDeleteRows = false;
+            dgvSuppliers.AllowUserToResizeRows = false;
+            dgvSuppliers.AutoGenerateColumns = false;
+            dgvSuppliers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSuppliers.BackgroundColor = Color.White;
+            dgvSuppliers.GridColor = Color.FromArgb(215, 226, 242);
+            dgvSuppliers.BorderStyle = BorderStyle.None;
+            dgvSuppliers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvSuppliers.ColumnHeadersHeight = 36;
+            dgvSuppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvSuppliers.EnableHeadersVisualStyles = false;
+            dgvSuppliers.MultiSelect = false;
+            dgvSuppliers.ReadOnly = true;
+            dgvSuppliers.RowHeadersVisible = false;
+            dgvSuppliers.RowTemplate.Height = 30;
+            dgvSuppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvSuppliers.Dock = DockStyle.Fill;
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvSuppliers.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvSuppliers.DefaultCellStyle.BackColor = Color.White;
+            dgvSuppliers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvSuppliers.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvSuppliers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvSuppliers.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
+
+            colSupplier.Name = "colSupplier";
+            colSupplier.HeaderText = "Supplier";
+            colSupplier.FillWeight = 120F;
+            colSupplier.MinimumWidth = 54;
+            colSupplier.ReadOnly = true;
+            colSupplier.DataPropertyName = "Supplier";
+
+            colContact.Name = "colContact";
+            colContact.HeaderText = "Contact";
+            colContact.FillWeight = 105F;
+            colContact.MinimumWidth = 54;
+            colContact.ReadOnly = true;
+            colContact.DataPropertyName = "Contact";
+
+            colPhone.Name = "colPhone";
+            colPhone.HeaderText = "Phone";
+            colPhone.FillWeight = 95F;
+            colPhone.MinimumWidth = 54;
+            colPhone.ReadOnly = true;
+            colPhone.DataPropertyName = "Phone";
+
+            colEmail.Name = "colEmail";
+            colEmail.HeaderText = "Email";
+            colEmail.FillWeight = 150F;
+            colEmail.MinimumWidth = 54;
+            colEmail.ReadOnly = true;
+            colEmail.DataPropertyName = "Email";
+
+            colAddress.Name = "colAddress";
+            colAddress.HeaderText = "Address";
+            colAddress.FillWeight = 170F;
+            colAddress.MinimumWidth = 54;
+            colAddress.ReadOnly = true;
+            colAddress.DataPropertyName = "Address";
+
+            colSupplierActive.Name = "colSupplierActive";
+            colSupplierActive.HeaderText = "Active";
+            colSupplierActive.FillWeight = 55F;
+            colSupplierActive.MinimumWidth = 54;
+            colSupplierActive.ReadOnly = true;
+            colSupplierActive.DataPropertyName = "Active";
+
+            pnlCategoriesView.Name = "pnlCategoriesView";
+            pnlCategoriesView.Dock = DockStyle.Fill;
+            pnlCategoriesView.Visible = false;
+            pnlCategoriesView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlCategoriesView.Padding = new Padding(12, 14, 12, 12);
+
+            categoriesLayout.Name = "categoriesLayout";
+            categoriesLayout.ColumnCount = 1;
+            categoriesLayout.RowCount = 2;
+            categoriesLayout.Margin = new Padding(0);
+            categoriesLayout.Dock = DockStyle.Fill;
+
+            pnlCategoriesPageHeader.Name = "pnlCategoriesPageHeader";
+            pnlCategoriesPageHeader.Dock = DockStyle.Fill;
+            pnlCategoriesPageHeader.Margin = new Padding(0, 0, 0, 14);
+            pnlCategoriesPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+
+            lblCategoriesPageTitle.Name = "lblCategoriesPageTitle";
+            lblCategoriesPageTitle.Text = "Categories";
+            lblCategoriesPageTitle.AutoSize = true;
+            lblCategoriesPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblCategoriesPageTitle.Location = new Point(10, 10);
+            lblCategoriesPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            lblCategoriesDescription.Name = "lblCategoriesDescription";
+            lblCategoriesDescription.Text = "View the categories used to group products.";
+            lblCategoriesDescription.AutoSize = true;
+            lblCategoriesDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblCategoriesDescription.Location = new Point(11, 48);
+            lblCategoriesDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+
+            pnlCategoriesCard.Name = "pnlCategoriesCard";
+            pnlCategoriesCard.Dock = DockStyle.Fill;
+            pnlCategoriesCard.Margin = new Padding(0);
+            pnlCategoriesCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlCategoriesCard.BackColor = Color.White;
+
+            pnlCategoriesListHeader.Name = "pnlCategoriesListHeader";
+            pnlCategoriesListHeader.Dock = DockStyle.Top;
+            pnlCategoriesListHeader.Height = 40;
+            pnlCategoriesListHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblCategoriesListTitle.Name = "lblCategoriesListTitle";
+            lblCategoriesListTitle.Text = "Categories List";
+            lblCategoriesListTitle.AutoSize = true;
+            lblCategoriesListTitle.ForeColor = Color.White;
+            lblCategoriesListTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCategoriesListTitle.Location = new Point(12, 8);
+
+            dgvCategories.Name = "dgvCategories";
+            dgvCategories.AllowUserToAddRows = false;
+            dgvCategories.AllowUserToDeleteRows = false;
+            dgvCategories.AllowUserToResizeRows = false;
+            dgvCategories.AutoGenerateColumns = false;
+            dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCategories.BackgroundColor = Color.White;
+            dgvCategories.GridColor = Color.FromArgb(215, 226, 242);
+            dgvCategories.BorderStyle = BorderStyle.None;
+            dgvCategories.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvCategories.ColumnHeadersHeight = 36;
+            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCategories.EnableHeadersVisualStyles = false;
+            dgvCategories.MultiSelect = false;
+            dgvCategories.ReadOnly = true;
+            dgvCategories.RowHeadersVisible = false;
+            dgvCategories.RowTemplate.Height = 30;
+            dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCategories.Dock = DockStyle.Fill;
+            dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
+            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvCategories.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvCategories.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvCategories.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvCategories.DefaultCellStyle.BackColor = Color.White;
+            dgvCategories.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvCategories.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvCategories.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
+
+            colCategory.Name = "colCategory";
+            colCategory.HeaderText = "Category";
+            colCategory.FillWeight = 130F;
+            colCategory.MinimumWidth = 54;
+            colCategory.ReadOnly = true;
+            colCategory.DataPropertyName = "Category";
+
+            colDescription.Name = "colDescription";
+            colDescription.HeaderText = "Description";
+            colDescription.FillWeight = 235F;
+            colDescription.MinimumWidth = 54;
+            colDescription.ReadOnly = true;
+            colDescription.DataPropertyName = "Description";
+
+            colCategoryActive.Name = "colCategoryActive";
+            colCategoryActive.HeaderText = "Active";
+            colCategoryActive.FillWeight = 60F;
+            colCategoryActive.MinimumWidth = 54;
+            colCategoryActive.ReadOnly = true;
+            colCategoryActive.DataPropertyName = "Active";
+
+            pnlUnitsView.Name = "pnlUnitsView";
+            pnlUnitsView.Dock = DockStyle.Fill;
+            pnlUnitsView.Visible = false;
+            pnlUnitsView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlUnitsView.Padding = new Padding(12, 14, 12, 12);
+
+            unitsLayout.Name = "unitsLayout";
+            unitsLayout.ColumnCount = 1;
+            unitsLayout.RowCount = 2;
+            unitsLayout.Margin = new Padding(0);
+            unitsLayout.Dock = DockStyle.Fill;
+
+            pnlUnitsPageHeader.Name = "pnlUnitsPageHeader";
+            pnlUnitsPageHeader.Dock = DockStyle.Fill;
+            pnlUnitsPageHeader.Margin = new Padding(0, 0, 0, 14);
+            pnlUnitsPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+
+            lblUnitsPageTitle.Name = "lblUnitsPageTitle";
+            lblUnitsPageTitle.Text = "Units";
+            lblUnitsPageTitle.AutoSize = true;
+            lblUnitsPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblUnitsPageTitle.Location = new Point(10, 10);
+            lblUnitsPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            lblUnitsDescription.Name = "lblUnitsDescription";
+            lblUnitsDescription.Text = "View measurement units, symbols, and fraction rules.";
+            lblUnitsDescription.AutoSize = true;
+            lblUnitsDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblUnitsDescription.Location = new Point(11, 48);
+            lblUnitsDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+
+            pnlUnitsCard.Name = "pnlUnitsCard";
+            pnlUnitsCard.Dock = DockStyle.Fill;
+            pnlUnitsCard.Margin = new Padding(0);
+            pnlUnitsCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlUnitsCard.BackColor = Color.White;
+
+            pnlUnitsListHeader.Name = "pnlUnitsListHeader";
+            pnlUnitsListHeader.Dock = DockStyle.Top;
+            pnlUnitsListHeader.Height = 40;
+            pnlUnitsListHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblUnitsListTitle.Name = "lblUnitsListTitle";
+            lblUnitsListTitle.Text = "Units List";
+            lblUnitsListTitle.AutoSize = true;
+            lblUnitsListTitle.ForeColor = Color.White;
+            lblUnitsListTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblUnitsListTitle.Location = new Point(12, 8);
+
+            dgvUnits.Name = "dgvUnits";
+            dgvUnits.AllowUserToAddRows = false;
+            dgvUnits.AllowUserToDeleteRows = false;
+            dgvUnits.AllowUserToResizeRows = false;
+            dgvUnits.AutoGenerateColumns = false;
+            dgvUnits.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvUnits.BackgroundColor = Color.White;
+            dgvUnits.GridColor = Color.FromArgb(215, 226, 242);
+            dgvUnits.BorderStyle = BorderStyle.None;
+            dgvUnits.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvUnits.ColumnHeadersHeight = 36;
+            dgvUnits.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvUnits.EnableHeadersVisualStyles = false;
+            dgvUnits.MultiSelect = false;
+            dgvUnits.ReadOnly = true;
+            dgvUnits.RowHeadersVisible = false;
+            dgvUnits.RowTemplate.Height = 30;
+            dgvUnits.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvUnits.Dock = DockStyle.Fill;
+            dgvUnits.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvUnits.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
+            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvUnits.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvUnits.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvUnits.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvUnits.DefaultCellStyle.BackColor = Color.White;
+            dgvUnits.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvUnits.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvUnits.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvUnits.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
+
+            colUnit.Name = "colUnit";
+            colUnit.HeaderText = "Unit";
+            colUnit.FillWeight = 160F;
+            colUnit.MinimumWidth = 54;
+            colUnit.ReadOnly = true;
+            colUnit.DataPropertyName = "Unit";
+
+            colSymbol.Name = "colSymbol";
+            colSymbol.HeaderText = "Symbol";
+            colSymbol.FillWeight = 100F;
+            colSymbol.MinimumWidth = 54;
+            colSymbol.ReadOnly = true;
+            colSymbol.DataPropertyName = "Symbol";
+
+            colFractional.Name = "colFractional";
+            colFractional.HeaderText = "Allows Fractions";
+            colFractional.FillWeight = 110F;
+            colFractional.MinimumWidth = 54;
+            colFractional.ReadOnly = true;
+            colFractional.DataPropertyName = "Fractional";
+
+            pnlHeader.Controls.Add(lblHeaderTitle);
+            pnlHeader.Controls.Add(btnLogout);
+            btnLogout.Click += btnLogout_Click;
+            pnlSideBar.Controls.Add(lblMenuSection);
+            pnlSideBar.Controls.Add(btnNavDashboard);
+            btnNavDashboard.Click += btnNavDashboard_Click;
+            pnlSideBar.Controls.Add(btnNavProducts);
+            btnNavProducts.Click += btnNavProducts_Click;
+            pnlSideBar.Controls.Add(btnNavInventory);
+            btnNavInventory.Click += btnNavInventory_Click;
+            pnlSideBar.Controls.Add(btnNavReports);
+            btnNavReports.Click += btnNavReports_Click;
+            pnlSideBar.Controls.Add(btnNavSuppliers);
+            btnNavSuppliers.Click += btnNavSuppliers_Click;
+            pnlSideBar.Controls.Add(btnNavCategories);
+            btnNavCategories.Click += btnNavCategories_Click;
+            pnlSideBar.Controls.Add(btnNavUnits);
+            btnNavUnits.Click += btnNavUnits_Click;
+            pnlDashboardView.Controls.Add(dashboard);
+            pnlContent.Controls.Add(pnlDashboardView);
+            pnlProductsView.Controls.Add(products);
+            pnlContent.Controls.Add(pnlProductsView);
+            pnlInventoryView.Controls.Add(monitoring);
+            pnlContent.Controls.Add(pnlInventoryView);
+            pnlReportsView.Controls.Add(reports);
+            pnlContent.Controls.Add(pnlReportsView);
+            suppliersLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            suppliersLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 89F));
+            suppliersLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlSuppliersPageHeader.Controls.Add(lblSuppliersPageTitle);
+            pnlSuppliersPageHeader.Controls.Add(lblSuppliersDescription);
+            pnlSuppliersListHeader.Controls.Add(lblSuppliersListTitle);
+            dgvSuppliers.Columns.AddRange(new DataGridViewColumn[] { colSupplier, colContact, colPhone, colEmail, colAddress, colSupplierActive });
+            pnlSuppliersCard.Controls.Add(dgvSuppliers);
+            pnlSuppliersCard.Controls.Add(pnlSuppliersListHeader);
+            suppliersLayout.Controls.Add(pnlSuppliersPageHeader, 0, 0);
+            suppliersLayout.Controls.Add(pnlSuppliersCard, 0, 1);
+            pnlSuppliersView.Controls.Add(suppliersLayout);
+            pnlContent.Controls.Add(pnlSuppliersView);
+            categoriesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            categoriesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 89F));
+            categoriesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlCategoriesPageHeader.Controls.Add(lblCategoriesPageTitle);
+            pnlCategoriesPageHeader.Controls.Add(lblCategoriesDescription);
+            pnlCategoriesListHeader.Controls.Add(lblCategoriesListTitle);
+            dgvCategories.Columns.AddRange(new DataGridViewColumn[] { colCategory, colDescription, colCategoryActive });
+            pnlCategoriesCard.Controls.Add(dgvCategories);
+            pnlCategoriesCard.Controls.Add(pnlCategoriesListHeader);
+            categoriesLayout.Controls.Add(pnlCategoriesPageHeader, 0, 0);
+            categoriesLayout.Controls.Add(pnlCategoriesCard, 0, 1);
+            pnlCategoriesView.Controls.Add(categoriesLayout);
+            pnlContent.Controls.Add(pnlCategoriesView);
+            unitsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            unitsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 89F));
+            unitsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlUnitsPageHeader.Controls.Add(lblUnitsPageTitle);
+            pnlUnitsPageHeader.Controls.Add(lblUnitsDescription);
+            pnlUnitsListHeader.Controls.Add(lblUnitsListTitle);
+            dgvUnits.Columns.AddRange(new DataGridViewColumn[] { colUnit, colSymbol, colFractional });
+            pnlUnitsCard.Controls.Add(dgvUnits);
+            pnlUnitsCard.Controls.Add(pnlUnitsListHeader);
+            unitsLayout.Controls.Add(pnlUnitsPageHeader, 0, 0);
+            unitsLayout.Controls.Add(pnlUnitsCard, 0, 1);
+            pnlUnitsView.Controls.Add(unitsLayout);
+            pnlContent.Controls.Add(pnlUnitsView);
+            dashboard.AddProduct += dashboard_AddProduct;
+            dashboard.EditProduct += dashboard_EditProduct;
+            dashboard.SearchInventory += dashboard_SearchInventory;
+            dashboard.ViewReports += dashboard_ViewReports;
+            dashboard.ViewActivity += dashboard_ViewActivity;
+            Controls.Add(pnlContent);
+            Controls.Add(pnlSideBar);
+            Controls.Add(pnlHeader);
+
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(245, 248, 253);
             ClientSize = new Size(1264, 681);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            MaximumSize = new Size(1280, 720);
-            MinimumSize = new Size(1280, 720);
+            MinimumSize = new Size(1120, 620);
             Name = "ManagerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "ManagerForm";
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            panel2.ResumeLayout(false);
-            tabControl1.ResumeLayout(false);
-            tabDashboard.ResumeLayout(false);
-            tabDashboard.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvLowStocks).EndInit();
-            tabProducts.ResumeLayout(false);
-            panel8.ResumeLayout(false);
-            panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            panel7.ResumeLayout(false);
-            panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
-            panel6.ResumeLayout(false);
-            panel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            Text = "Inventory System - Manager";
+            WindowState = FormWindowState.Maximized;
+            Shown += ManagerForm_Shown;
+            FormClosed += ManagerForm_FormClosed;
+            ((System.ComponentModel.ISupportInitialize) dgvSuppliers).EndInit();
+            ((System.ComponentModel.ISupportInitialize) dgvCategories).EndInit();
+            ((System.ComponentModel.ISupportInitialize) dgvUnits).EndInit();
+            pnlUnitsListHeader.ResumeLayout(false);
+            pnlUnitsCard.ResumeLayout(false);
+            pnlUnitsPageHeader.ResumeLayout(false);
+            unitsLayout.ResumeLayout(false);
+            pnlUnitsView.ResumeLayout(false);
+            pnlCategoriesListHeader.ResumeLayout(false);
+            pnlCategoriesCard.ResumeLayout(false);
+            pnlCategoriesPageHeader.ResumeLayout(false);
+            categoriesLayout.ResumeLayout(false);
+            pnlCategoriesView.ResumeLayout(false);
+            pnlSuppliersListHeader.ResumeLayout(false);
+            pnlSuppliersCard.ResumeLayout(false);
+            pnlSuppliersPageHeader.ResumeLayout(false);
+            suppliersLayout.ResumeLayout(false);
+            pnlSuppliersView.ResumeLayout(false);
+            pnlReportsView.ResumeLayout(false);
+            pnlInventoryView.ResumeLayout(false);
+            pnlProductsView.ResumeLayout(false);
+            pnlDashboardView.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
+            pnlSideBar.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
             ResumeLayout(false);
         }
-
-        #endregion
-        private Panel panel1;
-        private Button button1;
-        private Label label2;
-        private Label label1;
-        private Panel panel2;
-        private TabControl tabControl1;
-        private TabPage tabDashboard;
-        private TabPage tabProducts;
-        private TabPage tabStock;
-        private TabPage tabSuppliers;
-        private TabPage tabCategories;
-        private TabPage tabUnits;
-        private TabPage tabReports;
-        private Label label3;
-        private DataGridView dgvLowStocks;
-        private Panel panel5;
-        private Panel panel4;
-        private Panel panel3;
-        private Panel panel8;
-        private Panel panel7;
-        private Panel panel6;
-        private PictureBox pictureBox1;
-        private Label label5;
-        private Label label4;
-        private PictureBox pictureBox3;
-        private Label label6;
-        private TextBox textBox1;
-        private RichTextBox richTextBox1;
-        private Label label9;
-        private TextBox textBox4;
-        private Label label8;
-        private TextBox textBox3;
-        private Label label7;
-        private TextBox textBox2;
-        private TextBox txtIsActive;
-        private Label label10;
-        private TextBox textBox5;
-        private Label label12;
-        private RichTextBox richTextBox2;
-        private Label label11;
-        private TextBox textBox6;
-        private Button btnDeactivate;
-        private Button btnEdit;
-        private Button btnDelete;
-        private Button btnAddProduct;
-        private ComboBox cbxSuppliers;
-        private ComboBox cbxCategories;
-        private TextBox txtSearch;
-        private DataGridView dgvProducts;
-        private ComboBox cbxStatus;
     }
 }

@@ -2,19 +2,19 @@ using MySql.Data.MySqlClient;
 
 namespace InventorySystem.Models {
     public class Product {
-        public long ProductId;
-        public string Sku = string.Empty;
-        public string ProductName = string.Empty;
-        public string? Description;
-        public int CategoryId;
-        public short UnitId;
-        public int? SupplierId;
-        public decimal CostPrice;
-        public decimal SellingPrice;
-        public decimal ReorderLevel;
-        public bool IsActive;
-        public DateTime CreatedAt;
-        public DateTime UpdatedAt;
+        public long ProductId { get; set; }
+        public string Sku { get; set; } = string.Empty;
+        public string ProductName { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public int CategoryId { get; set; }
+        public short UnitId { get; set; }
+        public int? SupplierId { get; set; }
+        public decimal CostPrice { get; set; }
+        public decimal SellingPrice { get; set; }
+        public decimal ReorderLevel { get; set; }
+        public bool IsActive { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public Product()
         {
@@ -45,10 +45,10 @@ namespace InventorySystem.Models {
                 reader.GetInt64("ProductId"),
                 reader.GetString("Sku"),
                 reader.GetString("ProductName"),
-                reader.IsDBNull(reader.GetOrdinal("Description")) ? null : reader.GetString("Description"),
+                reader["Description"] as string,
                 reader.GetInt32("CategoryId"),
                 reader.GetInt16("UnitId"),
-                reader.IsDBNull(reader.GetOrdinal("SupplierId")) ? null : reader.GetInt32("SupplierId"),
+                reader["SupplierId"] as int?,
                 reader.GetDecimal("CostPrice"),
                 reader.GetDecimal("SellingPrice"),
                 reader.GetDecimal("ReorderLevel"),
@@ -56,6 +56,11 @@ namespace InventorySystem.Models {
                 reader.GetDateTime("CreatedAt"),
                 reader.GetDateTime("UpdatedAt")
             );
+        }
+
+        public override string ToString()
+        {
+            return ProductName;
         }
     }
 }

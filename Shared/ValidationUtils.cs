@@ -7,7 +7,6 @@ public class ValidationUtils
 
     public static bool ValidateEmail(string email)
     {
-        // Validate Email Format, dapat may @ at domain.
         if (!Regex.IsMatch(email, @"^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$")) return false;
         return true;
     }

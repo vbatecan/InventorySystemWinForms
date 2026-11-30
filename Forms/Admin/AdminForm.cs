@@ -4,6 +4,7 @@ using InventorySystem.Models;
 using InventorySystem.Services;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace InventorySystem.Forms.Admin
@@ -13,26 +14,202 @@ namespace InventorySystem.Forms.Admin
         private UserService userService = new UserService();
         private CategoryService categoryService = new CategoryService();
         private UnitsService unitsService = new UnitsService();
+        private readonly Color activeNavColor;
+        private readonly Color inactiveNavColor;
 
         public AdminForm()
         {
             InitializeComponent();
+            activeNavColor = btnNavDashboard.BackColor;
+            inactiveNavColor = btnNavUsers.BackColor;
         }
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
-            cbxRoleFilter.SelectedIndex = 0;
-            cbxStatusFilter.SelectedIndex = 0;
-            cbxCategoryStatusFilter.SelectedIndex = 0;
-
+            ShowView(pnlDashboardView, btnNavDashboard);
+            LoadDashboard();
             LoadUsers();
             LoadCategories();
             LoadUnits();
         }
 
-        // ==========================================
-        // USER MANAGEMENT
-        // ==========================================
+        private void ShowView(Panel activePanel, Button activeButton)
+        {
+            pnlDashboardView.Visible = false;
+            pnlUsersView.Visible = false;
+            pnlCategoriesView.Visible = false;
+            pnlUnitsView.Visible = false;
+
+            btnNavDashboard.BackColor = inactiveNavColor;
+            btnNavUsers.BackColor = inactiveNavColor;
+            btnNavCategories.BackColor = inactiveNavColor;
+            btnNavUnits.BackColor = inactiveNavColor;
+
+            activePanel.Visible = true;
+            activePanel.BringToFront();
+            activeButton.BackColor = activeNavColor;
+        }
+
+        private void btnNavDashboard_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlDashboardView, btnNavDashboard);
+            LoadDashboard();
+        }
+
+        private void btnNavUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
+        }
+
+        private void btnNavCategories_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlCategoriesView, btnNavCategories);
+            LoadCategories();
+        }
+
+        private void btnNavUnits_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUnitsView, btnNavUnits);
+            LoadUnits();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to logout?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm == DialogResult.Yes)
+            {
+                Form loginForm = Application.OpenForms["Login"];
+                if (loginForm != null)
+                {
+                    loginForm.Show();
+                }
+                else
+                {
+                    Login newLogin = new Login();
+                    newLogin.Show();
+                }
+
+                Close();
+            }
+        }
+
+        private void LoadDashboard()
+        {
+            try
+            {
+                DataTable allUsers = userService.SearchUsers("", "All Roles", "All Status");
+                DataTable allCategories = categoryService.SearchCategories("", "All Status");
+                DataTable allUnits = unitsService.SearchUnits("");
+
+                int totalUsers = allUsers.Rows.Count;
+                int activeUsers = 0;
+                int adminCount = 0;
+                int managerCount = 0;
+                int staffCount = 0;
+
+                foreach (DataRow row in allUsers.Rows)
+                {
+                    bool isActive = Convert.ToBoolean(row["IsActive"]);
+                    if (isActive == true)
+                    {
+                        activeUsers++;
+                    }
+
+                    string role = row["UserRole"].ToString();
+                    if (role == "Admin")
+                    {
+                        adminCount++;
+                    }
+                    else if (role == "Manager")
+                    {
+                        managerCount++;
+                    }
+                    else if (role == "Staff")
+                    {
+                        staffCount++;
+                    }
+                }
+
+                lblNumTotalUsers.Text = totalUsers.ToString();
+                lblNumActiveUsers.Text = activeUsers.ToString();
+                lblNumTotalCategories.Text = allCategories.Rows.Count.ToString();
+                lblNumTotalUnits.Text = allUnits.Rows.Count.ToString();
+
+                chartOverview.Series["Counts"].Points.Clear();
+                chartOverview.Series["Counts"].Points.AddXY("Admins", adminCount);
+                chartOverview.Series["Counts"].Points.AddXY("Managers", managerCount);
+                chartOverview.Series["Counts"].Points.AddXY("Staff", staffCount);
+                chartOverview.Series["Counts"].Points.AddXY("Categories", allCategories.Rows.Count);
+                chartOverview.Series["Counts"].Points.AddXY("Units", allUnits.Rows.Count);
+
+                DataTable recentUsers = allUsers.Clone();
+                int maxRows = 5;
+                if (allUsers.Rows.Count < maxRows)
+                {
+                    maxRows = allUsers.Rows.Count;
+                }
+
+                for (int i = 0; i < maxRows; i++)
+                {
+                    recentUsers.ImportRow(allUsers.Rows[i]);
+                }
+
+                dgvRecentUsers.DataSource = recentUsers;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading dashboard: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnQuickCreateUser_Click(object sender, EventArgs e)
+        {
+            UserEditDialog dialog = new UserEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadUsers();
+            }
+        }
+
+        private void btnQuickAddCategory_Click(object sender, EventArgs e)
+        {
+            CategoryEditDialog dialog = new CategoryEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadCategories();
+            }
+        }
+
+        private void btnQuickAddUnit_Click(object sender, EventArgs e)
+        {
+            UnitEditDialog dialog = new UnitEditDialog();
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                LoadDashboard();
+                LoadUnits();
+            }
+        }
+
+        private void btnQuickManageUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
+        }
+
+        private void btnViewAllUsers_Click(object sender, EventArgs e)
+        {
+            ShowView(pnlUsersView, btnNavUsers);
+            LoadUsers();
+        }
 
         private void LoadUsers()
         {
@@ -44,39 +221,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = userService.SearchUsers(search, role, status);
                 dgvUsers.DataSource = table;
-
-                if (dgvUsers.Columns.Contains("UserId"))
-                {
-                    dgvUsers.Columns["UserId"].HeaderText = "User ID";
-                    dgvUsers.Columns["UserId"].Width = 70;
-                }
-
-                if (dgvUsers.Columns.Contains("Username"))
-                {
-                    dgvUsers.Columns["Username"].HeaderText = "Username";
-                }
-
-                if (dgvUsers.Columns.Contains("FullName"))
-                {
-                    dgvUsers.Columns["FullName"].HeaderText = "Full Name";
-                }
-
-                if (dgvUsers.Columns.Contains("UserRole"))
-                {
-                    dgvUsers.Columns["UserRole"].HeaderText = "Role";
-                    dgvUsers.Columns["UserRole"].Width = 90;
-                }
-
-                if (dgvUsers.Columns.Contains("IsActive"))
-                {
-                    dgvUsers.Columns["IsActive"].HeaderText = "Active";
-                    dgvUsers.Columns["IsActive"].Width = 70;
-                }
-
-                if (dgvUsers.Columns.Contains("CreatedAt"))
-                {
-                    dgvUsers.Columns["CreatedAt"].HeaderText = "Created At";
-                }
             }
             catch (Exception ex)
             {
@@ -115,6 +259,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadUsers();
+                LoadDashboard();
             }
         }
 
@@ -128,7 +273,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells["UserId"].Value);
+                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells[colUserId.Index].Value);
                 User user = userService.GetById(userId);
 
                 UserEditDialog dialog = new UserEditDialog(user);
@@ -137,6 +282,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadUsers();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -155,10 +301,10 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells["UserId"].Value);
-                string username = dgvUsers.CurrentRow.Cells["Username"].Value.ToString();
-                string role = dgvUsers.CurrentRow.Cells["UserRole"].Value.ToString();
-                bool currentStatus = Convert.ToBoolean(dgvUsers.CurrentRow.Cells["IsActive"].Value);
+                int userId = Convert.ToInt32(dgvUsers.CurrentRow.Cells[colUserId.Index].Value);
+                string username = dgvUsers.CurrentRow.Cells[colUsername.Index].Value.ToString();
+                string role = dgvUsers.CurrentRow.Cells[colUserRole.Index].Value.ToString();
+                bool currentStatus = Convert.ToBoolean(dgvUsers.CurrentRow.Cells[colUserActive.Index].Value);
 
                 if (currentStatus == true && role == "Admin" && userService.CountActiveAdmins() <= 1)
                 {
@@ -183,6 +329,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     userService.ToggleUserStatus(userId, !currentStatus);
                     LoadUsers();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -190,10 +337,6 @@ namespace InventorySystem.Forms.Admin
                 MessageBox.Show("Failed to update user status: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // ==========================================
-        // CATEGORY MANAGEMENT
-        // ==========================================
 
         private void LoadCategories()
         {
@@ -204,34 +347,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = categoryService.SearchCategories(search, status);
                 dgvCategories.DataSource = table;
-
-                if (dgvCategories.Columns.Contains("CategoryId"))
-                {
-                    dgvCategories.Columns["CategoryId"].HeaderText = "Category ID";
-                    dgvCategories.Columns["CategoryId"].Width = 90;
-                }
-
-                if (dgvCategories.Columns.Contains("CategoryName"))
-                {
-                    dgvCategories.Columns["CategoryName"].HeaderText = "Category Name";
-                }
-
-                if (dgvCategories.Columns.Contains("Description"))
-                {
-                    dgvCategories.Columns["Description"].HeaderText = "Description";
-                }
-
-                if (dgvCategories.Columns.Contains("IsActive"))
-                {
-                    dgvCategories.Columns["IsActive"].HeaderText = "Active";
-                    dgvCategories.Columns["IsActive"].Width = 70;
-                }
-
-                if (dgvCategories.Columns.Contains("ProductCount"))
-                {
-                    dgvCategories.Columns["ProductCount"].HeaderText = "Products Count";
-                    dgvCategories.Columns["ProductCount"].Width = 110;
-                }
             }
             catch (Exception ex)
             {
@@ -265,6 +380,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadCategories();
+                LoadDashboard();
             }
         }
 
@@ -278,7 +394,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
                 Category category = categoryService.Get(categoryId);
 
                 CategoryEditDialog dialog = new CategoryEditDialog(category);
@@ -287,6 +403,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -305,9 +422,9 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
-                string categoryName = dgvCategories.CurrentRow.Cells["CategoryName"].Value.ToString();
-                bool currentStatus = Convert.ToBoolean(dgvCategories.CurrentRow.Cells["IsActive"].Value);
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
+                string categoryName = dgvCategories.CurrentRow.Cells[colCategoryName.Index].Value.ToString();
+                bool currentStatus = Convert.ToBoolean(dgvCategories.CurrentRow.Cells[colCategoryActive.Index].Value);
 
                 string action = "activate";
                 if (currentStatus == true)
@@ -326,6 +443,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     categoryService.ToggleStatus(categoryId, !currentStatus);
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -344,8 +462,8 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells["CategoryId"].Value);
-                string categoryName = dgvCategories.CurrentRow.Cells["CategoryName"].Value.ToString();
+                int categoryId = Convert.ToInt32(dgvCategories.CurrentRow.Cells[colCategoryId.Index].Value);
+                string categoryName = dgvCategories.CurrentRow.Cells[colCategoryName.Index].Value.ToString();
 
                 if (categoryService.HasAssociatedProducts(categoryId))
                 {
@@ -369,6 +487,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     categoryService.Delete(categoryId);
                     LoadCategories();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -376,10 +495,6 @@ namespace InventorySystem.Forms.Admin
                 MessageBox.Show("Failed to delete category: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // ==========================================
-        // UNIT MANAGEMENT
-        // ==========================================
 
         private void LoadUnits()
         {
@@ -389,35 +504,6 @@ namespace InventorySystem.Forms.Admin
 
                 DataTable table = unitsService.SearchUnits(search);
                 dgvUnits.DataSource = table;
-
-                if (dgvUnits.Columns.Contains("UnitId"))
-                {
-                    dgvUnits.Columns["UnitId"].HeaderText = "Unit ID";
-                    dgvUnits.Columns["UnitId"].Width = 80;
-                }
-
-                if (dgvUnits.Columns.Contains("UnitName"))
-                {
-                    dgvUnits.Columns["UnitName"].HeaderText = "Unit Name";
-                }
-
-                if (dgvUnits.Columns.Contains("UnitSymbol"))
-                {
-                    dgvUnits.Columns["UnitSymbol"].HeaderText = "Symbol";
-                    dgvUnits.Columns["UnitSymbol"].Width = 100;
-                }
-
-                if (dgvUnits.Columns.Contains("AllowsFraction"))
-                {
-                    dgvUnits.Columns["AllowsFraction"].HeaderText = "Allows Fraction";
-                    dgvUnits.Columns["AllowsFraction"].Width = 120;
-                }
-
-                if (dgvUnits.Columns.Contains("ProductCount"))
-                {
-                    dgvUnits.Columns["ProductCount"].HeaderText = "Products Count";
-                    dgvUnits.Columns["ProductCount"].Width = 110;
-                }
             }
             catch (Exception ex)
             {
@@ -446,6 +532,7 @@ namespace InventorySystem.Forms.Admin
             if (result == DialogResult.OK)
             {
                 LoadUnits();
+                LoadDashboard();
             }
         }
 
@@ -459,7 +546,7 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells["UnitId"].Value);
+                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells[colUnitId.Index].Value);
                 Units unit = unitsService.Get(unitId);
 
                 UnitEditDialog dialog = new UnitEditDialog(unit);
@@ -468,6 +555,7 @@ namespace InventorySystem.Forms.Admin
                 if (result == DialogResult.OK)
                 {
                     LoadUnits();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)
@@ -486,8 +574,8 @@ namespace InventorySystem.Forms.Admin
 
             try
             {
-                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells["UnitId"].Value);
-                string unitName = dgvUnits.CurrentRow.Cells["UnitName"].Value.ToString();
+                short unitId = Convert.ToInt16(dgvUnits.CurrentRow.Cells[colUnitId.Index].Value);
+                string unitName = dgvUnits.CurrentRow.Cells[colUnitName.Index].Value.ToString();
 
                 if (unitsService.HasAssociatedProducts(unitId))
                 {
@@ -511,6 +599,7 @@ namespace InventorySystem.Forms.Admin
                 {
                     unitsService.Delete(unitId);
                     LoadUnits();
+                    LoadDashboard();
                 }
             }
             catch (Exception ex)

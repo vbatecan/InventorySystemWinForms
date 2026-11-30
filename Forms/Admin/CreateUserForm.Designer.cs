@@ -1,197 +1,215 @@
 namespace InventorySystem.Forms.Admin {
     partial class CreateUserForm {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer components;
+        private Panel pnlDialogHeader;
+        private Label lblDialogTitle;
+        private ErrorProvider errorProvider1;
+        private Label lblUsername;
+        private TextBox txtUsername;
+        private Label lblPassword;
+        private TextBox txtPassword;
+        private Label lblFullName;
+        private TextBox txtFullName;
+        private Label lblUserRole;
+        private ComboBox cbxUserRole;
+        private Label lblActive;
+        private ComboBox cbxActive;
+        private Button btnSave;
+        private Button btnCancel;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if (disposing && (components != null)) {
-                components.Dispose();
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) {
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             components = new System.ComponentModel.Container();
+            pnlDialogHeader = new Panel();
+            lblDialogTitle = new Label();
+            errorProvider1 = new ErrorProvider(components);
+            lblUsername = new Label();
             txtUsername = new TextBox();
-            label1 = new Label();
-            label2 = new Label();
+            lblPassword = new Label();
             txtPassword = new TextBox();
-            label3 = new Label();
-            label4 = new Label();
+            lblFullName = new Label();
             txtFullName = new TextBox();
+            lblUserRole = new Label();
             cbxUserRole = new ComboBox();
+            lblActive = new Label();
             cbxActive = new ComboBox();
-            label5 = new Label();
             btnSave = new Button();
             btnCancel = new Button();
-            errorProvider1 = new ErrorProvider(components);
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
+
             SuspendLayout();
-            // 
-            // txtUsername
-            // 
-            txtUsername.Location = new Point(33, 82);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(301, 23);
-            txtUsername.TabIndex = 0;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(33, 64);
-            label1.Name = "label1";
-            label1.Size = new Size(60, 15);
-            label1.TabIndex = 1;
-            label1.Text = "Username";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(33, 116);
-            label2.Name = "label2";
-            label2.Size = new Size(57, 15);
-            label2.TabIndex = 3;
-            label2.Text = "Password";
-            // 
-            // txtPassword
-            // 
-            txtPassword.Location = new Point(33, 134);
-            txtPassword.Name = "txtPassword";
-            txtPassword.Size = new Size(301, 23);
-            txtPassword.TabIndex = 2;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(33, 221);
-            label3.Name = "label3";
-            label3.Size = new Size(56, 15);
-            label3.TabIndex = 7;
-            label3.Text = "User Role";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(33, 169);
-            label4.Name = "label4";
-            label4.Size = new Size(61, 15);
-            label4.TabIndex = 5;
-            label4.Text = "Full Name";
-            // 
-            // txtFullName
-            // 
-            txtFullName.Location = new Point(33, 187);
-            txtFullName.Name = "txtFullName";
-            txtFullName.Size = new Size(301, 23);
-            txtFullName.TabIndex = 4;
-            // 
-            // cbxUserRole
-            // 
-            cbxUserRole.FlatStyle = FlatStyle.System;
-            cbxUserRole.FormattingEnabled = true;
-            cbxUserRole.Items.AddRange(new object[] { "Manager", "Staff", "Admin" });
-            cbxUserRole.Location = new Point(33, 239);
-            cbxUserRole.Name = "cbxUserRole";
-            cbxUserRole.Size = new Size(143, 23);
-            cbxUserRole.TabIndex = 8;
-            // 
-            // cbxActive
-            // 
-            cbxActive.FormattingEnabled = true;
-            cbxActive.Items.AddRange(new object[] { "True", "False" });
-            cbxActive.Location = new Point(189, 239);
-            cbxActive.Name = "cbxActive";
-            cbxActive.Size = new Size(145, 23);
-            cbxActive.TabIndex = 10;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(189, 221);
-            label5.Name = "label5";
-            label5.Size = new Size(48, 15);
-            label5.TabIndex = 9;
-            label5.Text = "IsActive";
-            // 
-            // btnSave
-            // 
-            btnSave.Location = new Point(259, 268);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(75, 33);
-            btnSave.TabIndex = 11;
-            btnSave.Text = "Save";
-            btnSave.UseVisualStyleBackColor = true;
-            btnSave.Click += btnSave_Click;
-            // 
-            // btnCancel
-            // 
-            btnCancel.Location = new Point(174, 268);
-            btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(79, 33);
-            btnCancel.TabIndex = 12;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click;
-            // 
-            // errorProvider1
-            // 
+            pnlDialogHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize) errorProvider1).BeginInit();
+
+
+
+            pnlDialogHeader.Name = "pnlDialogHeader";
+            pnlDialogHeader.Dock = DockStyle.Top;
+            pnlDialogHeader.Height = 45;
+            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblDialogTitle.Name = "lblDialogTitle";
+            lblDialogTitle.Text = "Create User";
+            lblDialogTitle.AutoSize = true;
+            lblDialogTitle.ForeColor = Color.White;
+            lblDialogTitle.Location = new Point(15, 7);
+            lblDialogTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
+
             errorProvider1.ContainerControl = this;
-            // 
-            // CreateUserForm
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(384, 339);
+            errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+
+            lblUsername.Name = "lblUsername";
+            lblUsername.Text = "Username";
+            lblUsername.AutoSize = true;
+            lblUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUsername.Location = new Point(24, 64);
+            lblUsername.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            txtUsername.Name = "txtUsername";
+            txtUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUsername.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtUsername.Location = new Point(24, 85);
+            txtUsername.Size = new Size(426, 25);
+            txtUsername.TabIndex = 0;
+            txtUsername.MaxLength = 50;
+
+            lblPassword.Name = "lblPassword";
+            lblPassword.Text = "Password";
+            lblPassword.AutoSize = true;
+            lblPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            lblPassword.Location = new Point(24, 120);
+            lblPassword.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            txtPassword.Name = "txtPassword";
+            txtPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            txtPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtPassword.Location = new Point(24, 141);
+            txtPassword.Size = new Size(426, 25);
+            txtPassword.TabIndex = 1;
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.MaxLength = 255;
+
+            lblFullName.Name = "lblFullName";
+            lblFullName.Text = "Full name";
+            lblFullName.AutoSize = true;
+            lblFullName.ForeColor = Color.FromArgb(10, 30, 70);
+            lblFullName.Location = new Point(24, 176);
+            lblFullName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            txtFullName.Name = "txtFullName";
+            txtFullName.ForeColor = Color.FromArgb(10, 30, 70);
+            txtFullName.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtFullName.Location = new Point(24, 197);
+            txtFullName.Size = new Size(426, 25);
+            txtFullName.TabIndex = 2;
+            txtFullName.MaxLength = 120;
+
+            lblUserRole.Name = "lblUserRole";
+            lblUserRole.Text = "User role";
+            lblUserRole.AutoSize = true;
+            lblUserRole.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUserRole.Location = new Point(24, 232);
+            lblUserRole.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            cbxUserRole.Name = "cbxUserRole";
+            cbxUserRole.ForeColor = Color.FromArgb(10, 30, 70);
+            cbxUserRole.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            cbxUserRole.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxUserRole.FlatStyle = FlatStyle.Standard;
+            cbxUserRole.Location = new Point(24, 253);
+            cbxUserRole.Size = new Size(210, 25);
+            cbxUserRole.TabIndex = 3;
+
+            lblActive.Name = "lblActive";
+            lblActive.Text = "Active";
+            lblActive.AutoSize = true;
+            lblActive.ForeColor = Color.FromArgb(10, 30, 70);
+            lblActive.Location = new Point(250, 232);
+            lblActive.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            cbxActive.Name = "cbxActive";
+            cbxActive.ForeColor = Color.FromArgb(10, 30, 70);
+            cbxActive.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            cbxActive.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxActive.FlatStyle = FlatStyle.Standard;
+            cbxActive.Location = new Point(250, 253);
+            cbxActive.Size = new Size(200, 25);
+            cbxActive.TabIndex = 4;
+
+            btnSave.Name = "btnSave";
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnSave.BackColor = Color.FromArgb(15, 75, 145);
+            btnSave.ForeColor = Color.White;
+            btnSave.Cursor = Cursors.Hand;
+            btnSave.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnSave.Location = new Point(350, 313);
+            btnSave.Size = new Size(104, 35);
+            btnSave.TabIndex = 6;
+
+            btnCancel.Name = "btnCancel";
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.FlatAppearance.BorderSize = 1;
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnCancel.BackColor = Color.White;
+            btnCancel.ForeColor = Color.FromArgb(15, 75, 145);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnCancel.Location = new Point(234, 313);
+            btnCancel.Size = new Size(104, 35);
+            btnCancel.TabIndex = 5;
+
+            pnlDialogHeader.Controls.Add(lblDialogTitle);
+            Controls.Add(lblUsername);
+            Controls.Add(txtUsername);
+            Controls.Add(lblPassword);
+            Controls.Add(txtPassword);
+            Controls.Add(lblFullName);
+            Controls.Add(txtFullName);
+            Controls.Add(lblUserRole);
+            Controls.Add(cbxUserRole);
+            Controls.Add(lblActive);
+            Controls.Add(cbxActive);
+            cbxUserRole.Items.AddRange(new object[] { "Manager", "Staff", "Admin" });
+            cbxActive.Items.AddRange(new object[] { "True", "False" });
+            cbxUserRole.SelectedIndex = 1;
+            cbxActive.SelectedIndex = 0;
+            btnSave.Click += btnSave_Click;
+            btnCancel.Click += btnCancel_Click;
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
-            Controls.Add(cbxActive);
-            Controls.Add(label5);
-            Controls.Add(cbxUserRole);
-            Controls.Add(label3);
-            Controls.Add(label4);
-            Controls.Add(txtFullName);
-            Controls.Add(label2);
-            Controls.Add(txtPassword);
-            Controls.Add(label1);
-            Controls.Add(txtUsername);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Controls.Add(pnlDialogHeader);
+
+            AcceptButton = btnSave;
+            CancelButton = btnCancel;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(245, 248, 253);
+            ClientSize = new Size(480, 378);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
-            MaximumSize = new Size(500, 700);
-            MinimumSize = new Size(400, 300);
+            MinimizeBox = false;
             Name = "CreateUserForm";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "CreateUserForm";
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            StartPosition = FormStartPosition.CenterParent;
+            ShowInTaskbar = false;
+            Text = "Create User";
+            ((System.ComponentModel.ISupportInitialize) errorProvider1).EndInit();
+            pnlDialogHeader.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
-
-        #endregion
-
-        private TextBox txtUsername;
-        private Label label1;
-        private Label label2;
-        private TextBox txtPassword;
-        private Label label3;
-        private Label label4;
-        private TextBox txtFullName;
-        private ComboBox cbxUserRole;
-        private ComboBox cbxActive;
-        private Label label5;
-        private Button btnSave;
-        private Button btnCancel;
-        private ErrorProvider errorProvider1;
     }
 }

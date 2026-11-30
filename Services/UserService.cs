@@ -184,5 +184,22 @@ namespace InventorySystem.Services
                 return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
+
+        public List<User> All()
+        {
+            using (MySqlConnection conn = Connection.GetConnection())
+            {
+                MySqlCommand cmd = new MySqlCommand("SELECT * FROM Users ORDER BY FullName ASC", conn);
+                MySqlDataReader reader = cmd.ExecuteReader();
+
+                List<User> users = new List<User>();
+                while (reader.Read())
+                {
+                    users.Add(User.FromReader(reader));
+                }
+
+                return users;
+            }
+        }
     }
 }

@@ -7,6 +7,7 @@ Project InventoryManagement {
 Enum UserRole {
   Admin
   Staff
+  Manager
 }
 
 Enum MovementType {

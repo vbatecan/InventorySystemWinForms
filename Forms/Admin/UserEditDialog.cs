@@ -16,24 +16,13 @@ namespace InventorySystem.Forms.Admin
         public UserEditDialog()
         {
             InitializeComponent();
-            Text = "Create User";
-
-            cbxUserRole.Items.Add("Admin");
-            cbxUserRole.Items.Add("Manager");
-            cbxUserRole.Items.Add("Staff");
-            cbxUserRole.SelectedIndex = 2; // Default to Staff
-
-            chkIsActive.Checked = true;
         }
 
         public UserEditDialog(User user)
         {
             InitializeComponent();
             Text = "Edit User";
-
-            cbxUserRole.Items.Add("Admin");
-            cbxUserRole.Items.Add("Manager");
-            cbxUserRole.Items.Add("Staff");
+            lblDialogTitle.Text = "Edit User";
 
             editingUser = user;
 
@@ -130,7 +119,7 @@ namespace InventorySystem.Forms.Admin
                     );
 
                     userService.SaveUser(newUser);
-                    MessageBox.Show("User created successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(@"User created successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -140,7 +129,7 @@ namespace InventorySystem.Forms.Admin
                     editingUser.IsActive = chkIsActive.Checked;
 
                     userService.UpdateUser(editingUser, password);
-                    MessageBox.Show("User updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(@"User updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
                 DialogResult = DialogResult.OK;
