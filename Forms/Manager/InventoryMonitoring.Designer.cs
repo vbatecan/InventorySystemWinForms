@@ -221,11 +221,11 @@
             cmbStockStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStockStatus.FormattingEnabled = true;
             cmbStockStatus.IntegralHeight = false;
+            cmbStockStatus.Items.AddRange(new object[] { "All Statuses", "In Stock", "Low Stock", "Out of Stock" });
             cmbStockStatus.Location = new Point(884, 16);
             cmbStockStatus.Name = "cmbStockStatus";
             cmbStockStatus.Size = new Size(175, 23);
             cmbStockStatus.TabIndex = 2;
-            cmbStockStatus.Items.AddRange(new object[] { "All Statuses", "In Stock", "Low Stock", "Out of Stock" });
             cmbStockStatus.SelectionChangeCommitted += filter_SelectionChangeCommitted;
             // 
             // lblStockStatus
@@ -776,9 +776,8 @@
             lblAlertTime4.ForeColor = Color.FromArgb(90, 110, 150);
             lblAlertTime4.Location = new Point(349, 14);
             lblAlertTime4.Name = "lblAlertTime4";
-            lblAlertTime4.Size = new Size(56, 15);
+            lblAlertTime4.Size = new Size(0, 15);
             lblAlertTime4.TabIndex = 7;
-            lblAlertTime4.Text = "";
             // 
             // lblAlert4
             // 
@@ -787,7 +786,6 @@
             lblAlert4.Name = "lblAlert4";
             lblAlert4.Size = new Size(285, 14);
             lblAlert4.TabIndex = 7;
-            lblAlert4.Text = "";
             // 
             // picAlert4
             // 
@@ -816,9 +814,8 @@
             label2.ForeColor = Color.FromArgb(90, 110, 150);
             label2.Location = new Point(349, 14);
             label2.Name = "label2";
-            label2.Size = new Size(56, 15);
+            label2.Size = new Size(0, 15);
             label2.TabIndex = 6;
-            label2.Text = "";
             // 
             // lblAlert3
             // 
@@ -827,7 +824,6 @@
             lblAlert3.Name = "lblAlert3";
             lblAlert3.Size = new Size(285, 14);
             lblAlert3.TabIndex = 6;
-            lblAlert3.Text = "";
             // 
             // picAlert3
             // 
@@ -856,9 +852,8 @@
             lblAlertTime2.ForeColor = Color.FromArgb(90, 110, 150);
             lblAlertTime2.Location = new Point(349, 13);
             lblAlertTime2.Name = "lblAlertTime2";
-            lblAlertTime2.Size = new Size(56, 15);
+            lblAlertTime2.Size = new Size(0, 15);
             lblAlertTime2.TabIndex = 5;
-            lblAlertTime2.Text = "";
             // 
             // lblAlert2
             // 
@@ -867,7 +862,6 @@
             lblAlert2.Name = "lblAlert2";
             lblAlert2.Size = new Size(285, 14);
             lblAlert2.TabIndex = 5;
-            lblAlert2.Text = "";
             // 
             // picAlert2
             // 
@@ -896,9 +890,8 @@
             lblAlertTime1.ForeColor = Color.FromArgb(90, 110, 150);
             lblAlertTime1.Location = new Point(349, 13);
             lblAlertTime1.Name = "lblAlertTime1";
-            lblAlertTime1.Size = new Size(56, 15);
+            lblAlertTime1.Size = new Size(0, 15);
             lblAlertTime1.TabIndex = 4;
-            lblAlertTime1.Text = "";
             // 
             // lblAlert1
             // 
@@ -907,7 +900,6 @@
             lblAlert1.Name = "lblAlert1";
             lblAlert1.Size = new Size(285, 14);
             lblAlert1.TabIndex = 4;
-            lblAlert1.Text = "";
             // 
             // picAlert1
             // 

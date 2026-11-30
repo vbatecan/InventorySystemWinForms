@@ -52,6 +52,7 @@ namespace InventorySystem.Forms.Manager
             lblTotalMovement = new Label();
             picMovements = new PictureBox();
             pnlInventoryOverview = new Panel();
+            chartInventory = new System.Windows.Forms.DataVisualization.Charting.Chart();
             pnlInventoryOverviewSub = new Panel();
             picInventory = new PictureBox();
             lblInventoryOverview = new Label();
@@ -77,7 +78,6 @@ namespace InventorySystem.Forms.Manager
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
-            chartInventory = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)picTitle).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -89,6 +89,7 @@ namespace InventorySystem.Forms.Manager
             panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picMovements).BeginInit();
             pnlInventoryOverview.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartInventory).BeginInit();
             pnlInventoryOverviewSub.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInventory).BeginInit();
             pnlQuickActions.SuspendLayout();
@@ -102,7 +103,6 @@ namespace InventorySystem.Forms.Manager
             panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentActivity).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)chartInventory).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -128,6 +128,7 @@ namespace InventorySystem.Forms.Manager
             // 
             // picTitle
             // 
+            picTitle.Image = Properties.Resources.Jakeeeee;
             picTitle.Location = new Point(11, 13);
             picTitle.Name = "picTitle";
             picTitle.Size = new Size(48, 52);
@@ -324,6 +325,24 @@ namespace InventorySystem.Forms.Manager
             pnlInventoryOverview.Name = "pnlInventoryOverview";
             pnlInventoryOverview.Size = new Size(567, 205);
             pnlInventoryOverview.TabIndex = 8;
+            // 
+            // chartInventory
+            // 
+            chartInventory.BorderlineColor = Color.Transparent;
+            chartInventory.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid;
+            chartArea1.Name = "ChartArea1";
+            chartInventory.ChartAreas.Add(chartArea1);
+            chartInventory.Dock = DockStyle.Bottom;
+            legend1.Name = "Legend1";
+            chartInventory.Legends.Add(legend1);
+            chartInventory.Location = new Point(0, 43);
+            chartInventory.Name = "chartInventory";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chartInventory.Series.Add(series1);
+            chartInventory.Size = new Size(565, 160);
+            chartInventory.TabIndex = 2;
             // 
             // pnlInventoryOverviewSub
             // 
@@ -586,24 +605,6 @@ namespace InventorySystem.Forms.Manager
             Column4.Name = "Column4";
             Column4.ReadOnly = true;
             // 
-            // chartInventory
-            // 
-            chartInventory.BorderlineColor = Color.Transparent;
-            chartInventory.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid;
-            chartArea1.Name = "ChartArea1";
-            chartInventory.ChartAreas.Add(chartArea1);
-            chartInventory.Dock = DockStyle.Bottom;
-            legend1.Name = "Legend1";
-            chartInventory.Legends.Add(legend1);
-            chartInventory.Location = new Point(0, 43);
-            chartInventory.Name = "chartInventory";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chartInventory.Series.Add(series1);
-            chartInventory.Size = new Size(565, 160);
-            chartInventory.TabIndex = 2;
-            // 
             // ManagerDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -636,6 +637,7 @@ namespace InventorySystem.Forms.Manager
             panel5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picMovements).EndInit();
             pnlInventoryOverview.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)chartInventory).EndInit();
             pnlInventoryOverviewSub.ResumeLayout(false);
             pnlInventoryOverviewSub.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picInventory).EndInit();
@@ -652,7 +654,6 @@ namespace InventorySystem.Forms.Manager
             panel6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentActivity).EndInit();
-            ((System.ComponentModel.ISupportInitialize)chartInventory).EndInit();
             ResumeLayout(false);
         }
 
