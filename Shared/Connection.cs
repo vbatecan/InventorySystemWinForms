@@ -13,7 +13,12 @@ namespace InventorySystem.Shared
         public static MySqlConnection GetConnection()
         {
             MySqlConnection conn = new MySqlConnection(CONNECTION_STRING);
-            conn.Open();
+            try {
+                conn.Open();
+                return conn;
+            } catch (MySqlException e) {
+                MessageBox.Show("Error connecting to the database: " + e.Message, "Database Connection Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
             return conn;
         }
