@@ -86,9 +86,9 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 
 [Login.cs](../Login.cs), [Forms/Manager/ManagerForm.cs](../Forms/Manager/ManagerForm.cs), [Forms/Manager/ManagerForm.Designer.cs](../Forms/Manager/ManagerForm.Designer.cs)
 
-- [x] Use the tabbed `ManagerForm` as the manager shell.
-- [x] Open `ManagerForm` on its Dashboard tab from the Manager login route.
-- [x] Connect Dashboard, Products, Inventory Monitoring, and Reports. Show Suppliers, Categories, and Units in their own read-only tabs.
+- [x] Use `ManagerForm` as the manager shell with the same side navigation as Admin and Staff.
+- [x] Open the Dashboard view from the Manager login route.
+- [x] Connect Dashboard, Product Management, Inventory Monitoring, and Inventory Reports. Show Suppliers, Categories, and Units in their own read-only views.
 - [x] Implement Logout and restore the Login window.
 - [x] Sign in as a manager and verify each route and the return to Login.
 

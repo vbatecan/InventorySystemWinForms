@@ -19,16 +19,6 @@ namespace InventorySystem
             InitializeComponent();
         }
 
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void btnMinimize_Click(object sender, EventArgs e)
-        {
-            WindowState = FormWindowState.Minimized;
-        }
-
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!ValidationUtils.ValidatePassword(txtPassword.Text).Equals("valid"))
@@ -49,7 +39,7 @@ namespace InventorySystem
                         superAdminForm.Show();
                         break;
                     case UserRole.Staff:
-                        StaffForm staffForm = new StaffForm(user.UserId);
+                        StaffForm staffForm = new StaffForm(user.UserId, this);
                         staffForm.Show();
                         break;
                     case UserRole.Manager:
@@ -69,12 +59,7 @@ namespace InventorySystem
             }
         }
 
-        private void txtEmail_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        internal void ShowAfterManagerLogout()
+        internal void ShowAfterLogout()
         {
             txtPassword.Clear();
             Show();

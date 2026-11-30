@@ -1,210 +1,127 @@
-﻿namespace InventorySystem {
+namespace InventorySystem {
     partial class Login {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private Panel pnlHeader;
+        private Label lblHeaderTitle;
+        private Panel pnlSignIn;
+        private Label lblTitle;
+        private Label lblUsername;
+        private TextBox txtUsername;
+        private Label lblPassword;
+        private TextBox txtPassword;
+        private Button btnLogin;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing) {
-            if (disposing && (components != null)) {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent() {
-            components = new System.ComponentModel.Container();
-            panel1 = new Panel();
-            btnMinimize = new PictureBox();
-            btnClose = new PictureBox();
-            panel2 = new Panel();
-            btnLogin = new Button();
-            txtPassword = new TextBox();
-            label4 = new Label();
+        private void InitializeComponent()
+        {
+            pnlHeader = new Panel();
+            lblHeaderTitle = new Label();
+            pnlSignIn = new Panel();
+            lblTitle = new Label();
+            lblUsername = new Label();
             txtUsername = new TextBox();
-            label3 = new Label();
-            label1 = new Label();
-            label2 = new Label();
-            erp = new ErrorProvider(components);
-            panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)btnMinimize).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)btnClose).BeginInit();
-            panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)erp).BeginInit();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            btnLogin = new Button();
+
             SuspendLayout();
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.FromArgb(120, 17, 69);
-            panel1.Controls.Add(btnMinimize);
-            panel1.Controls.Add(btnClose);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(482, 32);
-            panel1.TabIndex = 0;
-            // 
-            // btnMinimize
-            // 
-            btnMinimize.Dock = DockStyle.Right;
-            btnMinimize.Image = Properties.Resources.minimize;
-            btnMinimize.Location = new Point(418, 0);
-            btnMinimize.Name = "btnMinimize";
-            btnMinimize.Size = new Size(32, 32);
-            btnMinimize.TabIndex = 1;
-            btnMinimize.TabStop = false;
-            btnMinimize.Click += btnMinimize_Click;
-            // 
-            // btnClose
-            // 
-            btnClose.Dock = DockStyle.Right;
-            btnClose.Image = Properties.Resources.close;
-            btnClose.Location = new Point(450, 0);
-            btnClose.Name = "btnClose";
-            btnClose.Size = new Size(32, 32);
-            btnClose.TabIndex = 0;
-            btnClose.TabStop = false;
-            btnClose.Click += btnClose_Click;
-            // 
-            // panel2
-            // 
-            panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(btnLogin);
-            panel2.Controls.Add(txtPassword);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(txtUsername);
-            panel2.Controls.Add(label3);
-            panel2.Location = new Point(66, 159);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(351, 307);
-            panel2.TabIndex = 1;
-            // 
-            // btnLogin
-            // 
-            btnLogin.BackColor = Color.FromArgb(120, 17, 17);
-            btnLogin.FlatStyle = FlatStyle.Flat;
-            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnLogin.ForeColor = Color.WhiteSmoke;
-            btnLogin.Location = new Point(27, 220);
+            pnlHeader.SuspendLayout();
+            pnlSignIn.SuspendLayout();
+
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Height = 45;
+            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblHeaderTitle.Name = "lblHeaderTitle";
+            lblHeaderTitle.Text = "Inventory System";
+            lblHeaderTitle.AutoSize = true;
+            lblHeaderTitle.ForeColor = Color.White;
+            lblHeaderTitle.Location = new Point(12, 7);
+            lblHeaderTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
+
+            pnlSignIn.Name = "pnlSignIn";
+            pnlSignIn.Location = new Point(24, 69);
+            pnlSignIn.Size = new Size(384, 300);
+            pnlSignIn.BorderStyle = BorderStyle.FixedSingle;
+            pnlSignIn.BackColor = Color.White;
+
+            lblTitle.Name = "lblTitle";
+            lblTitle.Text = "Sign in";
+            lblTitle.AutoSize = true;
+            lblTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTitle.Location = new Point(22, 17);
+            lblTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            lblUsername.Name = "lblUsername";
+            lblUsername.Text = "Username";
+            lblUsername.AutoSize = true;
+            lblUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUsername.Location = new Point(23, 78);
+            lblUsername.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblUsername.TabIndex = 0;
+
+            txtUsername.Name = "txtUsername";
+            txtUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUsername.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtUsername.Location = new Point(24, 103);
+            txtUsername.Size = new Size(334, 25);
+            txtUsername.TabIndex = 1;
+            txtUsername.MaxLength = 50;
+
+            lblPassword.Name = "lblPassword";
+            lblPassword.Text = "Password";
+            lblPassword.AutoSize = true;
+            lblPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            lblPassword.Location = new Point(23, 151);
+            lblPassword.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPassword.TabIndex = 2;
+
+            txtPassword.Name = "txtPassword";
+            txtPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            txtPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtPassword.Location = new Point(24, 176);
+            txtPassword.Size = new Size(334, 25);
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.TabIndex = 3;
+
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(294, 53);
-            btnLogin.TabIndex = 4;
             btnLogin.Text = "Sign in";
             btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.FlatStyle = FlatStyle.Flat;
+            btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnLogin.BackColor = Color.FromArgb(15, 75, 145);
+            btnLogin.ForeColor = Color.White;
+            btnLogin.Cursor = Cursors.Hand;
+            btnLogin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnLogin.Location = new Point(24, 227);
+            btnLogin.Size = new Size(334, 40);
+            btnLogin.TabIndex = 4;
+
+            pnlHeader.Controls.Add(lblHeaderTitle);
             btnLogin.Click += btnLogin_Click;
-            // 
-            // txtPassword
-            // 
-            txtPassword.Font = new Font("Segoe UI", 12F);
-            txtPassword.Location = new Point(27, 161);
-            txtPassword.Name = "txtPassword";
-            txtPassword.PlaceholderText = "Enter your password";
-            txtPassword.Size = new Size(294, 29);
-            txtPassword.TabIndex = 3;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F);
-            label4.Location = new Point(27, 121);
-            label4.Name = "label4";
-            label4.Size = new Size(76, 21);
-            label4.TabIndex = 2;
-            label4.Text = "Password";
-            // 
-            // txtUsername
-            // 
-            txtUsername.Font = new Font("Segoe UI", 12F);
-            txtUsername.Location = new Point(27, 58);
-            txtUsername.Name = "txtUsername";
-            txtUsername.PlaceholderText = "Enter your username";
-            txtUsername.Size = new Size(294, 29);
-            txtUsername.TabIndex = 1;
-            txtUsername.TextChanged += txtEmail_TextChanged;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(27, 27);
-            label3.Name = "label3";
-            label3.Size = new Size(81, 21);
-            label3.TabIndex = 0;
-            label3.Text = "Username";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(179, 62);
-            label1.Name = "label1";
-            label1.Size = new Size(119, 45);
-            label1.TabIndex = 2;
-            label1.Text = "Sign in";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = SystemColors.ControlDark;
-            label2.Location = new Point(177, 116);
-            label2.Name = "label2";
-            label2.Size = new Size(124, 21);
-            label2.TabIndex = 3;
-            label2.Text = "It's fast and easy";
-            // 
-            // erp
-            // 
-            erp.ContainerControl = this;
-            // 
-            // Login
-            // 
+            pnlSignIn.Controls.Add(lblTitle);
+            pnlSignIn.Controls.Add(lblUsername);
+            pnlSignIn.Controls.Add(txtUsername);
+            pnlSignIn.Controls.Add(lblPassword);
+            pnlSignIn.Controls.Add(txtPassword);
+            pnlSignIn.Controls.Add(btnLogin);
+            Controls.Add(pnlSignIn);
+            Controls.Add(pnlHeader);
+
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            ClientSize = new Size(482, 520);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 2, 3, 2);
+            BackColor = Color.FromArgb(245, 248, 253);
+            ClientSize = new Size(432, 393);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "Login";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
-            panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)btnMinimize).EndInit();
-            ((System.ComponentModel.ISupportInitialize)btnClose).EndInit();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)erp).EndInit();
+            Text = "Inventory System - Sign in";
+            pnlSignIn.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
-
-        #endregion
-
-        private Panel panel1;
-        private PictureBox btnMinimize;
-        private PictureBox btnClose;
-        private System.Windows.Forms.Panel panel2;
-        private Label label1;
-        private Label label2;
-        private TextBox txtPassword;
-        private Label label4;
-        private System.Windows.Forms.TextBox txtUsername;
-        private Label label3;
-        private Button btnLogin;
-        private ErrorProvider erp;
     }
 }
