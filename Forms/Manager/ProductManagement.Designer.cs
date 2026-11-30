@@ -60,6 +60,7 @@
             btnEdit = new Button();
             btnDeactivate = new Button();
             btnSearch = new Button();
+            txtProductSearch = new TextBox();
             pnlProductList = new Panel();
             pnlSubProduct = new Panel();
             pictureBox2 = new PictureBox();
@@ -131,7 +132,6 @@
             // 
             pnlProductDetails.BackColor = Color.White;
             pnlProductDetails.BorderStyle = BorderStyle.FixedSingle;
-            pnlProductDetails.Controls.Add(btnSearch);
             pnlProductDetails.Controls.Add(btnDeactivate);
             pnlProductDetails.Controls.Add(btnEdit);
             pnlProductDetails.Controls.Add(btnAdd);
@@ -425,7 +425,7 @@
             btnSearch.BackColor = Color.FromArgb(15, 75, 145);
             btnSearch.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(815, 227);
+            btnSearch.Location = new Point(725, 8);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(124, 28);
             btnSearch.TabIndex = 24;
@@ -447,7 +447,8 @@
             // 
             pnlSubProduct.BackColor = Color.FromArgb(6, 38, 75);
             pnlSubProduct.BorderStyle = BorderStyle.FixedSingle;
-            pnlSubProduct.Controls.Add(btnDelete);
+            pnlSubProduct.Controls.Add(txtProductSearch);
+            pnlSubProduct.Controls.Add(btnSearch);
             pnlSubProduct.Controls.Add(btnEditing);
             pnlSubProduct.Controls.Add(lblProductList);
             pnlSubProduct.Controls.Add(pictureBox2);
@@ -478,6 +479,8 @@
             // dataGridView1
             // 
             dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.MultiSelect = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = Color.White;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -489,6 +492,7 @@
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(959, 193);
             dataGridView1.TabIndex = 1;
+            dataGridView1.SelectionChanged += grid_SelectionChanged;
             // 
             // btnEditing
             // 
@@ -500,6 +504,7 @@
             btnEditing.TabIndex = 2;
             btnEditing.Text = "Edit";
             btnEditing.UseVisualStyleBackColor = true;
+            btnEditing.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
@@ -511,6 +516,7 @@
             btnDelete.TabIndex = 3;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Visible = false;
             // 
             // Column1
             // 
@@ -577,6 +583,24 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 248, 253);
+            txtProductSearch.Name = "txtProductSearch";
+            txtProductSearch.Location = new Point(510, 8);
+            txtProductSearch.Size = new Size(204, 23);
+            txtProductSearch.PlaceholderText = "Search by SKU or product name";
+            txtSku.ReadOnly = true;
+            txtProductName.ReadOnly = true;
+            txtDescription.ReadOnly = true;
+            txtCostPrice.ReadOnly = true;
+            txtSellingPrice.ReadOnly = true;
+            txtReorderLevel.ReadOnly = true;
+            cmbCategory.Enabled = false;
+            cmbUnit.Enabled = false;
+            cmbSupplier.Enabled = false;
+            chkIsActive.Enabled = false;
+            btnAdd.Click += btnAdd_Click;
+            btnEdit.Click += btnEdit_Click;
+            btnDeactivate.Click += btnDeactivate_Click;
+            btnSearch.Click += btnSearch_Click;
             Controls.Add(pnlProductList);
             Controls.Add(pnlProductDetails);
             Controls.Add(panel1);
@@ -632,6 +656,7 @@
         private Button btnAdd;
         private Label lblIsActive;
         private Button btnSearch;
+        private TextBox txtProductSearch;
         private Panel pnlProductList;
         private DataGridView dataGridView1;
         private Panel pnlSubProduct;

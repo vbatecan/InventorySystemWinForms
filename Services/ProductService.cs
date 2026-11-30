@@ -159,5 +159,24 @@ namespace InventorySystem.Services {
 
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
+
+        public bool SkuExists(string sku, long productId)
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand("SELECT COUNT(*) FROM Products WHERE Sku = @sku AND ProductId <> @productId", conn);
+            cmd.Parameters.AddWithValue("@sku", sku);
+            cmd.Parameters.AddWithValue("@productId", productId);
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+
+        public void Deactivate(long productId)
+        {
+            using MySqlConnection conn = Connection.GetConnection();
+            using MySqlCommand cmd = new MySqlCommand("UPDATE Products SET IsActive = 0 WHERE ProductId = @productId", conn);
+            cmd.Parameters.AddWithValue("@productId", productId);
+            if (cmd.ExecuteNonQuery() == 0) {
+                throw new EntityNotFoundException($"Product with id {productId} is not found");
+            }
+        }
     }
 }
