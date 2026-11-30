@@ -1,74 +1,91 @@
-﻿namespace InventorySystem.Forms.Manager
-{
-    partial class InventoryReports
-    {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+using System.Windows.Forms.DataVisualization.Charting;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+namespace InventorySystem.Forms.Manager {
+    partial class InventoryReports {
+        private TableLayoutPanel pageLayout;
+        private Panel pnlPageHeader;
+        private Label lblPageTitle;
+        private Label lblPageDescription;
+        private Panel pnlReportFilters;
+        private TableLayoutPanel filterLayout;
+        private Label lblReportType;
+        private ComboBox cmbReportType;
+        private Label lblCategory;
+        private ComboBox cmbCategory;
+        private Label lblDateFrom;
+        private DateTimePicker dtpDateFrom;
+        private Label lblDateTo;
+        private DateTimePicker dtpDateTo;
+        private FlowLayoutPanel reportActions;
+        private Button btnGenerateReport;
+        private Button btnExportPDF;
+        private Button btnExportExcel;
+        private TableLayoutPanel metricsLayout;
+        private Panel pnlMetric1;
+        private Label lblTotalProductsTitle;
+        private Label lblTotalProductsCount;
+        private Panel pnlMetric2;
+        private Label lblStockInTitle;
+        private Label lblStockInCount;
+        private Panel pnlMetric3;
+        private Label lblStockOutTitle;
+        private Label lblStockOutCount;
+        private Panel pnlMetric4;
+        private Label lblLowStockTitle;
+        private Label lblLowStockCount;
+        private DataGridView dgvReportDetails;
+        private DataGridViewTextBoxColumn colSKU;
+        private DataGridViewTextBoxColumn colProductName;
+        private DataGridViewTextBoxColumn colCategory;
+        private DataGridViewTextBoxColumn colOpeningStock;
+        private DataGridViewTextBoxColumn colStockIn;
+        private DataGridViewTextBoxColumn colStockOut;
+        private DataGridViewTextBoxColumn colCurrentStock;
+        private DataGridViewTextBoxColumn colStockStatus;
+        private Panel pnlReportDetails;
+        private Panel pnlReportDetailsHeader;
+        private Label lblReportDetailsTitle;
+        private Chart chartStockDistribution;
+        private ChartArea chartStockDistributionArea;
+        private Legend chartStockDistributionLegend;
+        private Series distributionSeries;
+        private Panel pnlStockDistribution;
+        private Panel pnlDistributionHeader;
+        private Label lblDistributionTitle;
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            pageLayout = new TableLayoutPanel();
             pnlPageHeader = new Panel();
-            picPageIcon = new PictureBox();
             lblPageTitle = new Label();
             lblPageDescription = new Label();
             pnlReportFilters = new Panel();
+            filterLayout = new TableLayoutPanel();
+            lblReportType = new Label();
+            cmbReportType = new ComboBox();
+            lblCategory = new Label();
+            cmbCategory = new ComboBox();
+            lblDateFrom = new Label();
+            dtpDateFrom = new DateTimePicker();
+            lblDateTo = new Label();
+            dtpDateTo = new DateTimePicker();
+            reportActions = new FlowLayoutPanel();
+            btnGenerateReport = new Button();
             btnExportPDF = new Button();
             btnExportExcel = new Button();
-            btnGenerateReport = new Button();
-            cmbCategory = new ComboBox();
-            lblCategory = new Label();
-            dtpDateTo = new DateTimePicker();
-            lblDateTo = new Label();
-            dtpDateFrom = new DateTimePicker();
-            lblDateFrom = new Label();
-            cmbReportType = new ComboBox();
-            lblReportType = new Label();
-            pnlTotalProducts = new Panel();
-            pictureBox1 = new PictureBox();
+            metricsLayout = new TableLayoutPanel();
+            pnlMetric1 = new Panel();
             lblTotalProductsTitle = new Label();
             lblTotalProductsCount = new Label();
-            pnlStockIn = new Panel();
-            pictureBox4 = new PictureBox();
+            pnlMetric2 = new Panel();
             lblStockInTitle = new Label();
             lblStockInCount = new Label();
-            pnlStockOut = new Panel();
-            pictureBox3 = new PictureBox();
+            pnlMetric3 = new Panel();
             lblStockOutTitle = new Label();
             lblStockOutCount = new Label();
-            pnlLowStock = new Panel();
-            pictureBox2 = new PictureBox();
+            pnlMetric4 = new Panel();
             lblLowStockTitle = new Label();
             lblLowStockCount = new Label();
-            pnlReportDetails = new Panel();
             dgvReportDetails = new DataGridView();
             colSKU = new DataGridViewTextBoxColumn();
             colProductName = new DataGridViewTextBoxColumn();
@@ -78,690 +95,523 @@
             colStockOut = new DataGridViewTextBoxColumn();
             colCurrentStock = new DataGridViewTextBoxColumn();
             colStockStatus = new DataGridViewTextBoxColumn();
-            lblReportDetailsTitle = new Label();
+            pnlReportDetails = new Panel();
             pnlReportDetailsHeader = new Panel();
+            lblReportDetailsTitle = new Label();
+            chartStockDistribution = new Chart();
+            chartStockDistributionArea = new ChartArea();
+            chartStockDistributionLegend = new Legend();
+            distributionSeries = new Series();
             pnlStockDistribution = new Panel();
-            chartStockDistribution = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            lblDistributionTitle = new Label();
             pnlDistributionHeader = new Panel();
-            pnlPageHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picPageIcon).BeginInit();
-            pnlReportFilters.SuspendLayout();
-            pnlTotalProducts.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            pnlStockIn.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            pnlStockOut.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            pnlLowStock.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            pnlReportDetails.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvReportDetails).BeginInit();
-            pnlStockDistribution.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)chartStockDistribution).BeginInit();
+            lblDistributionTitle = new Label();
+
             SuspendLayout();
-            // 
-            // pnlPageHeader
-            // 
-            pnlPageHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlPageHeader.Controls.Add(picPageIcon);
-            pnlPageHeader.Location = new Point(20, 10);
+            pageLayout.SuspendLayout();
+            pnlPageHeader.SuspendLayout();
+            pnlReportFilters.SuspendLayout();
+            filterLayout.SuspendLayout();
+            reportActions.SuspendLayout();
+            metricsLayout.SuspendLayout();
+            pnlMetric1.SuspendLayout();
+            pnlMetric2.SuspendLayout();
+            pnlMetric3.SuspendLayout();
+            pnlMetric4.SuspendLayout();
+            pnlReportDetails.SuspendLayout();
+            pnlReportDetailsHeader.SuspendLayout();
+            pnlStockDistribution.SuspendLayout();
+            pnlDistributionHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize) dgvReportDetails).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) chartStockDistribution).BeginInit();
+
+            pageLayout.Name = "pageLayout";
+            pageLayout.ColumnCount = 1;
+            pageLayout.RowCount = 5;
+            pageLayout.Margin = new Padding(0);
+            pageLayout.Dock = DockStyle.Fill;
+
             pnlPageHeader.Name = "pnlPageHeader";
-            pnlPageHeader.Size = new Size(1347, 76);
-            pnlPageHeader.TabIndex = 0;
-            // 
-            // picPageIcon
-            // 
-            picPageIcon.BackColor = Color.Transparent;
-            picPageIcon.Image = Properties.Resources.d0923d12_291a_4add_8757_401a699f535a;
-            picPageIcon.Location = new Point(4, 3);
-            picPageIcon.Name = "picPageIcon";
-            picPageIcon.Size = new Size(64, 64);
-            picPageIcon.SizeMode = PictureBoxSizeMode.Zoom;
-            picPageIcon.TabIndex = 1;
-            picPageIcon.TabStop = false;
-            // 
-            // lblPageTitle
-            // 
-            lblPageTitle.AutoSize = true;
-            lblPageTitle.BackColor = Color.Transparent;
-            lblPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
-            lblPageTitle.Location = new Point(88, 13);
+            pnlPageHeader.Dock = DockStyle.Fill;
+            pnlPageHeader.Margin = new Padding(0, 0, 0, 14);
+            pnlPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+
             lblPageTitle.Name = "lblPageTitle";
-            lblPageTitle.Size = new Size(251, 37);
-            lblPageTitle.TabIndex = 2;
             lblPageTitle.Text = "Inventory Reports";
-            lblPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblPageDescription
-            // 
-            lblPageDescription.AutoSize = true;
-            lblPageDescription.BackColor = Color.Transparent;
-            lblPageDescription.ForeColor = Color.FromArgb(20, 45, 85);
-            lblPageDescription.Location = new Point(88, 48);
+            lblPageTitle.AutoSize = true;
+            lblPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblPageTitle.Location = new Point(10, 10);
+            lblPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
             lblPageDescription.Name = "lblPageDescription";
-            lblPageDescription.Size = new Size(252, 15);
-            lblPageDescription.TabIndex = 3;
-            lblPageDescription.Text = "Generate, review, and export inventory reports.";
-            lblPageDescription.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // pnlReportFilters
-            // 
-            pnlReportFilters.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlReportFilters.BackColor = Color.FromArgb(220, 233, 252);
-            pnlReportFilters.BorderStyle = BorderStyle.FixedSingle;
-            pnlReportFilters.Controls.Add(btnExportPDF);
-            pnlReportFilters.Controls.Add(btnExportExcel);
-            pnlReportFilters.Controls.Add(btnGenerateReport);
-            pnlReportFilters.Controls.Add(cmbCategory);
-            pnlReportFilters.Controls.Add(lblCategory);
-            pnlReportFilters.Controls.Add(dtpDateTo);
-            pnlReportFilters.Controls.Add(lblDateTo);
-            pnlReportFilters.Controls.Add(dtpDateFrom);
-            pnlReportFilters.Controls.Add(lblDateFrom);
-            pnlReportFilters.Controls.Add(cmbReportType);
-            pnlReportFilters.Controls.Add(lblReportType);
-            pnlReportFilters.Location = new Point(20, 95);
+            lblPageDescription.Text = "Generate reports by category and date range, then export the results.";
+            lblPageDescription.AutoSize = true;
+            lblPageDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblPageDescription.Location = new Point(11, 48);
+            lblPageDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+
             pnlReportFilters.Name = "pnlReportFilters";
-            pnlReportFilters.Padding = new Padding(8, 5, 8, 5);
-            pnlReportFilters.Size = new Size(1347, 85);
-            pnlReportFilters.TabIndex = 4;
-            // 
-            // btnExportPDF
-            // 
-            btnExportPDF.BackColor = Color.FromArgb(15, 75, 145);
-            btnExportPDF.Cursor = Cursors.Hand;
-            btnExportPDF.Enabled = false;
-            btnExportPDF.FlatStyle = FlatStyle.Flat;
-            btnExportPDF.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExportPDF.ForeColor = Color.White;
-            btnExportPDF.Location = new Point(350, 48);
-            btnExportPDF.Name = "btnExportPDF";
-            btnExportPDF.Size = new Size(135, 28);
-            btnExportPDF.TabIndex = 9;
-            btnExportPDF.Text = "Export PDF";
-            btnExportPDF.UseVisualStyleBackColor = false;
-            btnExportPDF.Click += btnExportPdf_Click;
-            // 
-            // btnExportExcel
-            // 
-            btnExportExcel.BackColor = Color.FromArgb(15, 75, 145);
-            btnExportExcel.Cursor = Cursors.Hand;
-            btnExportExcel.Enabled = false;
-            btnExportExcel.FlatStyle = FlatStyle.Flat;
-            btnExportExcel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExportExcel.ForeColor = Color.White;
-            btnExportExcel.Location = new Point(195, 48);
-            btnExportExcel.Name = "btnExportExcel";
-            btnExportExcel.Size = new Size(145, 28);
-            btnExportExcel.TabIndex = 8;
-            btnExportExcel.Text = "Export Excel";
-            btnExportExcel.UseVisualStyleBackColor = false;
-            btnExportExcel.Click += btnExportExcel_Click;
-            // 
-            // btnGenerateReport
-            // 
-            btnGenerateReport.BackColor = Color.FromArgb(15, 75, 145);
-            btnGenerateReport.Cursor = Cursors.Hand;
-            btnGenerateReport.FlatStyle = FlatStyle.Flat;
-            btnGenerateReport.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnGenerateReport.ForeColor = Color.White;
-            btnGenerateReport.Location = new Point(15, 48);
+            pnlReportFilters.Dock = DockStyle.Fill;
+            pnlReportFilters.Margin = new Padding(0, 0, 0, 14);
+            pnlReportFilters.Padding = new Padding(12, 7, 12, 7);
+            pnlReportFilters.BorderStyle = BorderStyle.FixedSingle;
+            pnlReportFilters.BackColor = Color.FromArgb(220, 233, 252);
+
+            filterLayout.Name = "filterLayout";
+            filterLayout.ColumnCount = 4;
+            filterLayout.RowCount = 3;
+            filterLayout.Margin = new Padding(0);
+            filterLayout.Dock = DockStyle.Fill;
+
+            lblReportType.Name = "lblReportType";
+            lblReportType.Text = "Report type";
+            lblReportType.AutoSize = true;
+            lblReportType.ForeColor = Color.FromArgb(10, 30, 70);
+            lblReportType.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblReportType.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+            lblReportType.Margin = new Padding(3, 0, 0, 1);
+
+            cmbReportType.Name = "cmbReportType";
+            cmbReportType.ForeColor = Color.FromArgb(10, 30, 70);
+            cmbReportType.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            cmbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbReportType.FlatStyle = FlatStyle.Standard;
+            cmbReportType.Margin = new Padding(4, 3, 10, 2);
+            cmbReportType.Dock = DockStyle.Fill;
+
+            lblCategory.Name = "lblCategory";
+            lblCategory.Text = "Category";
+            lblCategory.AutoSize = true;
+            lblCategory.ForeColor = Color.FromArgb(10, 30, 70);
+            lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblCategory.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+            lblCategory.Margin = new Padding(3, 0, 0, 1);
+
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.ForeColor = Color.FromArgb(10, 30, 70);
+            cmbCategory.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategory.FlatStyle = FlatStyle.Standard;
+            cmbCategory.Margin = new Padding(4, 3, 10, 2);
+            cmbCategory.Dock = DockStyle.Fill;
+
+            lblDateFrom.Name = "lblDateFrom";
+            lblDateFrom.Text = "From";
+            lblDateFrom.AutoSize = true;
+            lblDateFrom.ForeColor = Color.FromArgb(10, 30, 70);
+            lblDateFrom.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDateFrom.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+            lblDateFrom.Margin = new Padding(3, 0, 0, 1);
+
+            dtpDateFrom.Name = "dtpDateFrom";
+            dtpDateFrom.ForeColor = Color.FromArgb(10, 30, 70);
+            dtpDateFrom.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dtpDateFrom.Margin = new Padding(4, 3, 10, 2);
+            dtpDateFrom.Dock = DockStyle.Fill;
+            dtpDateFrom.Format = DateTimePickerFormat.Short;
+
+            lblDateTo.Name = "lblDateTo";
+            lblDateTo.Text = "To";
+            lblDateTo.AutoSize = true;
+            lblDateTo.ForeColor = Color.FromArgb(10, 30, 70);
+            lblDateTo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDateTo.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+            lblDateTo.Margin = new Padding(3, 0, 0, 1);
+
+            dtpDateTo.Name = "dtpDateTo";
+            dtpDateTo.ForeColor = Color.FromArgb(10, 30, 70);
+            dtpDateTo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dtpDateTo.Margin = new Padding(4, 3, 10, 2);
+            dtpDateTo.Dock = DockStyle.Fill;
+            dtpDateTo.Format = DateTimePickerFormat.Short;
+
+            reportActions.Name = "reportActions";
+            reportActions.Dock = DockStyle.Fill;
+            reportActions.Margin = new Padding(0);
+            reportActions.FlowDirection = FlowDirection.RightToLeft;
+            reportActions.WrapContents = false;
+            reportActions.Padding = new Padding(0, 1, 0, 0);
+
             btnGenerateReport.Name = "btnGenerateReport";
-            btnGenerateReport.Size = new Size(170, 28);
-            btnGenerateReport.TabIndex = 7;
             btnGenerateReport.Text = "Generate Report";
             btnGenerateReport.UseVisualStyleBackColor = false;
-            btnGenerateReport.Click += btnGenerateReport_Click;
-            // 
-            // cmbCategory
-            // 
-            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(880, 10);
-            cmbCategory.Name = "cmbCategory";
-            cmbCategory.Size = new Size(160, 23);
-            cmbCategory.TabIndex = 5;
-            cmbCategory.SelectedValueChanged += reportFilter_Changed;
-            // 
-            // lblCategory
-            // 
-            lblCategory.AutoSize = true;
-            lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCategory.Location = new Point(800, 12);
-            lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(60, 15);
-            lblCategory.TabIndex = 5;
-            lblCategory.Text = "Category:";
-            // 
-            // dtpDateTo
-            // 
-            dtpDateTo.CalendarForeColor = Color.FromArgb(10, 30, 70);
-            dtpDateTo.CalendarMonthBackground = Color.White;
-            dtpDateTo.CustomFormat = "MMM dd, yyyy";
-            dtpDateTo.Format = DateTimePickerFormat.Custom;
-            dtpDateTo.Location = new Point(635, 10);
-            dtpDateTo.Name = "dtpDateTo";
-            dtpDateTo.Size = new Size(145, 23);
-            dtpDateTo.TabIndex = 6;
-            dtpDateTo.ValueChanged += reportFilter_Changed;
-            // 
-            // lblDateTo
-            // 
-            lblDateTo.AutoSize = true;
-            lblDateTo.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDateTo.Location = new Point(570, 12);
-            lblDateTo.Name = "lblDateTo";
-            lblDateTo.Size = new Size(53, 15);
-            lblDateTo.TabIndex = 5;
-            lblDateTo.Text = "Date To:";
-            // 
-            // dtpDateFrom
-            // 
-            dtpDateFrom.CalendarForeColor = Color.FromArgb(10, 30, 70);
-            dtpDateFrom.CalendarMonthBackground = Color.White;
-            dtpDateFrom.CustomFormat = "MMM dd, yyyy";
-            dtpDateFrom.Format = DateTimePickerFormat.Custom;
-            dtpDateFrom.Location = new Point(410, 10);
-            dtpDateFrom.Name = "dtpDateFrom";
-            dtpDateFrom.Size = new Size(145, 23);
-            dtpDateFrom.TabIndex = 5;
-            dtpDateFrom.ValueChanged += reportFilter_Changed;
-            // 
-            // lblDateFrom
-            // 
-            lblDateFrom.AutoSize = true;
-            lblDateFrom.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDateFrom.Location = new Point(330, 12);
-            lblDateFrom.Name = "lblDateFrom";
-            lblDateFrom.Size = new Size(69, 15);
-            lblDateFrom.TabIndex = 5;
-            lblDateFrom.Text = "Date From:";
-            // 
-            // cmbReportType
-            // 
-            cmbReportType.BackColor = Color.White;
-            cmbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbReportType.ForeColor = Color.FromArgb(10, 30, 70);
-            cmbReportType.FormattingEnabled = true;
-            cmbReportType.Items.AddRange(new object[] { "Inventory Summary", "Stock Movement", "Low Stock Report", "Out of Stock Report" });
-            cmbReportType.Location = new Point(120, 10);
-            cmbReportType.Name = "cmbReportType";
-            cmbReportType.Size = new Size(185, 23);
-            cmbReportType.TabIndex = 5;
-            cmbReportType.SelectedIndexChanged += reportFilter_Changed;
-            // 
-            // lblReportType
-            // 
-            lblReportType.AutoSize = true;
-            lblReportType.BackColor = Color.Transparent;
-            lblReportType.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblReportType.Location = new Point(15, 12);
-            lblReportType.Name = "lblReportType";
-            lblReportType.Size = new Size(78, 15);
-            lblReportType.TabIndex = 5;
-            lblReportType.Text = "Report Type:";
-            lblReportType.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // pnlTotalProducts
-            // 
-            pnlTotalProducts.BackColor = Color.White;
-            pnlTotalProducts.BorderStyle = BorderStyle.FixedSingle;
-            pnlTotalProducts.Controls.Add(pictureBox1);
-            pnlTotalProducts.Controls.Add(lblTotalProductsTitle);
-            pnlTotalProducts.Controls.Add(lblTotalProductsCount);
-            pnlTotalProducts.Location = new Point(20, 195);
-            pnlTotalProducts.Name = "pnlTotalProducts";
-            pnlTotalProducts.Padding = new Padding(8);
-            pnlTotalProducts.Size = new Size(318, 110);
-            pnlTotalProducts.TabIndex = 5;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.BackColor = Color.Transparent;
-            pictureBox1.Image = Properties.Resources.O3L53QbMUaqEe6s3iy5BuqEy1L46DytZKtucqEbKXfwEVZX0QPqaW0y7wrpiMMGUbflrOYDEV8KS_QtWRByOY_Wpyhii4WTbPhg_z1a79WqUIaUlbvPCKZDjRwqiE236hvtrNhPEZ0ifvhkQZd9W5sVcMhRLwGJhW0qbEbIJoonJrIS_b5WC0ZFF0cTclPw6;
-            pictureBox1.Location = new Point(133, 6);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(42, 42);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 11;
-            pictureBox1.TabStop = false;
-            // 
-            // lblTotalProductsTitle
-            // 
-            lblTotalProductsTitle.AutoSize = true;
-            lblTotalProductsTitle.BackColor = Color.Transparent;
-            lblTotalProductsTitle.ForeColor = Color.FromArgb(10, 35, 85);
-            lblTotalProductsTitle.Location = new Point(120, 80);
+            btnGenerateReport.FlatStyle = FlatStyle.Flat;
+            btnGenerateReport.FlatAppearance.BorderSize = 0;
+            btnGenerateReport.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnGenerateReport.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnGenerateReport.BackColor = Color.FromArgb(15, 75, 145);
+            btnGenerateReport.ForeColor = Color.White;
+            btnGenerateReport.Cursor = Cursors.Hand;
+            btnGenerateReport.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnGenerateReport.Size = new Size(128, 31);
+            btnGenerateReport.Margin = new Padding(8, 2, 0, 2);
+
+            btnExportPDF.Name = "btnExportPDF";
+            btnExportPDF.Text = "Export PDF";
+            btnExportPDF.UseVisualStyleBackColor = false;
+            btnExportPDF.FlatStyle = FlatStyle.Flat;
+            btnExportPDF.FlatAppearance.BorderSize = 1;
+            btnExportPDF.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            btnExportPDF.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnExportPDF.BackColor = Color.White;
+            btnExportPDF.ForeColor = Color.FromArgb(15, 75, 145);
+            btnExportPDF.Cursor = Cursors.Hand;
+            btnExportPDF.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnExportPDF.Size = new Size(107, 31);
+            btnExportPDF.Margin = new Padding(8, 2, 0, 2);
+            btnExportPDF.Enabled = false;
+
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Text = "Export Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.FlatStyle = FlatStyle.Flat;
+            btnExportExcel.FlatAppearance.BorderSize = 1;
+            btnExportExcel.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            btnExportExcel.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnExportExcel.BackColor = Color.White;
+            btnExportExcel.ForeColor = Color.FromArgb(15, 75, 145);
+            btnExportExcel.Cursor = Cursors.Hand;
+            btnExportExcel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnExportExcel.Size = new Size(113, 31);
+            btnExportExcel.Margin = new Padding(8, 2, 0, 2);
+            btnExportExcel.Enabled = false;
+
+            metricsLayout.Name = "metricsLayout";
+            metricsLayout.ColumnCount = 4;
+            metricsLayout.RowCount = 1;
+            metricsLayout.Margin = new Padding(0, 0, 0, 14);
+            metricsLayout.Dock = DockStyle.Fill;
+
+            pnlMetric1.Name = "pnlMetric1";
+            pnlMetric1.Dock = DockStyle.Fill;
+            pnlMetric1.Margin = new Padding(0, 0, 12, 0);
+            pnlMetric1.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric1.BorderStyle = BorderStyle.FixedSingle;
+
             lblTotalProductsTitle.Name = "lblTotalProductsTitle";
-            lblTotalProductsTitle.Size = new Size(83, 15);
-            lblTotalProductsTitle.TabIndex = 10;
             lblTotalProductsTitle.Text = "Total Products";
-            lblTotalProductsTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblTotalProductsCount
-            // 
-            lblTotalProductsCount.AutoSize = true;
-            lblTotalProductsCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalProductsCount.Location = new Point(133, 43);
+            lblTotalProductsTitle.AutoSize = true;
+            lblTotalProductsTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalProductsTitle.Location = new Point(14, 10);
+            lblTotalProductsTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblTotalProductsCount.Name = "lblTotalProductsCount";
-            lblTotalProductsCount.Size = new Size(33, 37);
-            lblTotalProductsCount.TabIndex = 9;
             lblTotalProductsCount.Text = "0";
-            // 
-            // pnlStockIn
-            // 
-            pnlStockIn.BackColor = Color.White;
-            pnlStockIn.BorderStyle = BorderStyle.FixedSingle;
-            pnlStockIn.Controls.Add(pictureBox4);
-            pnlStockIn.Controls.Add(lblStockInTitle);
-            pnlStockIn.Controls.Add(lblStockInCount);
-            pnlStockIn.Location = new Point(363, 195);
-            pnlStockIn.Name = "pnlStockIn";
-            pnlStockIn.Padding = new Padding(8);
-            pnlStockIn.Size = new Size(318, 110);
-            pnlStockIn.TabIndex = 6;
-            // 
-            // pictureBox4
-            // 
-            pictureBox4.BackColor = Color.Transparent;
-            pictureBox4.Image = Properties.Resources.U4PBa6Apck09PUjDqghEfT4aBc2RHXycuscwvxPnjRa2eggbsXFL1ql8zc43coOOXRO__dx8SwOgexxviwPcqXx63qx9Du5UlIf6uHE9SSqFD81JWuAbkflBipRn8As2lraCYImn5__WF_W7e5teI_9iQKcQ9f48IdQ6rUL5mjz7pvzJh9lvlNYjs3oYx5pj;
-            pictureBox4.Location = new Point(121, 6);
-            pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(42, 42);
-            pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox4.TabIndex = 14;
-            pictureBox4.TabStop = false;
-            // 
-            // lblStockInTitle
-            // 
-            lblStockInTitle.AutoSize = true;
-            lblStockInTitle.BackColor = Color.Transparent;
-            lblStockInTitle.ForeColor = Color.FromArgb(10, 35, 85);
-            lblStockInTitle.Location = new Point(130, 80);
+            lblTotalProductsCount.AutoSize = true;
+            lblTotalProductsCount.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalProductsCount.Location = new Point(13, 32);
+            lblTotalProductsCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            pnlMetric2.Name = "pnlMetric2";
+            pnlMetric2.Dock = DockStyle.Fill;
+            pnlMetric2.Margin = new Padding(0, 0, 12, 0);
+            pnlMetric2.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric2.BorderStyle = BorderStyle.FixedSingle;
+
             lblStockInTitle.Name = "lblStockInTitle";
-            lblStockInTitle.Size = new Size(49, 15);
-            lblStockInTitle.TabIndex = 12;
             lblStockInTitle.Text = "Stock In";
-            lblStockInTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblStockInCount
-            // 
-            lblStockInCount.AutoSize = true;
-            lblStockInCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblStockInCount.Location = new Point(130, 43);
+            lblStockInTitle.AutoSize = true;
+            lblStockInTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblStockInTitle.Location = new Point(14, 10);
+            lblStockInTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblStockInCount.Name = "lblStockInCount";
-            lblStockInCount.Size = new Size(33, 37);
-            lblStockInCount.TabIndex = 11;
             lblStockInCount.Text = "0";
-            // 
-            // pnlStockOut
-            // 
-            pnlStockOut.BackColor = Color.White;
-            pnlStockOut.BorderStyle = BorderStyle.FixedSingle;
-            pnlStockOut.Controls.Add(pictureBox3);
-            pnlStockOut.Controls.Add(lblStockOutTitle);
-            pnlStockOut.Controls.Add(lblStockOutCount);
-            pnlStockOut.Location = new Point(706, 195);
-            pnlStockOut.Name = "pnlStockOut";
-            pnlStockOut.Padding = new Padding(8);
-            pnlStockOut.Size = new Size(318, 110);
-            pnlStockOut.TabIndex = 7;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.BackColor = Color.Transparent;
-            pictureBox3.Image = Properties.Resources._08zsf0_j21mhTSL6wjmBEZyqmaOh0JYcRIrbfiAM854kwCeEZIMyyLApI_Kav4QIiwOR4yyrSKfpUVKB6dc2_xaeRG1zijN_4fCFf6z07Dann4MU3sXAJNHzwes9Xab_P5XhxzTgFZLpeQEIfmNlIUbEcGgIt4b_1ec2Gv1oe85vIEkI09NCOifcFQ5oBUwU;
-            pictureBox3.Location = new Point(139, 11);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(42, 42);
-            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox3.TabIndex = 13;
-            pictureBox3.TabStop = false;
-            // 
-            // lblStockOutTitle
-            // 
-            lblStockOutTitle.AutoSize = true;
-            lblStockOutTitle.BackColor = Color.Transparent;
-            lblStockOutTitle.ForeColor = Color.FromArgb(10, 35, 85);
-            lblStockOutTitle.Location = new Point(125, 85);
+            lblStockInCount.AutoSize = true;
+            lblStockInCount.ForeColor = Color.FromArgb(10, 39, 93);
+            lblStockInCount.Location = new Point(13, 32);
+            lblStockInCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            pnlMetric3.Name = "pnlMetric3";
+            pnlMetric3.Dock = DockStyle.Fill;
+            pnlMetric3.Margin = new Padding(0, 0, 12, 0);
+            pnlMetric3.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric3.BorderStyle = BorderStyle.FixedSingle;
+
             lblStockOutTitle.Name = "lblStockOutTitle";
-            lblStockOutTitle.Size = new Size(59, 15);
-            lblStockOutTitle.TabIndex = 14;
             lblStockOutTitle.Text = "Stock Out";
-            lblStockOutTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblStockOutCount
-            // 
-            lblStockOutCount.AutoSize = true;
-            lblStockOutCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblStockOutCount.Location = new Point(132, 51);
+            lblStockOutTitle.AutoSize = true;
+            lblStockOutTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblStockOutTitle.Location = new Point(14, 10);
+            lblStockOutTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblStockOutCount.Name = "lblStockOutCount";
-            lblStockOutCount.Size = new Size(33, 37);
-            lblStockOutCount.TabIndex = 13;
             lblStockOutCount.Text = "0";
-            // 
-            // pnlLowStock
-            // 
-            pnlLowStock.BackColor = Color.White;
-            pnlLowStock.BorderStyle = BorderStyle.FixedSingle;
-            pnlLowStock.Controls.Add(pictureBox2);
-            pnlLowStock.Controls.Add(lblLowStockTitle);
-            pnlLowStock.Controls.Add(lblLowStockCount);
-            pnlLowStock.Location = new Point(1049, 195);
-            pnlLowStock.Name = "pnlLowStock";
-            pnlLowStock.Padding = new Padding(8);
-            pnlLowStock.Size = new Size(318, 110);
-            pnlLowStock.TabIndex = 8;
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.BackColor = Color.Transparent;
-            pictureBox2.Image = Properties.Resources.sAMclt4v2zviK9CBJ9yP3o6XTb7pi2VIP_BehaEejKQYhgeVp4lWjNZ1HEp8hUYeVgMluK2n3_JGzwKizwm4XFt2EYbGPkdGDThk0CMgsiw0ymIgrs_oj5AwLEEXwJ32mm5QGVLGRtN4EShxQXAo4EzhhmG0loL2110fBf03xkKdbebDlLRvebeYOyZCbfXl;
-            pictureBox2.Location = new Point(128, 6);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(42, 42);
-            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox2.TabIndex = 12;
-            pictureBox2.TabStop = false;
-            // 
-            // lblLowStockTitle
-            // 
-            lblLowStockTitle.AutoSize = true;
-            lblLowStockTitle.BackColor = Color.Transparent;
-            lblLowStockTitle.ForeColor = Color.FromArgb(10, 35, 85);
-            lblLowStockTitle.Location = new Point(125, 85);
+            lblStockOutCount.AutoSize = true;
+            lblStockOutCount.ForeColor = Color.FromArgb(10, 39, 93);
+            lblStockOutCount.Location = new Point(13, 32);
+            lblStockOutCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            pnlMetric4.Name = "pnlMetric4";
+            pnlMetric4.Dock = DockStyle.Fill;
+            pnlMetric4.Margin = new Padding(0, 0, 0, 0);
+            pnlMetric4.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric4.BorderStyle = BorderStyle.FixedSingle;
+
             lblLowStockTitle.Name = "lblLowStockTitle";
-            lblLowStockTitle.Size = new Size(61, 15);
-            lblLowStockTitle.TabIndex = 16;
-            lblLowStockTitle.Text = "Low Stock";
-            lblLowStockTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblLowStockCount
-            // 
-            lblLowStockCount.AutoSize = true;
-            lblLowStockCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblLowStockCount.Location = new Point(128, 51);
+            lblLowStockTitle.Text = "Below 20 Units";
+            lblLowStockTitle.AutoSize = true;
+            lblLowStockTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblLowStockTitle.Location = new Point(14, 10);
+            lblLowStockTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblLowStockCount.Name = "lblLowStockCount";
-            lblLowStockCount.Size = new Size(33, 37);
-            lblLowStockCount.TabIndex = 15;
             lblLowStockCount.Text = "0";
-            // 
-            // pnlReportDetails
-            // 
-            pnlReportDetails.BackColor = Color.White;
-            pnlReportDetails.BorderStyle = BorderStyle.FixedSingle;
-            pnlReportDetails.Controls.Add(dgvReportDetails);
-            pnlReportDetails.Controls.Add(lblReportDetailsTitle);
-            pnlReportDetails.Controls.Add(pnlReportDetailsHeader);
-            pnlReportDetails.Location = new Point(20, 325);
-            pnlReportDetails.Name = "pnlReportDetails";
-            pnlReportDetails.Size = new Size(895, 420);
-            pnlReportDetails.TabIndex = 9;
-            // 
-            // dgvReportDetails
-            // 
+            lblLowStockCount.AutoSize = true;
+            lblLowStockCount.ForeColor = Color.FromArgb(10, 39, 93);
+            lblLowStockCount.Location = new Point(13, 32);
+            lblLowStockCount.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
+
+            dgvReportDetails.Name = "dgvReportDetails";
             dgvReportDetails.AllowUserToAddRows = false;
             dgvReportDetails.AllowUserToDeleteRows = false;
+            dgvReportDetails.AllowUserToResizeRows = false;
+            dgvReportDetails.AutoGenerateColumns = false;
             dgvReportDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvReportDetails.BackgroundColor = Color.WhiteSmoke;
-            dgvReportDetails.BorderStyle = BorderStyle.None;
-            dgvReportDetails.ColumnHeadersHeight = 38;
-            dgvReportDetails.Columns.AddRange(new DataGridViewColumn[] { colSKU, colProductName, colCategory, colOpeningStock, colStockIn, colStockOut, colCurrentStock, colStockStatus });
+            dgvReportDetails.BackgroundColor = Color.White;
             dgvReportDetails.GridColor = Color.FromArgb(215, 226, 242);
-            dgvReportDetails.Location = new Point(3, 44);
+            dgvReportDetails.BorderStyle = BorderStyle.None;
+            dgvReportDetails.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvReportDetails.ColumnHeadersHeight = 36;
+            dgvReportDetails.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvReportDetails.EnableHeadersVisualStyles = false;
             dgvReportDetails.MultiSelect = false;
-            dgvReportDetails.Name = "dgvReportDetails";
             dgvReportDetails.ReadOnly = true;
             dgvReportDetails.RowHeadersVisible = false;
+            dgvReportDetails.RowTemplate.Height = 30;
             dgvReportDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvReportDetails.Size = new Size(891, 375);
-            dgvReportDetails.TabIndex = 12;
-            // 
-            // colSKU
-            // 
-            colSKU.HeaderText = "SKU";
+            dgvReportDetails.Dock = DockStyle.Fill;
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvReportDetails.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvReportDetails.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvReportDetails.DefaultCellStyle.BackColor = Color.White;
+            dgvReportDetails.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvReportDetails.DefaultCellStyle.SelectionForeColor = Color.White;
+            dgvReportDetails.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvReportDetails.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
+
             colSKU.Name = "colSKU";
+            colSKU.HeaderText = "SKU";
+            colSKU.FillWeight = 88F;
+            colSKU.MinimumWidth = 54;
             colSKU.ReadOnly = true;
-            colSKU.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colProductName
-            // 
-            colProductName.HeaderText = "Product Name";
+
             colProductName.Name = "colProductName";
+            colProductName.HeaderText = "Product Name";
+            colProductName.FillWeight = 140F;
+            colProductName.MinimumWidth = 54;
             colProductName.ReadOnly = true;
-            colProductName.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCategory
-            // 
-            colCategory.HeaderText = "Category";
+
             colCategory.Name = "colCategory";
+            colCategory.HeaderText = "Category";
+            colCategory.FillWeight = 112F;
+            colCategory.MinimumWidth = 54;
             colCategory.ReadOnly = true;
-            colCategory.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colOpeningStock
-            // 
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colOpeningStock.DefaultCellStyle = dataGridViewCellStyle1;
-            colOpeningStock.HeaderText = "Opening Stock";
+
             colOpeningStock.Name = "colOpeningStock";
+            colOpeningStock.HeaderText = "Opening Stock";
+            colOpeningStock.FillWeight = 102F;
+            colOpeningStock.MinimumWidth = 54;
             colOpeningStock.ReadOnly = true;
-            colOpeningStock.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colStockIn
-            // 
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colStockIn.DefaultCellStyle = dataGridViewCellStyle2;
-            colStockIn.HeaderText = "Stock In";
+            colOpeningStock.DefaultCellStyle.Format = "0.###";
+            colOpeningStock.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
             colStockIn.Name = "colStockIn";
+            colStockIn.HeaderText = "Stock In";
+            colStockIn.FillWeight = 89F;
+            colStockIn.MinimumWidth = 54;
             colStockIn.ReadOnly = true;
-            colStockIn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colStockOut
-            // 
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colStockOut.DefaultCellStyle = dataGridViewCellStyle3;
-            colStockOut.HeaderText = "Stock Out";
+            colStockIn.DefaultCellStyle.Format = "0.###";
+            colStockIn.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
             colStockOut.Name = "colStockOut";
+            colStockOut.HeaderText = "Stock Out";
+            colStockOut.FillWeight = 89F;
+            colStockOut.MinimumWidth = 54;
             colStockOut.ReadOnly = true;
-            colStockOut.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCurrentStock
-            // 
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colCurrentStock.DefaultCellStyle = dataGridViewCellStyle4;
-            colCurrentStock.HeaderText = "Closing Stock";
+            colStockOut.DefaultCellStyle.Format = "0.###";
+            colStockOut.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
             colCurrentStock.Name = "colCurrentStock";
+            colCurrentStock.HeaderText = "Closing Stock";
+            colCurrentStock.FillWeight = 102F;
+            colCurrentStock.MinimumWidth = 54;
             colCurrentStock.ReadOnly = true;
-            colCurrentStock.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colStockStatus
-            // 
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colStockStatus.DefaultCellStyle = dataGridViewCellStyle5;
-            colStockStatus.HeaderText = "Stock Status";
+            colCurrentStock.DefaultCellStyle.Format = "0.###";
+            colCurrentStock.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
             colStockStatus.Name = "colStockStatus";
+            colStockStatus.HeaderText = "Status";
+            colStockStatus.FillWeight = 98F;
+            colStockStatus.MinimumWidth = 54;
             colStockStatus.ReadOnly = true;
-            colStockStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // lblReportDetailsTitle
-            // 
-            lblReportDetailsTitle.AutoSize = true;
-            lblReportDetailsTitle.BackColor = Color.FromArgb(10, 55, 105);
-            lblReportDetailsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblReportDetailsTitle.ForeColor = Color.White;
-            lblReportDetailsTitle.Location = new Point(48, 5);
-            lblReportDetailsTitle.Name = "lblReportDetailsTitle";
-            lblReportDetailsTitle.Size = new Size(118, 21);
-            lblReportDetailsTitle.TabIndex = 11;
-            lblReportDetailsTitle.Text = "Report Details";
-            lblReportDetailsTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // pnlReportDetailsHeader
-            // 
-            pnlReportDetailsHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlReportDetailsHeader.BackColor = Color.FromArgb(10, 55, 105);
-            pnlReportDetailsHeader.Location = new Point(0, 0);
+
+            pnlReportDetails.Name = "pnlReportDetails";
+            pnlReportDetails.Dock = DockStyle.Fill;
+            pnlReportDetails.Margin = new Padding(0);
+            pnlReportDetails.BackColor = Color.White;
+            pnlReportDetails.BorderStyle = BorderStyle.FixedSingle;
+
             pnlReportDetailsHeader.Name = "pnlReportDetailsHeader";
-            pnlReportDetailsHeader.Size = new Size(893, 42);
-            pnlReportDetailsHeader.TabIndex = 10;
-            // 
-            // pnlStockDistribution
-            // 
+            pnlReportDetailsHeader.Dock = DockStyle.Top;
+            pnlReportDetailsHeader.Height = 40;
+            pnlReportDetailsHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblReportDetailsTitle.Name = "lblReportDetailsTitle";
+            lblReportDetailsTitle.Text = "Report Details";
+            lblReportDetailsTitle.AutoSize = true;
+            lblReportDetailsTitle.ForeColor = Color.White;
+            lblReportDetailsTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblReportDetailsTitle.Location = new Point(12, 8);
+
+            chartStockDistribution.Name = "chartStockDistribution";
+            chartStockDistribution.Dock = DockStyle.Fill;
+            chartStockDistribution.BackColor = Color.White;
+            chartStockDistribution.Palette = ChartColorPalette.None;
+            chartStockDistribution.PaletteCustomColors = new Color[] { Color.FromArgb(15, 75, 145), Color.FromArgb(96, 116, 148), Color.FromArgb(175, 199, 229) };
+
+            chartStockDistributionArea.Name = "chartStockDistributionArea";
+            chartStockDistributionArea.BackColor = Color.White;
+            chartStockDistributionArea.AxisX.LineColor = Color.FromArgb(215, 226, 242);
+            chartStockDistributionArea.AxisY.LineColor = Color.FromArgb(215, 226, 242);
+            chartStockDistributionArea.AxisY.MajorGrid.LineColor = Color.FromArgb(215, 226, 242);
+            chartStockDistributionArea.AxisX.MajorGrid.Enabled = false;
+            chartStockDistributionArea.AxisX.LabelStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            chartStockDistributionArea.AxisY.LabelStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            chartStockDistributionArea.AxisX.LabelStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            chartStockDistributionArea.AxisY.LabelStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+
+            chartStockDistributionLegend.Name = "chartStockDistributionLegend";
+            chartStockDistributionLegend.Docking = Docking.Bottom;
+            chartStockDistributionLegend.ForeColor = Color.FromArgb(10, 30, 70);
+            chartStockDistributionLegend.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+
+            distributionSeries.Name = "distributionSeries";
+            distributionSeries.ChartType = SeriesChartType.Doughnut;
+            distributionSeries.CustomProperties = "PieLabelStyle=Disabled";
+            distributionSeries.Color = Color.Empty;
+            distributionSeries.LegendText = "Stock Status";
+            distributionSeries.BorderWidth = 1;
+            distributionSeries.IsValueShownAsLabel = false;
+
+            pnlStockDistribution.Name = "pnlStockDistribution";
+            pnlStockDistribution.Dock = DockStyle.Fill;
+            pnlStockDistribution.Margin = new Padding(0, 14, 0, 0);
             pnlStockDistribution.BackColor = Color.White;
             pnlStockDistribution.BorderStyle = BorderStyle.FixedSingle;
-            pnlStockDistribution.Controls.Add(chartStockDistribution);
-            pnlStockDistribution.Controls.Add(lblDistributionTitle);
-            pnlStockDistribution.Controls.Add(pnlDistributionHeader);
-            pnlStockDistribution.Location = new Point(925, 325);
-            pnlStockDistribution.Name = "pnlStockDistribution";
-            pnlStockDistribution.Size = new Size(442, 420);
-            pnlStockDistribution.TabIndex = 10;
-            // 
-            // chartStockDistribution
-            // 
-            chartStockDistribution.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            chartStockDistribution.BorderlineWidth = 0;
-            chartArea1.AxisX.MajorGrid.Enabled = false;
-            chartArea1.AxisY.MajorGrid.Enabled = false;
-            chartArea1.BorderColor = Color.White;
-            chartArea1.BorderWidth = 0;
-            chartArea1.Name = "ChartArea1";
-            chartStockDistribution.ChartAreas.Add(chartArea1);
-            legend1.Alignment = StringAlignment.Center;
-            legend1.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Bottom;
-            legend1.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            legend1.IsTextAutoFit = false;
-            legend1.Name = "Legend1";
-            chartStockDistribution.Legends.Add(legend1);
-            chartStockDistribution.Location = new Point(10, 50);
-            chartStockDistribution.Name = "chartStockDistribution";
-            series1.BorderWidth = 2;
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series1.IsValueShownAsLabel = true;
-            series1.IsVisibleInLegend = false;
-            series1.Legend = "Legend1";
-            series1.Name = "Stock Status";
-            chartStockDistribution.Series.Add(series1);
-            chartStockDistribution.Size = new Size(420, 340);
-            chartStockDistribution.TabIndex = 2;
-            chartStockDistribution.Text = "chart1";
-            // 
-            // lblDistributionTitle
-            // 
-            lblDistributionTitle.AutoSize = true;
-            lblDistributionTitle.BackColor = Color.FromArgb(10, 55, 105);
-            lblDistributionTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDistributionTitle.ForeColor = Color.White;
-            lblDistributionTitle.Location = new Point(45, 5);
-            lblDistributionTitle.Name = "lblDistributionTitle";
-            lblDistributionTitle.Size = new Size(197, 21);
-            lblDistributionTitle.TabIndex = 1;
-            lblDistributionTitle.Text = "Products by Stock Status";
-            // 
-            // pnlDistributionHeader
-            // 
-            pnlDistributionHeader.BackColor = Color.FromArgb(10, 55, 105);
-            pnlDistributionHeader.Location = new Point(0, 0);
+
             pnlDistributionHeader.Name = "pnlDistributionHeader";
-            pnlDistributionHeader.Size = new Size(440, 42);
-            pnlDistributionHeader.TabIndex = 0;
-            // 
-            // InventoryReports
-            // 
+            pnlDistributionHeader.Dock = DockStyle.Top;
+            pnlDistributionHeader.Height = 40;
+            pnlDistributionHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblDistributionTitle.Name = "lblDistributionTitle";
+            lblDistributionTitle.Text = "Products by Stock Status";
+            lblDistributionTitle.AutoSize = true;
+            lblDistributionTitle.ForeColor = Color.White;
+            lblDistributionTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblDistributionTitle.Location = new Point(12, 8);
+
+            pageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 89F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 118F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 101F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pageLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 248F));
+            pnlPageHeader.Controls.Add(lblPageTitle);
+            pnlPageHeader.Controls.Add(lblPageDescription);
+            pageLayout.Controls.Add(pnlPageHeader, 0, 0);
+            Controls.Add(pageLayout);
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 31F));
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 27F));
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21F));
+            filterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21F));
+            filterLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 19F));
+            filterLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 31F));
+            filterLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            pnlReportFilters.Controls.Add(filterLayout);
+            filterLayout.Controls.Add(lblReportType, 0, 0);
+            filterLayout.Controls.Add(cmbReportType, 0, 1);
+            filterLayout.Controls.Add(lblCategory, 1, 0);
+            filterLayout.Controls.Add(cmbCategory, 1, 1);
+            filterLayout.Controls.Add(lblDateFrom, 2, 0);
+            filterLayout.Controls.Add(dtpDateFrom, 2, 1);
+            filterLayout.Controls.Add(lblDateTo, 3, 0);
+            filterLayout.Controls.Add(dtpDateTo, 3, 1);
+            cmbReportType.Items.AddRange(new object[] { "Inventory Summary", "Stock Movement", "Low Stock Report", "Out of Stock Report" });
+            cmbReportType.SelectedIndex = 0;
+            btnGenerateReport.Click += btnGenerateReport_Click;
+            reportActions.Controls.Add(btnGenerateReport);
+            btnExportPDF.Click += btnExportPdf_Click;
+            reportActions.Controls.Add(btnExportPDF);
+            btnExportExcel.Click += btnExportExcel_Click;
+            reportActions.Controls.Add(btnExportExcel);
+            filterLayout.Controls.Add(reportActions, 0, 2);
+            filterLayout.SetColumnSpan(reportActions, 4);
+            pageLayout.Controls.Add(pnlReportFilters, 0, 1);
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            metricsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            metricsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlMetric1.Controls.Add(lblTotalProductsTitle);
+            pnlMetric1.Controls.Add(lblTotalProductsCount);
+            metricsLayout.Controls.Add(pnlMetric1, 0, 0);
+            pnlMetric2.Controls.Add(lblStockInTitle);
+            pnlMetric2.Controls.Add(lblStockInCount);
+            metricsLayout.Controls.Add(pnlMetric2, 1, 0);
+            pnlMetric3.Controls.Add(lblStockOutTitle);
+            pnlMetric3.Controls.Add(lblStockOutCount);
+            metricsLayout.Controls.Add(pnlMetric3, 2, 0);
+            pnlMetric4.Controls.Add(lblLowStockTitle);
+            pnlMetric4.Controls.Add(lblLowStockCount);
+            metricsLayout.Controls.Add(pnlMetric4, 3, 0);
+            pageLayout.Controls.Add(metricsLayout, 0, 2);
+            dgvReportDetails.Columns.AddRange(new DataGridViewColumn[] { colSKU, colProductName, colCategory, colOpeningStock, colStockIn, colStockOut, colCurrentStock, colStockStatus });
+            pnlReportDetailsHeader.Controls.Add(lblReportDetailsTitle);
+            pnlReportDetails.Controls.Add(dgvReportDetails);
+            pnlReportDetails.Controls.Add(pnlReportDetailsHeader);
+            pageLayout.Controls.Add(pnlReportDetails, 0, 3);
+            chartStockDistribution.ChartAreas.Add(chartStockDistributionArea);
+            chartStockDistribution.Legends.Add(chartStockDistributionLegend);
+            chartStockDistribution.Series.Add(distributionSeries);
+            pnlDistributionHeader.Controls.Add(lblDistributionTitle);
+            pnlStockDistribution.Controls.Add(chartStockDistribution);
+            pnlStockDistribution.Controls.Add(pnlDistributionHeader);
+            pageLayout.Controls.Add(pnlStockDistribution, 0, 4);
+            cmbReportType.SelectedIndexChanged += reportFilter_Changed;
+            cmbCategory.SelectedValueChanged += reportFilter_Changed;
+            dtpDateFrom.ValueChanged += reportFilter_Changed;
+            dtpDateTo.ValueChanged += reportFilter_Changed;
+
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 248, 253);
-            Controls.Add(pnlStockDistribution);
-            Controls.Add(pnlReportDetails);
-            Controls.Add(pnlLowStock);
-            Controls.Add(pnlStockOut);
-            Controls.Add(pnlStockIn);
-            Controls.Add(pnlTotalProducts);
-            Controls.Add(pnlReportFilters);
-            Controls.Add(lblPageDescription);
-            Controls.Add(lblPageTitle);
-            Controls.Add(pnlPageHeader);
-            ForeColor = Color.FromArgb(10, 30, 70);
+            Dock = DockStyle.Fill;
+            Padding = new Padding(12, 14, 12, 12);
+            MinimumSize = new Size(820, 805);
+            Size = new Size(1004, 805);
             Name = "InventoryReports";
-            Size = new Size(1387, 808);
-            pnlPageHeader.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)picPageIcon).EndInit();
-            pnlReportFilters.ResumeLayout(false);
-            pnlReportFilters.PerformLayout();
-            pnlTotalProducts.ResumeLayout(false);
-            pnlTotalProducts.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            pnlStockIn.ResumeLayout(false);
-            pnlStockIn.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            pnlStockOut.ResumeLayout(false);
-            pnlStockOut.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            pnlLowStock.ResumeLayout(false);
-            pnlLowStock.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            pnlReportDetails.ResumeLayout(false);
-            pnlReportDetails.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvReportDetails).EndInit();
+            ((System.ComponentModel.ISupportInitialize) dgvReportDetails).EndInit();
+            ((System.ComponentModel.ISupportInitialize) chartStockDistribution).EndInit();
+            pnlDistributionHeader.ResumeLayout(false);
             pnlStockDistribution.ResumeLayout(false);
-            pnlStockDistribution.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)chartStockDistribution).EndInit();
+            pnlReportDetailsHeader.ResumeLayout(false);
+            pnlReportDetails.ResumeLayout(false);
+            pnlMetric4.ResumeLayout(false);
+            pnlMetric3.ResumeLayout(false);
+            pnlMetric2.ResumeLayout(false);
+            pnlMetric1.ResumeLayout(false);
+            metricsLayout.ResumeLayout(false);
+            reportActions.ResumeLayout(false);
+            filterLayout.ResumeLayout(false);
+            pnlReportFilters.ResumeLayout(false);
+            pnlPageHeader.ResumeLayout(false);
+            pageLayout.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
-
-        #endregion
-
-        private Panel pnlPageHeader;
-        private PictureBox picPageIcon;
-        private Label lblPageTitle;
-        private Label lblPageDescription;
-        private Panel pnlReportFilters;
-        private Label lblReportType;
-        private ComboBox cmbReportType;
-        private Label lblCategory;
-        private DateTimePicker dtpDateTo;
-        private Label lblDateTo;
-        private DateTimePicker dtpDateFrom;
-        private Label lblDateFrom;
-        private Button btnExportExcel;
-        private Button btnGenerateReport;
-        private ComboBox cmbCategory;
-        private Button btnExportPDF;
-        private Panel pnlTotalProducts;
-        private Panel pnlStockIn;
-        private Panel pnlStockOut;
-        private Panel pnlLowStock;
-        private PictureBox pictureBox1;
-        private Label lblTotalProductsTitle;
-        private Label lblTotalProductsCount;
-        private PictureBox pictureBox4;
-        private Label lblStockInTitle;
-        private Label lblStockInCount;
-        private PictureBox pictureBox3;
-        private Label lblStockOutTitle;
-        private Label lblStockOutCount;
-        private PictureBox pictureBox2;
-        private Label lblLowStockTitle;
-        private Label lblLowStockCount;
-        private Panel pnlReportDetails;
-        private DataGridView dgvReportDetails;
-        private Label lblReportDetailsTitle;
-        private Panel pnlReportDetailsHeader;
-        private DataGridViewTextBoxColumn colSKU;
-        private DataGridViewTextBoxColumn colProductName;
-        private DataGridViewTextBoxColumn colCategory;
-        private DataGridViewTextBoxColumn colOpeningStock;
-        private DataGridViewTextBoxColumn colStockIn;
-        private DataGridViewTextBoxColumn colStockOut;
-        private DataGridViewTextBoxColumn colCurrentStock;
-        private DataGridViewTextBoxColumn colStockStatus;
-        private Panel pnlStockDistribution;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartStockDistribution;
-        private Label lblDistributionTitle;
-        private Panel pnlDistributionHeader;
     }
 }

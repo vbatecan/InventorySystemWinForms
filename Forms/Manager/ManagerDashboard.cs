@@ -54,14 +54,5 @@ namespace InventorySystem.Forms.Manager
             }
         }
 
-        private void lblTotalProducts_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void fill(object sender, EventArgs e)
-        {
-
-        }
     }
 }

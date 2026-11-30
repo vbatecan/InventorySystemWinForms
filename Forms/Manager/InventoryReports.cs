@@ -22,7 +22,6 @@ namespace InventorySystem.Forms.Manager
             InitializeComponent();
             dtpDateTo.Value = DateTime.Today;
             dtpDateFrom.Value = DateTime.Today.AddDays(-29);
-            cmbReportType.SelectedIndex = 0;
             lblLowStockTitle.Text = $"Below {InventoryRow.LowStockLevel} Units";
         }
 
@@ -82,7 +81,7 @@ namespace InventorySystem.Forms.Manager
             }
             foreach (var status in generated.GetStatusCounts()) {
                 int point = chartStockDistribution.Series[0].Points.AddXY(status.Key, status.Value);
-                chartStockDistribution.Series[0].Points[point].LegendText = status.Key;
+                chartStockDistribution.Series[0].Points[point].LegendText = $"{status.Key} ({status.Value})";
             }
             lblReportDetailsTitle.Text = "Report Details";
             if (generated.Rows.Count == 0) {

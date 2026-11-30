@@ -79,7 +79,6 @@ namespace InventorySystem.Forms.Manager
             txtReorderLevel.Text = product?.ReorderLevel.ToString("0.###") ?? "";
             chkIsActive.Checked = product?.IsActive == true;
             btnEdit.Enabled = product != null;
-            btnEditing.Enabled = product != null;
             btnDeactivate.Enabled = product?.IsActive == true;
             cmbCategory.SelectedIndex = -1;
             cmbUnit.SelectedIndex = -1;

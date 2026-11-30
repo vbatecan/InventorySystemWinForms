@@ -19,7 +19,6 @@ namespace InventorySystem.Forms.Manager
         public InventoryMonitoring()
         {
             InitializeComponent();
-            cmbStockStatus.SelectedIndex = 0;
             lblLowStockTitle.Text = $"Below {InventoryRow.LowStockLevel} Units";
         }
 

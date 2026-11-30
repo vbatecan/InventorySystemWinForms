@@ -31,6 +31,7 @@ namespace InventorySystem.Forms.Manager {
             }
 
             Text = "Edit Product";
+            lblDialogTitle.Text = "Edit Product";
             productId = product.ProductId;
             txtSku.Text = product.Sku;
             txtProductName.Text = product.ProductName;
