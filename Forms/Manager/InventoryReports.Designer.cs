@@ -179,7 +179,6 @@
             lblReportType.TabIndex = 5;
             lblReportType.Text = "Report Type:";
             lblReportType.TextAlign = ContentAlignment.MiddleLeft;
-            lblReportType.Click += lblReportType_Click;
             // 
             // cmbReportType
             // 
@@ -187,7 +186,7 @@
             cmbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbReportType.ForeColor = Color.FromArgb(10, 30, 70);
             cmbReportType.FormattingEnabled = true;
-            cmbReportType.Items.AddRange(new object[] { "Inventory Summary", "", "Stock Movement", "", "Low Stock Report", "", "Out of Stock Report" });
+            cmbReportType.Items.AddRange(new object[] { "Inventory Summary", "Stock Movement", "Low Stock Report", "Out of Stock Report" });
             cmbReportType.Location = new Point(120, 10);
             cmbReportType.Name = "cmbReportType";
             cmbReportType.Size = new Size(185, 23);
@@ -249,7 +248,6 @@
             // 
             cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Items.AddRange(new object[] { "All Categories", "", "Accessories", "", "Electronics", "", "Storage", "Furniture" });
             cmbCategory.Location = new Point(880, 10);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(160, 23);
@@ -268,6 +266,7 @@
             btnGenerateReport.TabIndex = 7;
             btnGenerateReport.Text = "Generate Report";
             btnGenerateReport.UseVisualStyleBackColor = false;
+            btnGenerateReport.Click += btnGenerateReport_Click;
             // 
             // btnExportExcel
             // 
@@ -282,6 +281,8 @@
             btnExportExcel.TabIndex = 8;
             btnExportExcel.Text = "Export Excel";
             btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.Enabled = false;
+            btnExportExcel.Click += btnExportExcel_Click;
             // 
             // btnExportPDF
             // 
@@ -296,6 +297,8 @@
             btnExportPDF.TabIndex = 9;
             btnExportPDF.Text = "Export PDF";
             btnExportPDF.UseVisualStyleBackColor = false;
+            btnExportPDF.Enabled = false;
+            btnExportPDF.Click += btnExportPdf_Click;
             // 
             // pnlTotalProducts
             // 
@@ -357,7 +360,7 @@
             lblTotalProductsCount.Name = "lblTotalProductsCount";
             lblTotalProductsCount.Size = new Size(65, 37);
             lblTotalProductsCount.TabIndex = 9;
-            lblTotalProductsCount.Text = "120";
+            lblTotalProductsCount.Text = "0";
             // 
             // lblTotalProductsTitle
             // 
@@ -382,7 +385,6 @@
             lblStockInTitle.TabIndex = 12;
             lblStockInTitle.Text = "Stock In";
             lblStockInTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblStockInTitle.Click += lblStockInTitle_Click;
             // 
             // lblStockInCount
             // 
@@ -392,7 +394,7 @@
             lblStockInCount.Name = "lblStockInCount";
             lblStockInCount.Size = new Size(49, 37);
             lblStockInCount.TabIndex = 11;
-            lblStockInCount.Text = "45";
+            lblStockInCount.Text = "0";
             // 
             // lblStockOutTitle
             // 
@@ -405,7 +407,6 @@
             lblStockOutTitle.TabIndex = 14;
             lblStockOutTitle.Text = "Stock Out";
             lblStockOutTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblStockOutTitle.Click += lblStockOutTitle_Click;
             // 
             // lblStockOutCount
             // 
@@ -415,7 +416,7 @@
             lblStockOutCount.Name = "lblStockOutCount";
             lblStockOutCount.Size = new Size(49, 37);
             lblStockOutCount.TabIndex = 13;
-            lblStockOutCount.Text = "28";
+            lblStockOutCount.Text = "0";
             // 
             // lblLowStockTitle
             // 
@@ -437,8 +438,7 @@
             lblLowStockCount.Name = "lblLowStockCount";
             lblLowStockCount.Size = new Size(49, 37);
             lblLowStockCount.TabIndex = 15;
-            lblLowStockCount.Text = "18";
-            lblLowStockCount.Click += lblLowStockCount_Click;
+            lblLowStockCount.Text = "0";
             // 
             // pictureBox1
             // 
@@ -450,7 +450,6 @@
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 11;
             pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
             // 
             // pictureBox2
             // 
@@ -484,7 +483,6 @@
             pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox4.TabIndex = 14;
             pictureBox4.TabStop = false;
-            pictureBox4.Click += pictureBox4_Click;
             // 
             // pnlReportDetails
             // 
@@ -591,7 +589,7 @@
             // 
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colCurrentStock.DefaultCellStyle = dataGridViewCellStyle9;
-            colCurrentStock.HeaderText = "Current Stock";
+            colCurrentStock.HeaderText = "Closing Stock";
             colCurrentStock.Name = "colCurrentStock";
             colCurrentStock.ReadOnly = true;
             colCurrentStock.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -635,7 +633,7 @@
             lblDistributionTitle.Name = "lblDistributionTitle";
             lblDistributionTitle.Size = new Size(148, 21);
             lblDistributionTitle.TabIndex = 1;
-            lblDistributionTitle.Text = "Stock Distribution";
+            lblDistributionTitle.Text = "Products by Stock Status";
             // 
             // chartStockDistribution
             // 
@@ -661,7 +659,7 @@
             series2.IsValueShownAsLabel = true;
             series2.IsVisibleInLegend = false;
             series2.Legend = "Legend1";
-            series2.Name = "Category Distribution";
+            series2.Name = "Stock Status";
             chartStockDistribution.Series.Add(series2);
             chartStockDistribution.Size = new Size(420, 340);
             chartStockDistribution.TabIndex = 2;
@@ -682,6 +680,10 @@
             Controls.Add(lblPageDescription);
             Controls.Add(lblPageTitle);
             Controls.Add(pnlPageHeader);
+            cmbReportType.SelectedIndexChanged += reportFilter_Changed;
+            cmbCategory.SelectedValueChanged += reportFilter_Changed;
+            dtpDateFrom.ValueChanged += reportFilter_Changed;
+            dtpDateTo.ValueChanged += reportFilter_Changed;
             ForeColor = Color.FromArgb(10, 30, 70);
             Name = "InventoryReports";
             Size = new Size(1387, 808);
