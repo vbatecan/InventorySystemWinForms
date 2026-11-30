@@ -19,7 +19,7 @@ namespace InventorySystem.Services {
         public int CountByCreatedAtRange(DateTime start, DateTime end)
         {
             using (MySqlConnection conn = Connection.GetConnection()) {
-                MySqlCommand cmd = new("SELECT * FROM StockMovements WHERE CreatedAt >= @startDate AND CreatedAt < @endDate", conn);
+                MySqlCommand cmd = new("SELECT COUNT(*) FROM StockMovements WHERE CreatedAt >= @startDate AND CreatedAt < @endDate", conn);
                 cmd.Parameters.AddWithValue("@startDate", start);
                 cmd.Parameters.AddWithValue("@endDate", end);
 

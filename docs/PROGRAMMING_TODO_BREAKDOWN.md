@@ -49,9 +49,9 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 
 [Forms/Staff/StaffDashboardControl.cs](../Forms/Staff/StaffDashboardControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Change the movement count query to return the number of matching rows.
-- [ ] Use the start of today and the start of tomorrow as the date range.
-- [ ] Clear the existing transaction rows before loading the latest results. Refresh both totals and rows.
+- [x] Change the movement count query to return the number of matching rows.
+- [x] Use the start of today and the start of tomorrow as the date range.
+- [x] Clear the existing transaction rows before loading the latest results. Refresh both totals and rows.
 - [ ] Test records near midnight and repeated use of Refresh.
 
 ### Implement the staff Stock History ledger and filters
