@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+
+using InventorySystem.Models;
 using InventorySystem.Services;
 
 namespace InventorySystem.Forms.Staff {
@@ -19,9 +22,9 @@ namespace InventorySystem.Forms.Staff {
 
         private void LoadRecords()
         {
-            var stockOutRecords = _stockMovementService.GetOutgoingMovements();
+            List<StockMovement> stockOutRecords = _stockMovementService.GetOutgoingMovements();
             dgvStockOutLog.Rows.Clear();
-            foreach (var movement in stockOutRecords) {
+            foreach (StockMovement movement in stockOutRecords) {
                 dgvStockOutLog.Rows.Add(
                     movement.MovementId,
                     movement.ProductId,
@@ -36,7 +39,7 @@ namespace InventorySystem.Forms.Staff {
 
         private void LoadComboBox()
         {
-            var products = _productService.All();
+            List<Product> products = _productService.All();
             cmbStockOutProducts.DataSource = products;
             cmbStockOutProducts.SelectedIndex = -1;
         }

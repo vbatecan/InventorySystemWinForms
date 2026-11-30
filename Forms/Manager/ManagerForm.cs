@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
+using InventorySystem.Models;
 using InventorySystem.Services;
 
 namespace InventorySystem.Forms.Manager {
@@ -54,23 +55,48 @@ namespace InventorySystem.Forms.Manager {
 
         private void LoadSuppliers()
         {
-            dgvSuppliers.DataSource = new SupplierService().All().Select(supplier => new {
-                Supplier = supplier.SupplierName, Contact = supplier.ContactPerson, supplier.Phone, supplier.Email, supplier.Address, Active = supplier.IsActive
-            }).ToList();
+            DataTable table = new DataTable();
+            table.Columns.Add("Supplier");
+            table.Columns.Add("Contact");
+            table.Columns.Add("Phone");
+            table.Columns.Add("Email");
+            table.Columns.Add("Address");
+            table.Columns.Add("Active");
+            List<Supplier> suppliers = new SupplierService().All();
+            for (int i = 0; i < suppliers.Count; i++) {
+                Supplier supplier = suppliers[i];
+                table.Rows.Add(supplier.SupplierName, supplier.ContactPerson,
+                    supplier.Phone, supplier.Email, supplier.Address, supplier.IsActive);
+            }
+            dgvSuppliers.DataSource = table;
         }
 
         private void LoadCategories()
         {
-            dgvCategories.DataSource = new CategoryService().All().Select(category => new {
-                Category = category.CategoryName, category.Description, Active = category.IsActive
-            }).ToList();
+            DataTable table = new DataTable();
+            table.Columns.Add("Category");
+            table.Columns.Add("Description");
+            table.Columns.Add("Active");
+            List<Category> categories = new CategoryService().All();
+            for (int i = 0; i < categories.Count; i++) {
+                Category category = categories[i];
+                table.Rows.Add(category.CategoryName, category.Description, category.IsActive);
+            }
+            dgvCategories.DataSource = table;
         }
 
         private void LoadUnits()
         {
-            dgvUnits.DataSource = new UnitsService().All().Select(unit => new {
-                Unit = unit.UnitName, Symbol = unit.UnitSymbol, Fractional = unit.AllowsFraction
-            }).ToList();
+            DataTable table = new DataTable();
+            table.Columns.Add("Unit");
+            table.Columns.Add("Symbol");
+            table.Columns.Add("Fractional");
+            List<Units> units = new UnitsService().All();
+            for (int i = 0; i < units.Count; i++) {
+                Units unit = units[i];
+                table.Rows.Add(unit.UnitName, unit.UnitSymbol, unit.AllowsFraction);
+            }
+            dgvUnits.DataSource = table;
         }
 
         private void ShowActivity()

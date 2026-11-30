@@ -1,9 +1,8 @@
-﻿using System;
+#nullable disable
+
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 using InventorySystem.Models;
@@ -15,7 +14,7 @@ namespace InventorySystem.Forms.Manager
     {
         private readonly InventoryService inventoryService = new InventoryService();
         private readonly ReportExportService exportService = new ReportExportService();
-        private InventoryReport? report;
+        private InventoryReport report;
 
         public InventoryReports()
         {
@@ -34,24 +33,41 @@ namespace InventorySystem.Forms.Manager
             cmbCategory.SelectedValue = 0;
         }
 
-        private string? GenerateReport()
+        private string GenerateReport()
         {
             DateTime from = dtpDateFrom.Value.Date;
             DateTime to = dtpDateTo.Value.Date;
             if (from > to) {
                 return "The start date must be on or before the end date.";
             }
-            if (cmbReportType.SelectedIndex < 0 || cmbCategory.SelectedValue is not int categoryId) {
+            if (cmbReportType.SelectedIndex < 0) {
                 return "Select a report type and category.";
             }
+            if (cmbCategory.SelectedValue == null) {
+                return "Select a report type and category.";
+            }
+
+            int categoryId = Convert.ToInt32(cmbCategory.SelectedValue);
 
             string reportType = cmbReportType.Text;
             List<InventoryRow> rows = inventoryService.GetInventory(from, to.AddDays(1), categoryId, reportType == "Stock Movement");
             if (reportType == "Low Stock Report") {
-                rows = rows.Where(row => row.IsLowStock).ToList();
+                List<InventoryRow> filteredRows = new List<InventoryRow>();
+                for (int i = 0; i < rows.Count; i++) {
+                    if (rows[i].IsLowStock) {
+                        filteredRows.Add(rows[i]);
+                    }
+                }
+                rows = filteredRows;
             }
             else if (reportType == "Out of Stock Report") {
-                rows = rows.Where(row => row.CurrentStock <= 0).ToList();
+                List<InventoryRow> filteredRows = new List<InventoryRow>();
+                for (int i = 0; i < rows.Count; i++) {
+                    if (rows[i].CurrentStock <= 0) {
+                        filteredRows.Add(rows[i]);
+                    }
+                }
+                rows = filteredRows;
             }
 
             InventoryReport generated = new InventoryReport();
@@ -79,7 +95,7 @@ namespace InventorySystem.Forms.Manager
                 dgvReportDetails.Rows.Add(row.Sku, row.ProductName, row.Category, row.OpeningStock,
                     row.StockIn, row.StockOut, row.CurrentStock, row.Status);
             }
-            foreach (var status in generated.GetStatusCounts()) {
+            foreach (KeyValuePair<string, int> status in generated.GetStatusCounts()) {
                 int point = chartStockDistribution.Series[0].Points.AddXY(status.Key, status.Value);
                 chartStockDistribution.Series[0].Points[point].LegendText = $"{status.Key} ({status.Value})";
             }
@@ -106,7 +122,7 @@ namespace InventorySystem.Forms.Manager
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
             try {
-                string? error = GenerateReport();
+                string error = GenerateReport();
                 if (error != null) {
                     MessageBox.Show(this, error, "Inventory Reports", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }

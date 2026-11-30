@@ -38,9 +38,24 @@ namespace InventorySystem.Forms.Manager
 
             inventory = inventoryService.GetCurrentInventory();
             lblTotalProductsCount.Text = inventory.Count.ToString();
-            lblInStockCount.Text = inventory.Count(product => product.Status == "In Stock").ToString();
-            lblLowStockCount.Text = inventory.Count(product => product.IsLowStock).ToString();
-            lblOutOfStockCount.Text = inventory.Count(product => product.CurrentStock <= 0).ToString();
+            int inStockCount = 0;
+            int lowStockCount = 0;
+            int outOfStockCount = 0;
+            for (int i = 0; i < inventory.Count; i++) {
+                InventoryRow product = inventory[i];
+                if (product.Status == "In Stock") {
+                    inStockCount++;
+                }
+                if (product.IsLowStock) {
+                    lowStockCount++;
+                }
+                if (product.CurrentStock <= 0) {
+                    outOfStockCount++;
+                }
+            }
+            lblInStockCount.Text = inStockCount.ToString();
+            lblLowStockCount.Text = lowStockCount.ToString();
+            lblOutOfStockCount.Text = outOfStockCount.ToString();
             ShowInventory();
             LoadTrend();
             ShowAlerts(GetAlerts(4));
@@ -94,7 +109,7 @@ namespace InventorySystem.Forms.Manager
             DataTable alerts = new DataTable();
             alerts.Columns.Add("Notification");
             alerts.Columns.Add("Date and Time");
-            foreach (InventoryRow product in inventory.OrderBy(row => row.CurrentStock)) {
+            foreach (InventoryRow product in inventory) {
                 if (product.IsLowStock) {
                     alerts.Rows.Add($"{product.ProductName} ({product.Sku}) - {product.Status}, {product.CurrentStock:0.###} remaining",
                         product.LastMovement?.ToString("g") ?? "");

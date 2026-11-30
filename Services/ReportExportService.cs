@@ -35,7 +35,7 @@ namespace InventorySystem.Services {
             sheet.Cell(4, 5).Value = "Products by Stock Status";
             sheet.Cell(4, 5).Style.Font.Bold = true;
             int statusIndex = 5;
-            foreach (var status in report.GetStatusCounts()) {
+            foreach (KeyValuePair<string, int> status in report.GetStatusCounts()) {
                 sheet.Cell(statusIndex, 5).Value = status.Key;
                 sheet.Cell(statusIndex, 6).Value = status.Value;
                 statusIndex++;
@@ -86,7 +86,7 @@ namespace InventorySystem.Services {
             Dictionary<string, int> counts = report.GetStatusCounts();
             if (counts.Count > 0) {
                 totals = section.AddParagraph("Products by Stock Status:");
-                foreach (var status in counts) {
+                foreach (KeyValuePair<string, int> status in counts) {
                     totals.AddFormattedText($"    {status.Key}: {status.Value}");
                 }
             }

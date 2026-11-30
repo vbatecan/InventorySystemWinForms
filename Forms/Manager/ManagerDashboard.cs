@@ -36,13 +36,31 @@ namespace InventorySystem.Forms.Manager
         {
             List<InventoryRow> inventory = inventoryService.GetCurrentInventory();
             lblNumProduct.Text = inventory.Count.ToString();
-            lblNumStocks.Text = inventory.Sum(product => product.CurrentStock).ToString("0.###");
-            lblNumLowStock.Text = inventory.Count(product => product.IsLowStock).ToString();
-            lblNumMovement.Text = inventory.Sum(product => product.MovementCount).ToString();
+            decimal totalStock = 0;
+            int lowStockCount = 0;
+            int movementCount = 0;
+            Dictionary<string, decimal> categoryTotals = new Dictionary<string, decimal>();
+            for (int i = 0; i < inventory.Count; i++) {
+                InventoryRow product = inventory[i];
+                totalStock = totalStock + product.CurrentStock;
+                movementCount = movementCount + product.MovementCount;
+                if (product.IsLowStock) {
+                    lowStockCount++;
+                }
+                if (categoryTotals.ContainsKey(product.Category)) {
+                    categoryTotals[product.Category] = categoryTotals[product.Category] + product.CurrentStock;
+                }
+                else {
+                    categoryTotals.Add(product.Category, product.CurrentStock);
+                }
+            }
+            lblNumStocks.Text = totalStock.ToString("0.###");
+            lblNumLowStock.Text = lowStockCount.ToString();
+            lblNumMovement.Text = movementCount.ToString();
 
             chartInventory.Series[0].Points.Clear();
-            foreach (var category in inventory.GroupBy(product => product.Category)) {
-                chartInventory.Series[0].Points.AddXY(category.Key, category.Sum(product => product.CurrentStock));
+            foreach (KeyValuePair<string, decimal> category in categoryTotals) {
+                chartInventory.Series[0].Points.AddXY(category.Key, category.Value);
             }
 
             dgvRecentActivity.Rows.Clear();

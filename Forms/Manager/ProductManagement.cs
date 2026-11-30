@@ -27,13 +27,30 @@ namespace InventorySystem.Forms.Manager
         public void LoadProducts()
         {
             categories = ManagerLookups.Categories();
-            units = new UnitsService().All().Select(unit => new LookupOption(unit.UnitId, unit.UnitName)).ToList();
-            suppliers = new SupplierService().All().Select(supplier => new LookupOption(supplier.SupplierId, supplier.SupplierName)).ToList();
+            units = new List<LookupOption>();
+            List<Units> allUnits = new UnitsService().All();
+            for (int i = 0; i < allUnits.Count; i++) {
+                Units unit = allUnits[i];
+                units.Add(new LookupOption(unit.UnitId, unit.UnitName));
+            }
+            suppliers = new List<LookupOption>();
+            List<Supplier> allSuppliers = new SupplierService().All();
+            for (int i = 0; i < allSuppliers.Count; i++) {
+                Supplier supplier = allSuppliers[i];
+                suppliers.Add(new LookupOption(supplier.SupplierId, supplier.SupplierName));
+            }
             suppliers.Insert(0, new LookupOption(0, "None"));
             ManagerLookups.Bind(cmbCategory, categories);
             ManagerLookups.Bind(cmbUnit, units);
             ManagerLookups.Bind(cmbSupplier, suppliers);
-            products = productService.All().OrderBy(product => product.ProductName).ThenBy(product => product.Sku).ToList();
+            products = productService.All();
+            products.Sort(delegate(Product left, Product right) {
+                int nameResult = left.ProductName.CompareTo(right.ProductName);
+                if (nameResult != 0) {
+                    return nameResult;
+                }
+                return left.Sku.CompareTo(right.Sku);
+            });
             ShowProducts();
         }
 

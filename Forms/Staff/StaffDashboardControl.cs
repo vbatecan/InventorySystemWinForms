@@ -31,18 +31,17 @@ namespace InventorySystem.Forms.Staff {
             List<StockMovement> movements = StockMovementService.All();
             dgvTransactions.Rows.Clear();
 
-            movements.ForEach(movement =>
-                {
-                    dgvTransactions.Rows.Add(
-                        movement.ProductId,
-                        movement.MovementType.ToString(),
-                        movement.Quantity,
-                        movement.StorageLocation ?? "",
-                        movement.ReferenceNo ?? "",
-                        movement.CreatedBy?.ToString() ?? ""
-                    );
-                }
-            );
+            for (int i = 0; i < movements.Count; i++) {
+                StockMovement movement = movements[i];
+                dgvTransactions.Rows.Add(
+                    movement.ProductId,
+                    movement.MovementType.ToString(),
+                    movement.Quantity,
+                    movement.StorageLocation ?? "",
+                    movement.ReferenceNo ?? "",
+                    movement.CreatedBy?.ToString() ?? ""
+                );
+            }
         }
 
         private void DashboardControl_Load(object sender, EventArgs e)
@@ -64,18 +63,17 @@ namespace InventorySystem.Forms.Staff {
             List<StockMovement> movements = StockMovementService.Find(searchTerm);
 
             dgvTransactions.Rows.Clear();
-            movements.ForEach(movement =>
-                {
-                    dgvTransactions.Rows.Add(
-                        movement.ProductId,
-                        movement.MovementType.ToString(),
-                        movement.Quantity,
-                        movement.StorageLocation ?? "",
-                        movement.ReferenceNo ?? "",
-                        movement.CreatedBy?.ToString() ?? ""
-                    );
-                }
-            );
+            for (int i = 0; i < movements.Count; i++) {
+                StockMovement movement = movements[i];
+                dgvTransactions.Rows.Add(
+                    movement.ProductId,
+                    movement.MovementType.ToString(),
+                    movement.Quantity,
+                    movement.StorageLocation ?? "",
+                    movement.ReferenceNo ?? "",
+                    movement.CreatedBy?.ToString() ?? ""
+                );
+            }
         }
     }
 }
