@@ -28,7 +28,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@supplierId", supplierId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return Supplier.FromReader(reader);
                 }
 

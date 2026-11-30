@@ -78,9 +78,9 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 
 [Services/StockService.cs](../Services/StockService.cs), [Services/SupplierService.cs](../Services/SupplierService.cs), [Services/ProductService.cs](../Services/ProductService.cs)
 
-- [ ] Advance each data reader before mapping a stock movement or supplier.
+- [x] Advance each data reader before mapping a stock movement or supplier.
 - [x] Return the existing missing-record error when no matching row is found.
-- [ ] Bind the product IDs as individual query parameters and handle an empty list.
+- [x] Bind the product IDs as individual query parameters and handle an empty list.
 - [ ] Test found and missing single records and product lists with zero, one, and several IDs.
 
 ### Connect manager navigation from login

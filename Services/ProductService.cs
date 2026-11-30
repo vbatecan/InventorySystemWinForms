@@ -28,7 +28,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@productId", productId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return Product.FromReader(reader);
                 }
 
@@ -43,7 +43,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@productName", productName);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return Product.FromReader(reader);
                 }
                 
@@ -53,12 +53,39 @@ namespace InventorySystem.Services {
 
         public List<Product> GetAllByProductId(List<int> productIds)
         {
+            if (productIds == null || productIds.Count == 0) {
+                return new List<Product>();
+            }
+
+            List<long> longIds = new List<long>();
+            for (int i = 0; i < productIds.Count; i++) {
+                longIds.Add(productIds[i]);
+            }
+
+            return GetAllByProductId(longIds);
+        }
+
+        public List<Product> GetAllByProductId(List<long> productIds)
+        {
+            if (productIds == null || productIds.Count == 0) {
+                return new List<Product>();
+            }
+
             List<Product> products = new();
-            
             using (MySqlConnection conn = Connection.GetConnection()) {
-                MySqlCommand cmd = new("SELECT * FROM Products WHERE ProductId IN @productIds", conn);
-                cmd.Parameters.AddWithValue("@productIds", productIds);
-                MySqlDataReader reader = cmd.ExecuteReader();
+                List<string> paramNames = new List<string>();
+                using MySqlCommand cmd = new MySqlCommand();
+                cmd.Connection = conn;
+
+                for (int i = 0; i < productIds.Count; i++) {
+                    string paramName = "@id" + i;
+                    paramNames.Add(paramName);
+                    cmd.Parameters.AddWithValue(paramName, productIds[i]);
+                }
+
+                cmd.CommandText = $"SELECT * FROM Products WHERE ProductId IN ({string.Join(", ", paramNames)})";
+
+                using MySqlDataReader reader = cmd.ExecuteReader();
                 while (reader.Read()) {
                     products.Add(Product.FromReader(reader));
                 }

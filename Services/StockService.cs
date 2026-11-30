@@ -30,7 +30,7 @@ namespace InventorySystem.Services {
                 cmd.Parameters.AddWithValue("@movementId", movementId);
                 MySqlDataReader reader = cmd.ExecuteReader();
 
-                if (reader.HasRows) {
+                if (reader.Read()) {
                     return StockMovement.FromReader(reader);
                 }
 
