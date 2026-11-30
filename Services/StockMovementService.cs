@@ -188,5 +188,68 @@ namespace InventorySystem.Services {
 
             return movements;
         }
+
+        public DataTable GetStockHistory(string? productSearch = null, int? categoryId = null, string? movementType = null, int? createdBy = null, int page = 0, int size = 100)
+        {
+            using (MySqlConnection conn = Connection.GetConnection()) {
+                string query = @"
+                    SELECT 
+                        sm.MovementId,
+                        sm.CreatedAt,
+                        p.ProductName,
+                        COALESCE(c.CategoryName, '—') AS CategoryName,
+                        sm.MovementType,
+                        sm.Quantity,
+                        COALESCE(sm.StorageLocation, '') AS StorageLocation,
+                        COALESCE(sm.ReferenceNo, '') AS ReferenceNo,
+                        COALESCE(sm.Remarks, '') AS Remarks,
+                        COALESCE(u.FullName, u.Username, '—') AS CreatedBy
+                    FROM StockMovements sm
+                    INNER JOIN Products p ON sm.ProductId = p.ProductId
+                    LEFT JOIN Categories c ON p.CategoryId = c.CategoryId
+                    LEFT JOIN Users u ON sm.CreatedBy = u.UserId
+                    WHERE 1=1";
+
+                using (MySqlCommand cmd = new MySqlCommand()) {
+                    if (!string.IsNullOrWhiteSpace(productSearch)) {
+                        query += " AND (p.ProductName LIKE @productSearch OR sm.ReferenceNo LIKE @productSearch OR sm.Remarks LIKE @productSearch)";
+                        cmd.Parameters.AddWithValue("@productSearch", "%" + productSearch.Trim() + "%");
+                    }
+
+                    if (categoryId.HasValue && categoryId.Value > 0) {
+                        query += " AND p.CategoryId = @categoryId";
+                        cmd.Parameters.AddWithValue("@categoryId", categoryId.Value);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(movementType) && movementType != "All" && movementType != "All Types") {
+                        query += " AND sm.MovementType = @movementType";
+                        cmd.Parameters.AddWithValue("@movementType", movementType.Trim());
+                    }
+
+                    if (createdBy.HasValue && createdBy.Value > 0) {
+                        query += " AND sm.CreatedBy = @createdBy";
+                        cmd.Parameters.AddWithValue("@createdBy", createdBy.Value);
+                    }
+
+                    query += " ORDER BY sm.CreatedAt DESC, sm.MovementId DESC";
+
+                    if (size > 0) {
+                        int offset = Math.Max(0, page) * size;
+                        query += " LIMIT @offset, @size";
+                        cmd.Parameters.AddWithValue("@offset", offset);
+                        cmd.Parameters.AddWithValue("@size", size);
+                    }
+
+                    cmd.CommandText = query;
+                    cmd.Connection = conn;
+
+                    using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd)) {
+                        DataTable table = new DataTable();
+                        adapter.Fill(table);
+                        return table;
+                    }
+                }
+            }
+        }
     }
 }

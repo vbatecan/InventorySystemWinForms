@@ -54,19 +54,19 @@ Use this file to track implementation steps. The two assignments and their share
 
 [Forms/Staff/StockControls/StockHistoryControl.cs](../Forms/Staff/StockControls/StockHistoryControl.cs), [Forms/Staff/StockControls/StockHistoryControl.Designer.cs](../Forms/Staff/StockControls/StockHistoryControl.Designer.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
-- [ ] Define the ledger columns and bind them to persisted movement records.
-- [ ] Load the product, category, movement type, and creator filter options.
-- [ ] Build a query that combines active filters and orders records newest first with a stable tie-breaker.
-- [ ] Wire Search and Clear. Reset the filters and any paging position when clearing.
+- [x] Define the ledger columns and bind them to persisted movement records.
+- [x] Load the product, category, movement type, and creator filter options.
+- [x] Build a query that combines active filters and orders records newest first with a stable tie-breaker.
+- [x] Wire Search and Clear. Reset the filters and any paging position when clearing.
 - [ ] Test combined filters, no matches, and legacy records with no creator.
 
 ### Resolve the unused create-user form
 
 [Forms/Admin/CreateUserForm.cs](../Forms/Admin/CreateUserForm.cs), [Forms/Admin/CreateUserForm.Designer.cs](../Forms/Admin/CreateUserForm.Designer.cs), [Forms/Admin/AdminForm.cs](../Forms/Admin/AdminForm.cs), [Forms/Admin/UserEditDialog.cs](../Forms/Admin/UserEditDialog.cs)
 
-- [ ] Confirm whether the standalone `CreateUserForm` is still needed. Keep the active Admin entry point working.
-- [ ] If the standalone form is needed, connect its role and active-status inputs and implement Cancel.
-- [ ] Verify the active Add User dialog saves each selected role and status and that Cancel creates no record.
+- [x] Confirm whether the standalone `CreateUserForm` is still needed. Keep the active Admin entry point working.
+- [x] If the standalone form is needed, connect its role and active-status inputs and implement Cancel.
+- [x] Verify the active Add User dialog saves each selected role and status and that Cancel creates no record.
 
 ## Assignment 2 — Manager screens and data lookups
 
