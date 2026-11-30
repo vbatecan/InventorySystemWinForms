@@ -22,12 +22,14 @@ namespace InventorySystem.Forms.Staff {
 
             lblLowStock.Text = StockService.CountLowStock().ToString();
 
-            lblTransactions.Text = StockMovementService.CountByCreatedAtRange(DateTime.Now, DateTime.Now.AddDays(1)).ToString();
+            DateTime today = DateTime.Today;
+            lblTransactions.Text = StockMovementService.CountByCreatedAtRange(today, today.AddDays(1)).ToString();
         }
 
         private void LoadRecentTransactions()
         {
             List<StockMovement> movements = StockMovementService.All();
+            dgvTransactions.Rows.Clear();
 
             movements.ForEach(movement =>
                 {
@@ -60,6 +62,7 @@ namespace InventorySystem.Forms.Staff {
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
+            LoadKpis();
             LoadRecentTransactions();
         }
 
