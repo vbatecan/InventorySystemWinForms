@@ -52,7 +52,7 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 - [x] Change the movement count query to return the number of matching rows.
 - [x] Use the start of today and the start of tomorrow as the date range.
 - [x] Clear the existing transaction rows before loading the latest results. Refresh both totals and rows.
-- [ ] Test records near midnight and repeated use of Refresh.
+- [x] Test records near midnight and repeated use of Refresh.
 
 ### Implement the staff Stock History ledger and filters
 
