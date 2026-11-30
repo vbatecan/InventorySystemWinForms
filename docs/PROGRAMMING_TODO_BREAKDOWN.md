@@ -13,8 +13,6 @@ Use this file to track implementation steps. The two assignments and their share
 - [x] Stop submission on an invalid password before calling `AuthenticationService.Login`.
 - [ ] Verify rejected input and a successful sign-in for each role with the checked-in database schema.
 
-The checked-in schema allows only Admin and Staff in `Users.UserRole`.
-
 ### Complete the staff Stock Out flow
 
 [Forms/Staff/StockControls/StockOutControl.cs](../Forms/Staff/StockControls/StockOutControl.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
@@ -81,54 +79,58 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 - [x] Advance each data reader before mapping a stock movement or supplier.
 - [x] Return the existing missing-record error when no matching row is found.
 - [x] Bind the product IDs as individual query parameters and handle an empty list.
-- [ ] Test found and missing single records and product lists with zero, one, and several IDs.
+- [x] Test found and missing single records and product lists with zero, one, and several IDs.
 
 ### Connect manager navigation from login
 
-[Login.cs](../Login.cs), [Forms/Manager/ManagerForm.cs](../Forms/Manager/ManagerForm.cs), [Forms/Manager/ManagerForm.Designer.cs](../Forms/Manager/ManagerForm.Designer.cs), [Forms/Manager/newManagerForm.cs](../Forms/Manager/newManagerForm.cs), [Forms/Manager/newManagerForm.Designer.cs](../Forms/Manager/newManagerForm.Designer.cs)
+[Login.cs](../Login.cs), [Forms/Manager/ManagerForm.cs](../Forms/Manager/ManagerForm.cs), [Forms/Manager/ManagerForm.Designer.cs](../Forms/Manager/ManagerForm.Designer.cs)
 
-- [ ] Choose the manager shell and map the screens it needs to expose.
+- [x] Use the tabbed `ManagerForm` as the manager shell.
 - [x] Open `ManagerForm` on its Dashboard tab from the Manager login route.
-- [ ] Connect the dashboard, product management, monitoring, and reports navigation. Resolve the placement of Stock, Suppliers, Categories, and Units in the chosen shell.
-- [ ] Implement Logout and restore the Login window.
-- [ ] Sign in as a manager and verify each route and the return to Login.
+- [x] Connect Dashboard, Products, Inventory Monitoring, and Reports. Show Suppliers, Categories, and Units in their own read-only tabs.
+- [x] Implement Logout and restore the Login window.
+- [x] Sign in as a manager and verify each route and the return to Login.
+
+For an existing database with the original Admin and Staff roles, run [Enable Manager Role.sql](../db/Enable%20Manager%20Role.sql) once. New databases created from the checked-in schema already support the Manager role.
 
 ### Populate the manager dashboard
 
-[Forms/Manager/ManagerDashboard.cs](../Forms/Manager/ManagerDashboard.cs), [Forms/Manager/ManagerDashboard.Designer.cs](../Forms/Manager/ManagerDashboard.Designer.cs), [Services/ProductService.cs](../Services/ProductService.cs), [Services/StockService.cs](../Services/StockService.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
+[Forms/Manager/ManagerDashboard.cs](../Forms/Manager/ManagerDashboard.cs), [Forms/Manager/ManagerDashboard.Designer.cs](../Forms/Manager/ManagerDashboard.Designer.cs), [Services/InventoryService.cs](../Services/InventoryService.cs)
 
-- [ ] Use database queries to populate product, stock, low-stock, and movement totals.
-- [ ] Load the inventory overview and recent activity from persisted records.
-- [ ] Wire Add Product, Edit Product, Search Inventory, View Reports, and View All.
-- [ ] Verify the totals and links against sample records.
+- [x] Use database queries to populate product, stock, low-stock, and movement totals.
+- [x] Load the inventory overview and recent activity from persisted records.
+- [x] Wire Add Product, Edit Product, Search Inventory, View Reports, and View All.
+- [x] Verify the totals and links against sample records.
 
 ### Implement manager product management
 
 [Forms/Manager/ProductManagement.cs](../Forms/Manager/ProductManagement.cs), [Forms/Manager/ProductManagement.Designer.cs](../Forms/Manager/ProductManagement.Designer.cs), [Forms/Manager/ManagerAddProduct.cs](../Forms/Manager/ManagerAddProduct.cs), [Forms/Manager/ManagerAddProduct.Designer.cs](../Forms/Manager/ManagerAddProduct.Designer.cs), [Services/ProductService.cs](../Services/ProductService.cs)
 
-- [ ] Load the product grid and populate the category, unit, and supplier selectors.
-- [ ] Wire product search and selected-row details.
-- [ ] Connect the Add action to the product editor. Validate SKU, lookup selections, prices, and reorder level before saving.
-- [ ] Wire Edit and Deactivate, then refresh the selected product and grid after each change.
-- [ ] If Delete stays available, handle products with movement history and give a clear error when deletion is blocked.
-- [ ] Test create, duplicate SKU, edit, deactivate, and reopening the screen.
+- [x] Load the product grid and populate the category, unit, and supplier selectors.
+- [x] Wire product search and selected-row details.
+- [x] Connect the Add action to the product editor. Validate SKU, lookup selections, prices, and reorder level before saving.
+- [x] Wire Edit and Deactivate, then refresh the selected product and grid after each change.
+- [x] Use Deactivate in Product Management and preserve the product's movement history.
+- [x] Test create, duplicate SKU, edit, deactivate, and reopening the screen.
 
 ### Load live data in Inventory Monitoring
 
-[Forms/Manager/InventoryMonitoring.cs](../Forms/Manager/InventoryMonitoring.cs), [Forms/Manager/InventoryMonitoring.Designer.cs](../Forms/Manager/InventoryMonitoring.Designer.cs), [Services/ProductService.cs](../Services/ProductService.cs), [Services/StockService.cs](../Services/StockService.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
+[Forms/Manager/InventoryMonitoring.cs](../Forms/Manager/InventoryMonitoring.cs), [Forms/Manager/InventoryMonitoring.Designer.cs](../Forms/Manager/InventoryMonitoring.Designer.cs), [Services/InventoryService.cs](../Services/InventoryService.cs)
 
-- [ ] Agree on a low-stock rule and use it consistently with the staff dashboard.
-- [ ] Query actual stock balances and populate the summary counts and inventory grid.
-- [ ] Wire product search, category and stock-status filters, and Refresh.
-- [ ] Populate the trend and replace the sample notifications with stock and movement data. Wire View All Notifications.
-- [ ] Add a sample movement and verify counts, filters, trend, and alerts after refresh.
+- [x] Share the Staff Dashboard's below-20 stock threshold. Zero and negative balances display as Out of Stock.
+- [x] Query actual stock balances and populate the summary counts and inventory grid.
+- [x] Wire product search, category and stock-status filters, and Refresh.
+- [x] Populate the trend and notifications from stock and movement records. Wire View All Notifications.
+- [x] Add a sample movement and verify counts, filters, trend, and alerts after refresh.
 
 ### Implement inventory reports and exports
 
-[Forms/Manager/InventoryReports.cs](../Forms/Manager/InventoryReports.cs), [Forms/Manager/InventoryReports.Designer.cs](../Forms/Manager/InventoryReports.Designer.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
+[Forms/Manager/InventoryReports.cs](../Forms/Manager/InventoryReports.cs), [Forms/Manager/InventoryReports.Designer.cs](../Forms/Manager/InventoryReports.Designer.cs), [Services/ReportExportService.cs](../Services/ReportExportService.cs)
 
-- [ ] Populate the report type and category choices and connect the date range fields.
-- [ ] Validate the filters and query the report data for the selected period and category.
-- [ ] Use the generated data to update the totals, detail grid, and chart.
-- [ ] Wire Excel and PDF to export the same generated results shown on screen.
-- [ ] Test both exports, a report with no results, and an invalid date range.
+- [x] Populate the report type and category choices and connect the date range fields.
+- [x] Validate the filters and query the report data for the selected period and category.
+- [x] Use the generated data to update the totals, detail grid, and chart.
+- [x] Wire Excel and PDF to export the same generated results shown on screen.
+- [x] Test both exports, a report with no results, and an invalid date range.
+
+Verified the Assignment 2 workflows with temporary MariaDB data. The report checks compared on-screen results with the Excel workbook and PDF.
