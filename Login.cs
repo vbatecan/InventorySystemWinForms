@@ -64,5 +64,10 @@ namespace InventorySystem
             txtPassword.Clear();
             Show();
         }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
