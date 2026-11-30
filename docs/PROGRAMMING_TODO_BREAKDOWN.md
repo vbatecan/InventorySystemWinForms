@@ -11,7 +11,8 @@ Use this file to track implementation steps. The two assignments and their share
 - [ ] Apply the same username trimming and required-field check in `Login` as in `UserEditDialog`.
 - [x] Use the account username for sign-in.
 - [x] Stop submission on an invalid password before calling `AuthenticationService.Login`.
-- [ ] Verify rejected input and a successful sign-in for each role with the checked-in database schema.
+- [x] Test rejected passwords and incorrect credentials, and verify valid Admin, Manager, and Staff sign-ins with the checked-in database schema.
+- [ ] Reject inactive accounts during sign-in.
 
 ### Complete the staff Stock Out flow
 
@@ -41,7 +42,7 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 - [x] Pass the authenticated user's ID from Login to the staff form and its two stock controls.
 - [x] Bind both product selectors to product IDs and display the product names.
 - [x] Pass the selected product ID and user ID into each movement write.
-- [ ] Test with two products that share a name and verify the saved product and creator IDs.
+- [x] Test with two products that share a name and verify the saved product and creator IDs.
 
 ### Correct the staff dashboard's daily count and refresh
 
@@ -57,16 +58,16 @@ The agreed flow checks stock and then inserts the movement. Two simultaneous sav
 [Forms/Staff/StockControls/StockHistoryControl.cs](../Forms/Staff/StockControls/StockHistoryControl.cs), [Forms/Staff/StockControls/StockHistoryControl.Designer.cs](../Forms/Staff/StockControls/StockHistoryControl.Designer.cs), [Services/StockMovementService.cs](../Services/StockMovementService.cs)
 
 - [x] Define the ledger columns and bind them to persisted movement records.
-- [x] Load the product, category, movement type, and creator filter options.
+- [x] Provide product search and load category, movement type, and creator filter options.
 - [x] Build a query that combines active filters and orders records newest first with a stable tie-breaker.
 - [x] Wire Search and Clear. Reset the filters and any paging position when clearing.
-- [ ] Test combined filters, no matches, and legacy records with no creator.
+- [x] Test combined filters, no matches, and legacy records with no creator.
 
 ### Resolve the unused create-user form
 
 [Forms/Admin/CreateUserForm.cs](../Forms/Admin/CreateUserForm.cs), [Forms/Admin/CreateUserForm.Designer.cs](../Forms/Admin/CreateUserForm.Designer.cs), [Forms/Admin/AdminForm.cs](../Forms/Admin/AdminForm.cs), [Forms/Admin/UserEditDialog.cs](../Forms/Admin/UserEditDialog.cs)
 
-- [x] Confirm whether the standalone `CreateUserForm` is still needed. Keep the active Admin entry point working.
+- [x] Keep `UserEditDialog` as the active Add User dialog. The standalone `CreateUserForm` has no active caller.
 - [x] Connect the standalone form's role and active-status inputs and implement Cancel.
 - [x] Verify the active Add User dialog saves each selected role and status and that Cancel creates no record.
 
