@@ -25,7 +25,7 @@ namespace InventorySystem.Models {
             return new Category(
                 reader.GetInt32("CategoryId"),
                 reader.GetString("CategoryName"),
-                reader.IsDBNull(reader.GetOrdinal("Description")) ? null : reader.GetString("Description"),
+                reader["Description"] as string,
                 reader.GetBoolean("IsActive")
             );
         }

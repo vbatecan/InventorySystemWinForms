@@ -52,7 +52,7 @@ namespace InventorySystem.Services {
                 int result = cmd.ExecuteNonQuery();
 
                 if (result <= 0) {
-                    throw new OperationFailedException("Failed to create stock movement");
+                    throw new InvalidOperationException("Failed to create stock movement");
                 }
             }
         }

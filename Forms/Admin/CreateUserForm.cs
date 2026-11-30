@@ -15,8 +15,8 @@ namespace InventorySystem.Forms.Admin
         public CreateUserForm()
         {
             InitializeComponent();
-            cbxUserRole.SelectedIndex = 1; // Default to Staff
-            cbxActive.SelectedIndex = 0;   // Default to True
+            cbxUserRole.SelectedIndex = 1;
+            cbxActive.SelectedIndex = 0;
         }
 
         private void btnSave_Click(object sender, EventArgs e)

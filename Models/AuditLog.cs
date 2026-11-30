@@ -32,12 +32,12 @@ namespace InventorySystem.Models {
         {
             return new AuditLog(
                 reader.GetInt64("AuditId"),
-                reader.IsDBNull(reader.GetOrdinal("ActorUserId")) ? null : reader.GetInt32("ActorUserId"),
+                reader["ActorUserId"] as int?,
                 reader.GetString("ActionType"),
                 reader.GetString("EntityName"),
-                reader.IsDBNull(reader.GetOrdinal("EntityId")) ? null : reader.GetInt64("EntityId"),
-                reader.IsDBNull(reader.GetOrdinal("OldData")) ? null : reader.GetString("OldData"),
-                reader.IsDBNull(reader.GetOrdinal("NewData")) ? null : reader.GetString("NewData"),
+                reader["EntityId"] as long?,
+                reader["OldData"] as string,
+                reader["NewData"] as string,
                 reader.GetDateTime("LoggedAt")
             );
         }

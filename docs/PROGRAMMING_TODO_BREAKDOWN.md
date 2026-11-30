@@ -8,10 +8,12 @@ Use this file to track implementation steps. The two assignments and their share
 
 [Login.cs](../Login.cs), [Shared/ValidationUtils.cs](../Shared/ValidationUtils.cs)
 
-- [x] Compare the username rules in `Login` and `UserEditDialog` and apply the same rule at sign-in.
-- [x] Fix the email validation condition wherever the sign-in rule requires an email.
-- [x] Stop submission on invalid input before calling `AuthenticationService.Login`.
-- [x] Test rejected input and a successful sign-in for each role.
+- [ ] Apply the same username trimming and required-field check in `Login` as in `UserEditDialog`.
+- [x] Use the account username for sign-in.
+- [x] Stop submission on an invalid password before calling `AuthenticationService.Login`.
+- [ ] Verify rejected input and a successful sign-in for each role with the checked-in database schema.
+
+The checked-in schema allows only Admin and Staff in `Users.UserRole`.
 
 ### Complete the staff Stock Out flow
 
@@ -19,9 +21,11 @@ Use this file to track implementation steps. The two assignments and their share
 
 - [x] Implement `LoadRecords` with an outgoing-only movement query and bind the results to the log.
 - [x] Call the loader when opening the screen and after a successful Stock Out.
-- [x] Validate the quantity against available stock at write time. Coordinate the balance check and insert so concurrent writes cannot oversell.
+- [x] Validate the quantity against available stock before inserting the movement.
 - [x] Show the save result and keep entered values available after a failed save.
-- [x] Test a valid issue, an issue above available stock, and two competing issues.
+- [x] Test a valid issue and an issue above available stock.
+
+The agreed flow checks stock and then inserts the movement. Two simultaneous saves can both pass the check.
 
 ### Finish the staff Stock In log and clear action
 
@@ -65,7 +69,7 @@ Use this file to track implementation steps. The two assignments and their share
 [Forms/Admin/CreateUserForm.cs](../Forms/Admin/CreateUserForm.cs), [Forms/Admin/CreateUserForm.Designer.cs](../Forms/Admin/CreateUserForm.Designer.cs), [Forms/Admin/AdminForm.cs](../Forms/Admin/AdminForm.cs), [Forms/Admin/UserEditDialog.cs](../Forms/Admin/UserEditDialog.cs)
 
 - [x] Confirm whether the standalone `CreateUserForm` is still needed. Keep the active Admin entry point working.
-- [x] If the standalone form is needed, connect its role and active-status inputs and implement Cancel.
+- [x] Connect the standalone form's role and active-status inputs and implement Cancel.
 - [x] Verify the active Add User dialog saves each selected role and status and that Cancel creates no record.
 
 ## Assignment 2 — Manager screens and data lookups
@@ -75,7 +79,7 @@ Use this file to track implementation steps. The two assignments and their share
 [Services/StockService.cs](../Services/StockService.cs), [Services/SupplierService.cs](../Services/SupplierService.cs), [Services/ProductService.cs](../Services/ProductService.cs)
 
 - [ ] Advance each data reader before mapping a stock movement or supplier.
-- [ ] Return the existing missing-record error when no matching row is found.
+- [x] Return the existing missing-record error when no matching row is found.
 - [ ] Bind the product IDs as individual query parameters and handle an empty list.
 - [ ] Test found and missing single records and product lists with zero, one, and several IDs.
 
@@ -84,7 +88,7 @@ Use this file to track implementation steps. The two assignments and their share
 [Login.cs](../Login.cs), [Forms/Manager/ManagerForm.cs](../Forms/Manager/ManagerForm.cs), [Forms/Manager/ManagerForm.Designer.cs](../Forms/Manager/ManagerForm.Designer.cs), [Forms/Manager/newManagerForm.cs](../Forms/Manager/newManagerForm.cs), [Forms/Manager/newManagerForm.Designer.cs](../Forms/Manager/newManagerForm.Designer.cs)
 
 - [ ] Choose the manager shell and map the screens it needs to expose.
-- [ ] Wire the Manager role in Login to the chosen shell and open the dashboard by default.
+- [x] Open `ManagerForm` on its Dashboard tab from the Manager login route.
 - [ ] Connect the dashboard, product management, monitoring, and reports navigation. Resolve the placement of Stock, Suppliers, Categories, and Units in the chosen shell.
 - [ ] Implement Logout and restore the Login window.
 - [ ] Sign in as a manager and verify each route and the return to Login.

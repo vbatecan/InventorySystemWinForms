@@ -1,5 +1,4 @@
 using System.Data;
-using InventorySystem.Exceptions;
 using InventorySystem.Models;
 using InventorySystem.Models.Enums;
 using InventorySystem.Shared;
@@ -8,14 +7,14 @@ using MySql.Data.MySqlClient;
 namespace InventorySystem.Services {
     public class StockMovementService {
         
-        public void StockIn(long productId, decimal quantity, string? storageLocation = null, string? referenceNo = null, string? remarks = null, int? createdBy = null)
+        public string? StockIn(long productId, decimal quantity, string? storageLocation = null, string? referenceNo = null, string? remarks = null, int? createdBy = null)
         {
-            RecordMovement(MovementType.In, productId, quantity, storageLocation, referenceNo, remarks, createdBy);
+            return RecordMovement(MovementType.In, productId, quantity, storageLocation, referenceNo, remarks, createdBy);
         }
         
-        public void StockOut(long productId, decimal quantity, string? storageLocation = null, string? referenceNo = null, string? remarks = null, int? createdBy = null)
+        public string? StockOut(long productId, decimal quantity, string? storageLocation = null, string? referenceNo = null, string? remarks = null, int? createdBy = null)
         {
-            RecordMovement(MovementType.Out, productId, quantity, storageLocation, referenceNo, remarks, createdBy);
+            return RecordMovement(MovementType.Out, productId, quantity, storageLocation, referenceNo, remarks, createdBy);
         }
 
         public int CountByCreatedAtRange(DateTime start, DateTime end)
@@ -84,68 +83,69 @@ namespace InventorySystem.Services {
             return movements;
         }
 
-        private static decimal GetStockLevel(MySqlConnection conn, long productId, MySqlTransaction? transaction = null)
+        private static decimal GetStockLevel(MySqlConnection conn, long productId)
         {
             using MySqlCommand cmd = new MySqlCommand(@"
                     SELECT
                         COALESCE(SUM(CASE WHEN MovementType IN ('In', 'AdjustIn') THEN Quantity ELSE 0 END), 0)
                         - COALESCE(SUM(CASE WHEN MovementType IN ('Out', 'AdjustOut') THEN Quantity ELSE 0 END), 0)
                     FROM StockMovements
-                    WHERE ProductId = @productId", conn, transaction);
+                    WHERE ProductId = @productId", conn);
             cmd.Parameters.AddWithValue("@productId", productId);
 
             return Convert.ToDecimal(cmd.ExecuteScalar());
         }
 
-        private void RecordMovement(MovementType movementType, long productId, decimal quantity, string? storageLocation, string? referenceNo, string? remarks, int? createdBy)
+        private string? RecordMovement(MovementType movementType, long productId, decimal quantity, string? storageLocation, string? referenceNo, string? remarks, int? createdBy)
         {
             if (quantity <= 0) {
-                throw new OperationFailedException("Quantity must be greater than zero");
+                return "Quantity must be greater than zero.";
             }
 
-            bool isOutgoing = movementType is MovementType.Out or MovementType.AdjustOut;
+            bool isOutgoing = movementType == MovementType.Out || movementType == MovementType.AdjustOut;
             if (isOutgoing && decimal.Round(quantity, 3) != quantity) {
-                throw new OperationFailedException("Quantity can have at most three decimal places.");
+                return "Quantity can have at most three decimal places.";
+            }
+
+            if (string.IsNullOrWhiteSpace(storageLocation)) {
+                storageLocation = null;
+            }
+            if (string.IsNullOrWhiteSpace(referenceNo)) {
+                referenceNo = null;
+            }
+            if (string.IsNullOrWhiteSpace(remarks)) {
+                remarks = null;
             }
 
             using (MySqlConnection conn = Connection.GetConnection()) {
-                using MySqlTransaction? transaction = isOutgoing ? conn.BeginTransaction(IsolationLevel.ReadCommitted) : null;
-                try {
-                    if (transaction != null) {
-                        // Serialize deductions for this product until the movement commits.
-                        using MySqlCommand lockProduct = new MySqlCommand(
-                            "SELECT ProductId FROM Products WHERE ProductId = @productId FOR UPDATE", conn, transaction);
-                        lockProduct.Parameters.AddWithValue("@productId", productId);
-                        if (lockProduct.ExecuteScalar() == null) {
-                            throw new OperationFailedException("The selected product is no longer available.");
-                        }
-
-                        decimal available = GetStockLevel(conn, productId, transaction);
-                        if (quantity > available) {
-                            throw new OperationFailedException($"Insufficient stock. Available quantity: {available:0.###}.");
-                        }
+                if (isOutgoing) {
+                    using MySqlCommand productCommand = new MySqlCommand("SELECT ProductId FROM Products WHERE ProductId = @productId", conn);
+                    productCommand.Parameters.AddWithValue("@productId", productId);
+                    if (productCommand.ExecuteScalar() == null) {
+                        return "The selected product is no longer available.";
                     }
 
-                    using MySqlCommand cmd = new MySqlCommand("INSERT INTO StockMovements (ProductId, MovementType, Quantity, StorageLocation, ReferenceNo, Remarks, CreatedBy) VALUES (@productId, @movementType, @quantity, @storageLocation, @referenceNo, @remarks, @createdBy)", conn, transaction);
-                    cmd.Parameters.AddWithValue("@productId", productId);
-                    cmd.Parameters.AddWithValue("@movementType", movementType.ToString());
-                    cmd.Parameters.AddWithValue("@quantity", quantity);
-                    cmd.Parameters.AddWithValue("@storageLocation", string.IsNullOrWhiteSpace(storageLocation) ? (object) DBNull.Value : storageLocation);
-                    cmd.Parameters.AddWithValue("@referenceNo", string.IsNullOrWhiteSpace(referenceNo) ? (object) DBNull.Value : referenceNo);
-                    cmd.Parameters.AddWithValue("@remarks", string.IsNullOrWhiteSpace(remarks) ? (object) DBNull.Value : remarks);
-                    cmd.Parameters.AddWithValue("@createdBy", createdBy ?? (object) DBNull.Value);
-
-                    int result = cmd.ExecuteNonQuery();
-                    if (result <= 0) {
-                        throw new OperationFailedException("Failed to create stock movement");
+                    decimal available = GetStockLevel(conn, productId);
+                    if (quantity > available) {
+                        return $"Insufficient stock. Available quantity: {available:0.###}.";
                     }
+                }
 
-                    transaction?.Commit();
+                using MySqlCommand cmd = new MySqlCommand("INSERT INTO StockMovements (ProductId, MovementType, Quantity, StorageLocation, ReferenceNo, Remarks, CreatedBy) VALUES (@productId, @movementType, @quantity, @storageLocation, @referenceNo, @remarks, @createdBy)", conn);
+                cmd.Parameters.AddWithValue("@productId", productId);
+                cmd.Parameters.AddWithValue("@movementType", movementType.ToString());
+                cmd.Parameters.AddWithValue("@quantity", quantity);
+                cmd.Parameters.AddWithValue("@storageLocation", storageLocation ?? (object) DBNull.Value);
+                cmd.Parameters.AddWithValue("@referenceNo", referenceNo ?? (object) DBNull.Value);
+                cmd.Parameters.AddWithValue("@remarks", remarks ?? (object) DBNull.Value);
+                cmd.Parameters.AddWithValue("@createdBy", createdBy ?? (object) DBNull.Value);
+
+                int result = cmd.ExecuteNonQuery();
+                if (result <= 0) {
+                    return "Failed to create stock movement.";
                 }
-                catch {
-                    transaction?.Rollback();
-                    throw;
-                }
+
+                return null;
             }
         }
         

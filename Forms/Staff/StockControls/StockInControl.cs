@@ -24,26 +24,20 @@ namespace InventorySystem.Forms.Staff
             InitializeComponent();
         }
 
-        // Loads only incoming movements (In / AdjustIn) from the database.
-        // No client-side filtering needed — the query already restricts the rows.
         private void LoadStockInRecords() {
-            try {
-                List<StockMovement> stockMovements = _stockMovementService.GetIncomingMovements();
-                dgvStockInLog.Rows.Clear();
+            List<StockMovement> stockMovements = _stockMovementService.GetIncomingMovements();
+            dgvStockInLog.Rows.Clear();
 
-                for (int i = 0; i < stockMovements.Count; i++) {
-                    StockMovement m = stockMovements[i];
-                    dgvStockInLog.Rows.Add(
-                        m.MovementId,
-                        m.ProductId,
-                        m.MovementType.ToString(),
-                        m.Quantity,
-                        m.StorageLocation,
-                        m.ReferenceNo,
-                        m.Remarks);
-                }
-            } catch (Exception ex) {
-                MessageBox.Show($"Could not load stock-in records: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            for (int i = 0; i < stockMovements.Count; i++) {
+                StockMovement m = stockMovements[i];
+                dgvStockInLog.Rows.Add(
+                    m.MovementId,
+                    m.ProductId,
+                    m.MovementType.ToString(),
+                    m.Quantity,
+                    m.StorageLocation,
+                    m.ReferenceNo,
+                    m.Remarks);
             }
         }
 
@@ -60,8 +54,6 @@ namespace InventorySystem.Forms.Staff
             }
         }
 
-        // Resets all entry fields.
-        // Uses SelectedIndex = -1 so the combo is cleared even when the list is empty.
         private void ClearEntry() {
             NumQuantity.Value = NumQuantity.Minimum;
             txtLocation.Clear();
@@ -81,10 +73,13 @@ namespace InventorySystem.Forms.Staff
             string storageLocation = txtLocation.Text;
             string referenceNo = txtRefNo.Text;
             string remarks = rtxtRemarks.Text;
-            int? createdBy = (_currentUserId.HasValue && _currentUserId.Value > 0) ? _currentUserId.Value : null;
+            int? createdBy = null;
+            if (_currentUserId.HasValue && _currentUserId.Value > 0) {
+                createdBy = _currentUserId.Value;
+            }
 
             try {
-                _stockMovementService.StockIn(
+                string? error = _stockMovementService.StockIn(
                     productId,
                     quantity,
                     storageLocation,
@@ -93,13 +88,21 @@ namespace InventorySystem.Forms.Staff
                     createdBy
                 );
 
-                // Only clear and refresh after a confirmed successful save.
+                if (error != null) {
+                    MessageBox.Show(error, "Stock In Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            } catch (Exception ex) {
+                MessageBox.Show($"Could not save stock in.\n\n{ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            ClearEntry();
+            try {
                 LoadStockInRecords();
-                ClearEntry();
                 MessageBox.Show("Stock in recorded successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             } catch (Exception ex) {
-                // Show the error but keep all entered values so the user can correct and retry.
-                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Stock in was saved, but the records could not be refreshed. Reopen Stock In to reload them.\n\n{ex.Message}", "Stock In Saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -109,7 +112,11 @@ namespace InventorySystem.Forms.Staff
 
         private void StockInControl_Load(object sender, EventArgs e) {
             ImportProductsToProductSelection();
-            LoadStockInRecords();
+            try {
+                LoadStockInRecords();
+            } catch (Exception ex) {
+                MessageBox.Show($"Could not load stock-in records: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }
