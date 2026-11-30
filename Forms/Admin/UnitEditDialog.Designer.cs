@@ -1,174 +1,9 @@
-namespace InventorySystem.Forms.Admin
-{
-    partial class UnitEditDialog
-    {
-        private System.ComponentModel.IContainer components = null;
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        #region Windows Form Designer generated code
-
-        private void InitializeComponent()
-        {
-            components = new System.ComponentModel.Container();
-            pnlDialogHeader = new Panel();
-            lblDialogTitle = new Label();
-            lblUnitName = new Label();
-            txtUnitName = new TextBox();
-            lblUnitSymbol = new Label();
-            txtUnitSymbol = new TextBox();
-            chkAllowsFraction = new CheckBox();
-            btnSave = new Button();
-            btnCancel = new Button();
-            errorProvider = new ErrorProvider(components);
-            pnlDialogHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
-            SuspendLayout();
-            // 
-            // pnlDialogHeader
-            // 
-            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
-            pnlDialogHeader.Controls.Add(lblDialogTitle);
-            pnlDialogHeader.Dock = DockStyle.Top;
-            pnlDialogHeader.Location = new Point(0, 0);
-            pnlDialogHeader.Name = "pnlDialogHeader";
-            pnlDialogHeader.Size = new Size(380, 42);
-            pnlDialogHeader.TabIndex = 0;
-            // 
-            // lblDialogTitle
-            // 
-            lblDialogTitle.AutoSize = true;
-            lblDialogTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblDialogTitle.ForeColor = Color.White;
-            lblDialogTitle.Location = new Point(20, 10);
-            lblDialogTitle.Name = "lblDialogTitle";
-            lblDialogTitle.Size = new Size(100, 21);
-            lblDialogTitle.TabIndex = 0;
-            lblDialogTitle.Text = "Add Unit";
-            // 
-            // lblUnitName
-            // 
-            lblUnitName.AutoSize = true;
-            lblUnitName.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            lblUnitName.ForeColor = Color.FromArgb(10, 30, 70);
-            lblUnitName.Location = new Point(24, 58);
-            lblUnitName.Name = "lblUnitName";
-            lblUnitName.Size = new Size(73, 17);
-            lblUnitName.TabIndex = 1;
-            lblUnitName.Text = "Unit Name";
-            // 
-            // txtUnitName
-            // 
-            txtUnitName.Location = new Point(24, 78);
-            txtUnitName.Name = "txtUnitName";
-            txtUnitName.Size = new Size(330, 23);
-            txtUnitName.TabIndex = 2;
-            // 
-            // lblUnitSymbol
-            // 
-            lblUnitSymbol.AutoSize = true;
-            lblUnitSymbol.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            lblUnitSymbol.ForeColor = Color.FromArgb(10, 30, 70);
-            lblUnitSymbol.Location = new Point(24, 114);
-            lblUnitSymbol.Name = "lblUnitSymbol";
-            lblUnitSymbol.Size = new Size(81, 17);
-            lblUnitSymbol.TabIndex = 3;
-            lblUnitSymbol.Text = "Unit Symbol";
-            // 
-            // txtUnitSymbol
-            // 
-            txtUnitSymbol.Location = new Point(24, 134);
-            txtUnitSymbol.Name = "txtUnitSymbol";
-            txtUnitSymbol.Size = new Size(160, 23);
-            txtUnitSymbol.TabIndex = 4;
-            // 
-            // chkAllowsFraction
-            // 
-            chkAllowsFraction.AutoSize = true;
-            chkAllowsFraction.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            chkAllowsFraction.ForeColor = Color.FromArgb(10, 30, 70);
-            chkAllowsFraction.Location = new Point(24, 170);
-            chkAllowsFraction.Name = "chkAllowsFraction";
-            chkAllowsFraction.Size = new Size(119, 21);
-            chkAllowsFraction.TabIndex = 5;
-            chkAllowsFraction.Text = "Allows Fraction";
-            chkAllowsFraction.UseVisualStyleBackColor = true;
-            // 
-            // btnSave
-            // 
-            btnSave.BackColor = Color.FromArgb(15, 75, 145);
-            btnSave.Cursor = Cursors.Hand;
-            btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(184, 210);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(80, 30);
-            btnSave.TabIndex = 6;
-            btnSave.Text = "Save";
-            btnSave.UseVisualStyleBackColor = false;
-            btnSave.Click += btnSave_Click;
-            // 
-            // btnCancel
-            // 
-            btnCancel.BackColor = Color.White;
-            btnCancel.Cursor = Cursors.Hand;
-            btnCancel.FlatStyle = FlatStyle.Flat;
-            btnCancel.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            btnCancel.ForeColor = Color.FromArgb(10, 39, 93);
-            btnCancel.Location = new Point(274, 210);
-            btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(80, 30);
-            btnCancel.TabIndex = 7;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = false;
-            btnCancel.Click += btnCancel_Click;
-            // 
-            // errorProvider
-            // 
-            errorProvider.ContainerControl = this;
-            // 
-            // UnitEditDialog
-            // 
-            AcceptButton = btnSave;
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
-            CancelButton = btnCancel;
-            ClientSize = new Size(380, 260);
-            Controls.Add(btnCancel);
-            Controls.Add(btnSave);
-            Controls.Add(chkAllowsFraction);
-            Controls.Add(txtUnitSymbol);
-            Controls.Add(lblUnitSymbol);
-            Controls.Add(txtUnitName);
-            Controls.Add(lblUnitName);
-            Controls.Add(pnlDialogHeader);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            Name = "UnitEditDialog";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Add Unit";
-            pnlDialogHeader.ResumeLayout(false);
-            pnlDialogHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
-        }
-
-        #endregion
-
+namespace InventorySystem.Forms.Admin {
+    partial class UnitEditDialog {
+        private System.ComponentModel.IContainer components;
         private Panel pnlDialogHeader;
         private Label lblDialogTitle;
+        private ErrorProvider errorProvider;
         private Label lblUnitName;
         private TextBox txtUnitName;
         private Label lblUnitSymbol;
@@ -176,6 +11,146 @@ namespace InventorySystem.Forms.Admin
         private CheckBox chkAllowsFraction;
         private Button btnSave;
         private Button btnCancel;
-        private ErrorProvider errorProvider;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) {
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            pnlDialogHeader = new Panel();
+            lblDialogTitle = new Label();
+            errorProvider = new ErrorProvider(components);
+            lblUnitName = new Label();
+            txtUnitName = new TextBox();
+            lblUnitSymbol = new Label();
+            txtUnitSymbol = new TextBox();
+            chkAllowsFraction = new CheckBox();
+            btnSave = new Button();
+            btnCancel = new Button();
+
+            SuspendLayout();
+            pnlDialogHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize) errorProvider).BeginInit();
+
+
+
+            pnlDialogHeader.Name = "pnlDialogHeader";
+            pnlDialogHeader.Dock = DockStyle.Top;
+            pnlDialogHeader.Height = 45;
+            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
+
+            lblDialogTitle.Name = "lblDialogTitle";
+            lblDialogTitle.Text = "Add Unit";
+            lblDialogTitle.AutoSize = true;
+            lblDialogTitle.ForeColor = Color.White;
+            lblDialogTitle.Location = new Point(15, 7);
+            lblDialogTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
+
+            errorProvider.ContainerControl = this;
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+
+            lblUnitName.Name = "lblUnitName";
+            lblUnitName.Text = "Unit name";
+            lblUnitName.AutoSize = true;
+            lblUnitName.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUnitName.Location = new Point(24, 64);
+            lblUnitName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            txtUnitName.Name = "txtUnitName";
+            txtUnitName.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUnitName.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtUnitName.Location = new Point(24, 85);
+            txtUnitName.Size = new Size(426, 25);
+            txtUnitName.TabIndex = 0;
+            txtUnitName.MaxLength = 50;
+
+            lblUnitSymbol.Name = "lblUnitSymbol";
+            lblUnitSymbol.Text = "Symbol";
+            lblUnitSymbol.AutoSize = true;
+            lblUnitSymbol.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUnitSymbol.Location = new Point(24, 120);
+            lblUnitSymbol.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+
+            txtUnitSymbol.Name = "txtUnitSymbol";
+            txtUnitSymbol.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUnitSymbol.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txtUnitSymbol.Location = new Point(24, 141);
+            txtUnitSymbol.Size = new Size(426, 25);
+            txtUnitSymbol.TabIndex = 1;
+            txtUnitSymbol.MaxLength = 15;
+
+            chkAllowsFraction.Name = "chkAllowsFraction";
+            chkAllowsFraction.ForeColor = Color.FromArgb(10, 30, 70);
+            chkAllowsFraction.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            chkAllowsFraction.AutoSize = true;
+            chkAllowsFraction.Text = "Allows fractional quantities";
+            chkAllowsFraction.Location = new Point(24, 178);
+            chkAllowsFraction.TabIndex = 2;
+
+            btnSave.Name = "btnSave";
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnSave.BackColor = Color.FromArgb(15, 75, 145);
+            btnSave.ForeColor = Color.White;
+            btnSave.Cursor = Cursors.Hand;
+            btnSave.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnSave.Location = new Point(350, 218);
+            btnSave.Size = new Size(104, 35);
+            btnSave.TabIndex = 4;
+
+            btnCancel.Name = "btnCancel";
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.FlatAppearance.BorderSize = 1;
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnCancel.BackColor = Color.White;
+            btnCancel.ForeColor = Color.FromArgb(15, 75, 145);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnCancel.Location = new Point(234, 218);
+            btnCancel.Size = new Size(104, 35);
+            btnCancel.TabIndex = 3;
+
+            pnlDialogHeader.Controls.Add(lblDialogTitle);
+            Controls.Add(lblUnitName);
+            Controls.Add(txtUnitName);
+            Controls.Add(lblUnitSymbol);
+            Controls.Add(txtUnitSymbol);
+            Controls.Add(chkAllowsFraction);
+            btnSave.Click += btnSave_Click;
+            btnCancel.Click += btnCancel_Click;
+            Controls.Add(btnCancel);
+            Controls.Add(btnSave);
+            Controls.Add(pnlDialogHeader);
+
+            AcceptButton = btnSave;
+            CancelButton = btnCancel;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(245, 248, 253);
+            ClientSize = new Size(480, 268);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "UnitEditDialog";
+            StartPosition = FormStartPosition.CenterParent;
+            ShowInTaskbar = false;
+            Text = "Add Unit";
+            ((System.ComponentModel.ISupportInitialize) errorProvider).EndInit();
+            pnlDialogHeader.ResumeLayout(false);
+            ResumeLayout(false);
+        }
     }
 }
