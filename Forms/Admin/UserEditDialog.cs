@@ -22,7 +22,7 @@ namespace InventorySystem.Forms.Admin
             cbxUserRole.Items.Add("Admin");
             cbxUserRole.Items.Add("Manager");
             cbxUserRole.Items.Add("Staff");
-            cbxUserRole.SelectedIndex = 2; // Default to Staff
+            cbxUserRole.SelectedIndex = 2;
 
             chkIsActive.Checked = true;
         }

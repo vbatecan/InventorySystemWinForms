@@ -84,7 +84,7 @@ namespace InventorySystem.Services {
                 int result = cmd.ExecuteNonQuery();
 
                 if (result <= 0) {
-                    throw new OperationFailedException("Failed to create product");
+                    throw new InvalidOperationException("Failed to create product");
                 }
             }
         }

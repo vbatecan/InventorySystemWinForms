@@ -100,10 +100,6 @@ namespace InventorySystem.Forms.Admin
             }
         }
 
-        // ==========================================
-        // DASHBOARD
-        // ==========================================
-
         private void LoadDashboard()
         {
             try
@@ -242,10 +238,6 @@ namespace InventorySystem.Forms.Admin
             ShowView(pnlUsersView, btnNavUsers);
             LoadUsers();
         }
-
-        // ==========================================
-        // USER MANAGEMENT
-        // ==========================================
 
         private void LoadUsers()
         {
@@ -406,10 +398,6 @@ namespace InventorySystem.Forms.Admin
                 MessageBox.Show("Failed to update user status: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // ==========================================
-        // CATEGORY MANAGEMENT
-        // ==========================================
 
         private void LoadCategories()
         {
@@ -596,10 +584,6 @@ namespace InventorySystem.Forms.Admin
                 MessageBox.Show("Failed to delete category: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // ==========================================
-        // UNIT MANAGEMENT
-        // ==========================================
 
         private void LoadUnits()
         {
