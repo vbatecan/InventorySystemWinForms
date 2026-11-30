@@ -8,7 +8,7 @@ namespace InventorySystem.Shared
 {
     public class Connection
     {
-        private static readonly string CONNECTION_STRING = "server=localhost;user=root;password=;database=ccp";
+        private static string CONNECTION_STRING = "server=148.222.53.51;database=u312211237_dcss_db;username=u312211237_dbuser;password=Paulgabrielcamacho21;";
 
         public static MySqlConnection GetConnection()
         {
