@@ -213,6 +213,7 @@
             btnRefresh.TabIndex = 2;
             btnRefresh.Text = "↻ Refresh";
             btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
             // 
             // cmbStockStatus
             // 
@@ -224,6 +225,8 @@
             cmbStockStatus.Name = "cmbStockStatus";
             cmbStockStatus.Size = new Size(175, 23);
             cmbStockStatus.TabIndex = 2;
+            cmbStockStatus.Items.AddRange(new object[] { "All Statuses", "In Stock", "Low Stock", "Out of Stock" });
+            cmbStockStatus.SelectionChangeCommitted += filter_SelectionChangeCommitted;
             // 
             // lblStockStatus
             // 
@@ -247,6 +250,7 @@
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(175, 23);
             cmbCategory.TabIndex = 2;
+            cmbCategory.SelectionChangeCommitted += filter_SelectionChangeCommitted;
             // 
             // lblCategory
             // 
@@ -270,6 +274,7 @@
             btnSearch.TabIndex = 2;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
             // 
             // txtSearchProduct
             // 
@@ -399,7 +404,7 @@
             // colLastUpdated
             // 
             colLastUpdated.FillWeight = 593.4012F;
-            colLastUpdated.HeaderText = "Last Updated";
+            colLastUpdated.HeaderText = "Last Movement";
             colLastUpdated.Name = "colLastUpdated";
             colLastUpdated.ReadOnly = true;
             colLastUpdated.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -453,7 +458,6 @@
             pnlOutOfStock.Padding = new Padding(5);
             pnlOutOfStock.Size = new Size(178, 106);
             pnlOutOfStock.TabIndex = 4;
-            pnlOutOfStock.Paint += pnlOutOfStock_Paint;
             // 
             // lblOutOfStockTitle
             // 
@@ -474,7 +478,6 @@
             lblOutOfStockCount.TabIndex = 9;
             lblOutOfStockCount.Text = "0";
             lblOutOfStockCount.TextAlign = ContentAlignment.MiddleCenter;
-            lblOutOfStockCount.Click += lblOutOfStockCount_Click;
             // 
             // pictureBox3
             // 
@@ -485,7 +488,6 @@
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 6;
             pictureBox3.TabStop = false;
-            pictureBox3.Click += pictureBox3_Click;
             // 
             // pnlInStock
             // 
@@ -518,7 +520,6 @@
             lblInStockCount.TabIndex = 5;
             lblInStockCount.Text = "0";
             lblInStockCount.TextAlign = ContentAlignment.MiddleCenter;
-            lblInStockCount.Click += lblInStockCount_Click;
             // 
             // pictureBox4
             // 
@@ -542,7 +543,6 @@
             pnlLowStock.Padding = new Padding(5);
             pnlLowStock.Size = new Size(178, 106);
             pnlLowStock.TabIndex = 4;
-            pnlLowStock.Paint += panel4_Paint;
             // 
             // lblLowStockTitle
             // 
@@ -584,7 +584,6 @@
             lblSummaryTitle.Size = new Size(250, 32);
             lblSummaryTitle.TabIndex = 4;
             lblSummaryTitle.Text = "Stock Summary";
-            lblSummaryTitle.Click += lblSummaryTitle_Click;
             // 
             // pnlSummaryHeader
             // 
@@ -626,7 +625,6 @@
             lblTotalProductsCount.TabIndex = 4;
             lblTotalProductsCount.Text = "0";
             lblTotalProductsCount.TextAlign = ContentAlignment.MiddleCenter;
-            lblTotalProductsCount.Click += lblTotalProductsCount_Click;
             // 
             // pictureBox1
             // 
@@ -637,7 +635,6 @@
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 4;
             pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
             // 
             // pnlStockTrend
             // 
@@ -684,7 +681,7 @@
             series1.Legend = "Legend1";
             series1.MarkerSize = 7;
             series1.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series1.Name = "Total Stock";
+            series1.Name = "Stock In";
             series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.String;
             series1.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
             series2.BorderWidth = 3;
@@ -694,7 +691,7 @@
             series2.Legend = "Legend1";
             series2.MarkerSize = 7;
             series2.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series2.Name = "Low Stock Items";
+            series2.Name = "Stock Out";
             series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.String;
             series2.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
             chartStockTrend.Series.Add(series1);
@@ -702,7 +699,6 @@
             chartStockTrend.Size = new Size(873, 213);
             chartStockTrend.TabIndex = 3;
             chartStockTrend.Text = "chart1";
-            chartStockTrend.Click += chartStockTrend_Click;
             // 
             // pictureBox5
             // 
@@ -761,6 +757,7 @@
             btnViewAllNotifications.Text = "View All Notifications →";
             btnViewAllNotifications.TextAlign = ContentAlignment.MiddleRight;
             btnViewAllNotifications.UseVisualStyleBackColor = true;
+            btnViewAllNotifications.Click += btnViewAllNotifications_Click;
             // 
             // pnlAlert4
             // 
@@ -781,7 +778,7 @@
             lblAlertTime4.Name = "lblAlertTime4";
             lblAlertTime4.Size = new Size(56, 15);
             lblAlertTime4.TabIndex = 7;
-            lblAlertTime4.Text = "07:20 AM";
+            lblAlertTime4.Text = "";
             // 
             // lblAlert4
             // 
@@ -790,7 +787,7 @@
             lblAlert4.Name = "lblAlert4";
             lblAlert4.Size = new Size(285, 14);
             lblAlert4.TabIndex = 7;
-            lblAlert4.Text = "New stock added: Laptop Stand (20 pcs).";
+            lblAlert4.Text = "";
             // 
             // picAlert4
             // 
@@ -821,7 +818,7 @@
             label2.Name = "label2";
             label2.Size = new Size(56, 15);
             label2.TabIndex = 6;
-            label2.Text = "07:35 AM";
+            label2.Text = "";
             // 
             // lblAlert3
             // 
@@ -830,7 +827,7 @@
             lblAlert3.Name = "lblAlert3";
             lblAlert3.Size = new Size(285, 14);
             lblAlert3.TabIndex = 6;
-            lblAlert3.Text = "External SSD 1TB is running low.";
+            lblAlert3.Text = "";
             // 
             // picAlert3
             // 
@@ -861,7 +858,7 @@
             lblAlertTime2.Name = "lblAlertTime2";
             lblAlertTime2.Size = new Size(56, 15);
             lblAlertTime2.TabIndex = 5;
-            lblAlertTime2.Text = "07:55 AM";
+            lblAlertTime2.Text = "";
             // 
             // lblAlert2
             // 
@@ -870,7 +867,7 @@
             lblAlert2.Name = "lblAlert2";
             lblAlert2.Size = new Size(285, 14);
             lblAlert2.TabIndex = 5;
-            lblAlert2.Text = "USB-C Cable is out of stock.";
+            lblAlert2.Text = "";
             // 
             // picAlert2
             // 
@@ -901,7 +898,7 @@
             lblAlertTime1.Name = "lblAlertTime1";
             lblAlertTime1.Size = new Size(56, 15);
             lblAlertTime1.TabIndex = 4;
-            lblAlertTime1.Text = "08:30 AM";
+            lblAlertTime1.Text = "";
             // 
             // lblAlert1
             // 
@@ -910,7 +907,7 @@
             lblAlert1.Name = "lblAlert1";
             lblAlert1.Size = new Size(285, 14);
             lblAlert1.TabIndex = 4;
-            lblAlert1.Text = "Bluetooth Keyboard is running low.";
+            lblAlert1.Text = "";
             // 
             // picAlert1
             // 
@@ -966,7 +963,6 @@
             MinimumSize = new Size(1000, 650);
             Name = "InventoryMonitoring";
             Size = new Size(1387, 808);
-            Load += InventoryMonitoring_Load;
             pnlPageHeader.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)picPageIcon).EndInit();
             pnlFilters.ResumeLayout(false);
