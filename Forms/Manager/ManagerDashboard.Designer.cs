@@ -28,39 +28,30 @@ namespace InventorySystem.Forms.Manager
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
             lblTitle = new Label();
             lblSubTitle = new Label();
-            picTitle = new PictureBox();
             panel1 = new Panel();
             panel2 = new Panel();
             lblNumProduct = new Label();
             lblTotalProducts = new Label();
-            picProducts = new PictureBox();
             panel3 = new Panel();
             lblNumStocks = new Label();
             lblTotalStock = new Label();
-            picStock = new PictureBox();
             panel4 = new Panel();
             lblNumLowStock = new Label();
             lblLowStock = new Label();
-            picLowStock = new PictureBox();
             panel5 = new Panel();
             lblNumMovement = new Label();
             lblTotalMovement = new Label();
-            picMovements = new PictureBox();
             pnlInventoryOverview = new Panel();
             chartInventory = new System.Windows.Forms.DataVisualization.Charting.Chart();
             pnlInventoryOverviewSub = new Panel();
             picInventory = new PictureBox();
             lblInventoryOverview = new Label();
             pnlQuickActions = new Panel();
-            picView = new PictureBox();
-            picEdit = new PictureBox();
-            picSearch = new PictureBox();
-            picAdd = new PictureBox();
             btnViewReports = new Button();
             btnSearchInventory = new Button();
             btnEditProduct = new Button();
@@ -78,31 +69,40 @@ namespace InventorySystem.Forms.Manager
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)picTitle).BeginInit();
+            picPageIcon = new PictureBox();
+            pictureBox2 = new PictureBox();
+            pictureBox4 = new PictureBox();
+            pictureBox3 = new PictureBox();
+            pictureBox5 = new PictureBox();
+            pictureBox6 = new PictureBox();
+            pictureBox7 = new PictureBox();
+            pictureBox8 = new PictureBox();
+            pictureBox9 = new PictureBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picProducts).BeginInit();
             panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picStock).BeginInit();
             panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picLowStock).BeginInit();
             panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picMovements).BeginInit();
             pnlInventoryOverview.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartInventory).BeginInit();
             pnlInventoryOverviewSub.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInventory).BeginInit();
             pnlQuickActions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picView).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picEdit).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picSearch).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picAdd).BeginInit();
             pnlQuickActionsSub.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picActions).BeginInit();
             pnlRecentActivity.SuspendLayout();
             panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentActivity).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picPageIcon).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -110,7 +110,7 @@ namespace InventorySystem.Forms.Manager
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(10, 39, 93);
-            lblTitle.Location = new Point(64, 9);
+            lblTitle.Location = new Point(71, 9);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(279, 37);
             lblTitle.TabIndex = 0;
@@ -120,27 +120,18 @@ namespace InventorySystem.Forms.Manager
             // 
             lblSubTitle.AutoSize = true;
             lblSubTitle.ForeColor = Color.FromArgb(20, 45, 85);
-            lblSubTitle.Location = new Point(69, 45);
+            lblSubTitle.Location = new Point(76, 45);
             lblSubTitle.Name = "lblSubTitle";
             lblSubTitle.Size = new Size(305, 15);
             lblSubTitle.TabIndex = 1;
             lblSubTitle.Text = "Overview of inventory, products, and reports at a glance.";
             // 
-            // picTitle
-            // 
-            picTitle.Image = Properties.Resources.Jakeeeee;
-            picTitle.Location = new Point(11, 13);
-            picTitle.Name = "picTitle";
-            picTitle.Size = new Size(48, 52);
-            picTitle.TabIndex = 2;
-            picTitle.TabStop = false;
-            // 
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(245, 248, 253);
+            panel1.Controls.Add(picPageIcon);
             panel1.Controls.Add(lblTitle);
-            panel1.Controls.Add(picTitle);
             panel1.Controls.Add(lblSubTitle);
             panel1.Location = new Point(8, 9);
             panel1.Name = "panel1";
@@ -149,11 +140,11 @@ namespace InventorySystem.Forms.Manager
             // 
             // panel2
             // 
-            panel2.BackColor = Color.FromArgb(220, 233, 252);
+            panel2.BackColor = Color.Transparent;
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(pictureBox2);
             panel2.Controls.Add(lblNumProduct);
             panel2.Controls.Add(lblTotalProducts);
-            panel2.Controls.Add(picProducts);
             panel2.Location = new Point(8, 93);
             panel2.Name = "panel2";
             panel2.Size = new Size(237, 95);
@@ -181,21 +172,13 @@ namespace InventorySystem.Forms.Manager
             lblTotalProducts.TabIndex = 1;
             lblTotalProducts.Text = "Total Products ";
             // 
-            // picProducts
-            // 
-            picProducts.Location = new Point(11, 20);
-            picProducts.Name = "picProducts";
-            picProducts.Size = new Size(50, 50);
-            picProducts.TabIndex = 0;
-            picProducts.TabStop = false;
-            // 
             // panel3
             // 
-            panel3.BackColor = Color.FromArgb(220, 233, 252);
+            panel3.BackColor = Color.Transparent;
             panel3.BorderStyle = BorderStyle.FixedSingle;
+            panel3.Controls.Add(pictureBox4);
             panel3.Controls.Add(lblNumStocks);
             panel3.Controls.Add(lblTotalStock);
-            panel3.Controls.Add(picStock);
             panel3.Location = new Point(251, 93);
             panel3.Name = "panel3";
             panel3.Size = new Size(237, 95);
@@ -223,21 +206,13 @@ namespace InventorySystem.Forms.Manager
             lblTotalStock.TabIndex = 1;
             lblTotalStock.Text = "Total Stock";
             // 
-            // picStock
-            // 
-            picStock.Location = new Point(12, 20);
-            picStock.Name = "picStock";
-            picStock.Size = new Size(50, 50);
-            picStock.TabIndex = 0;
-            picStock.TabStop = false;
-            // 
             // panel4
             // 
-            panel4.BackColor = Color.FromArgb(220, 233, 252);
+            panel4.BackColor = Color.Transparent;
             panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(pictureBox3);
             panel4.Controls.Add(lblNumLowStock);
             panel4.Controls.Add(lblLowStock);
-            panel4.Controls.Add(picLowStock);
             panel4.Location = new Point(495, 93);
             panel4.Name = "panel4";
             panel4.Size = new Size(237, 95);
@@ -265,21 +240,13 @@ namespace InventorySystem.Forms.Manager
             lblLowStock.TabIndex = 1;
             lblLowStock.Text = "Low Stock Items";
             // 
-            // picLowStock
-            // 
-            picLowStock.Location = new Point(12, 20);
-            picLowStock.Name = "picLowStock";
-            picLowStock.Size = new Size(50, 50);
-            picLowStock.TabIndex = 0;
-            picLowStock.TabStop = false;
-            // 
             // panel5
             // 
-            panel5.BackColor = Color.FromArgb(220, 233, 252);
+            panel5.BackColor = Color.Transparent;
             panel5.BorderStyle = BorderStyle.FixedSingle;
+            panel5.Controls.Add(pictureBox5);
             panel5.Controls.Add(lblNumMovement);
             panel5.Controls.Add(lblTotalMovement);
-            panel5.Controls.Add(picMovements);
             panel5.Location = new Point(738, 93);
             panel5.Name = "panel5";
             panel5.Size = new Size(237, 95);
@@ -307,14 +274,6 @@ namespace InventorySystem.Forms.Manager
             lblTotalMovement.TabIndex = 1;
             lblTotalMovement.Text = "Total Movement";
             // 
-            // picMovements
-            // 
-            picMovements.Location = new Point(11, 20);
-            picMovements.Name = "picMovements";
-            picMovements.Size = new Size(50, 50);
-            picMovements.TabIndex = 0;
-            picMovements.TabStop = false;
-            // 
             // pnlInventoryOverview
             // 
             pnlInventoryOverview.BackColor = Color.White;
@@ -330,17 +289,17 @@ namespace InventorySystem.Forms.Manager
             // 
             chartInventory.BorderlineColor = Color.Transparent;
             chartInventory.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid;
-            chartArea1.Name = "ChartArea1";
-            chartInventory.ChartAreas.Add(chartArea1);
+            chartArea5.Name = "ChartArea1";
+            chartInventory.ChartAreas.Add(chartArea5);
             chartInventory.Dock = DockStyle.Bottom;
-            legend1.Name = "Legend1";
-            chartInventory.Legends.Add(legend1);
+            legend5.Name = "Legend1";
+            chartInventory.Legends.Add(legend5);
             chartInventory.Location = new Point(0, 43);
             chartInventory.Name = "chartInventory";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chartInventory.Series.Add(series1);
+            series5.ChartArea = "ChartArea1";
+            series5.Legend = "Legend1";
+            series5.Name = "Series1";
+            chartInventory.Series.Add(series5);
             chartInventory.Size = new Size(565, 160);
             chartInventory.TabIndex = 2;
             // 
@@ -377,10 +336,10 @@ namespace InventorySystem.Forms.Manager
             // pnlQuickActions
             // 
             pnlQuickActions.BorderStyle = BorderStyle.FixedSingle;
-            pnlQuickActions.Controls.Add(picView);
-            pnlQuickActions.Controls.Add(picEdit);
-            pnlQuickActions.Controls.Add(picSearch);
-            pnlQuickActions.Controls.Add(picAdd);
+            pnlQuickActions.Controls.Add(pictureBox9);
+            pnlQuickActions.Controls.Add(pictureBox8);
+            pnlQuickActions.Controls.Add(pictureBox7);
+            pnlQuickActions.Controls.Add(pictureBox6);
             pnlQuickActions.Controls.Add(btnViewReports);
             pnlQuickActions.Controls.Add(btnSearchInventory);
             pnlQuickActions.Controls.Add(btnEditProduct);
@@ -390,38 +349,6 @@ namespace InventorySystem.Forms.Manager
             pnlQuickActions.Name = "pnlQuickActions";
             pnlQuickActions.Size = new Size(391, 205);
             pnlQuickActions.TabIndex = 9;
-            // 
-            // picView
-            // 
-            picView.Location = new Point(277, 130);
-            picView.Name = "picView";
-            picView.Size = new Size(30, 30);
-            picView.TabIndex = 8;
-            picView.TabStop = false;
-            // 
-            // picEdit
-            // 
-            picEdit.Location = new Point(90, 130);
-            picEdit.Name = "picEdit";
-            picEdit.Size = new Size(30, 30);
-            picEdit.TabIndex = 7;
-            picEdit.TabStop = false;
-            // 
-            // picSearch
-            // 
-            picSearch.Location = new Point(277, 55);
-            picSearch.Name = "picSearch";
-            picSearch.Size = new Size(30, 30);
-            picSearch.TabIndex = 6;
-            picSearch.TabStop = false;
-            // 
-            // picAdd
-            // 
-            picAdd.Location = new Point(90, 55);
-            picAdd.Name = "picAdd";
-            picAdd.Size = new Size(30, 30);
-            picAdd.TabIndex = 5;
-            picAdd.TabStop = false;
             // 
             // btnViewReports
             // 
@@ -605,6 +532,105 @@ namespace InventorySystem.Forms.Manager
             Column4.Name = "Column4";
             Column4.ReadOnly = true;
             // 
+            // picPageIcon
+            // 
+            picPageIcon.BackColor = Color.Transparent;
+            picPageIcon.Image = Properties.Resources.image_removebg_preview__1_;
+            picPageIcon.Location = new Point(6, 7);
+            picPageIcon.Name = "picPageIcon";
+            picPageIcon.Size = new Size(64, 64);
+            picPageIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            picPageIcon.TabIndex = 4;
+            picPageIcon.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.BackColor = Color.Transparent;
+            pictureBox2.Image = Properties.Resources.O3L53QbMUaqEe6s3iy5BuqEy1L46DytZKtucqEbKXfwEVZX0QPqaW0y7wrpiMMGUbflrOYDEV8KS_QtWRByOY_Wpyhii4WTbPhg_z1a79WqUIaUlbvPCKZDjRwqiE236hvtrNhPEZ0ifvhkQZd9W5sVcMhRLwGJhW0qbEbIJoonJrIS_b5WC0ZFF0cTclPw6;
+            pictureBox2.Location = new Point(13, 19);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(50, 50);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 12;
+            pictureBox2.TabStop = false;
+            // 
+            // pictureBox4
+            // 
+            pictureBox4.BackColor = Color.Transparent;
+            pictureBox4.Image = Properties.Resources.U4PBa6Apck09PUjDqghEfT4aBc2RHXycuscwvxPnjRa2eggbsXFL1ql8zc43coOOXRO__dx8SwOgexxviwPcqXx63qx9Du5UlIf6uHE9SSqFD81JWuAbkflBipRn8As2lraCYImn5__WF_W7e5teI_9iQKcQ9f48IdQ6rUL5mjz7pvzJh9lvlNYjs3oYx5pj;
+            pictureBox4.Location = new Point(13, 21);
+            pictureBox4.Name = "pictureBox4";
+            pictureBox4.Size = new Size(50, 50);
+            pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox4.TabIndex = 15;
+            pictureBox4.TabStop = false;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.BackColor = Color.Transparent;
+            pictureBox3.Image = Properties.Resources._08zsf0_j21mhTSL6wjmBEZyqmaOh0JYcRIrbfiAM854kwCeEZIMyyLApI_Kav4QIiwOR4yyrSKfpUVKB6dc2_xaeRG1zijN_4fCFf6z07Dann4MU3sXAJNHzwes9Xab_P5XhxzTgFZLpeQEIfmNlIUbEcGgIt4b_1ec2Gv1oe85vIEkI09NCOifcFQ5oBUwU;
+            pictureBox3.Location = new Point(13, 21);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(50, 50);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 14;
+            pictureBox3.TabStop = false;
+            // 
+            // pictureBox5
+            // 
+            pictureBox5.BackColor = Color.Transparent;
+            pictureBox5.Image = Properties.Resources.image_removebg_preview__2_;
+            pictureBox5.Location = new Point(12, 21);
+            pictureBox5.Name = "pictureBox5";
+            pictureBox5.Size = new Size(50, 50);
+            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox5.TabIndex = 15;
+            pictureBox5.TabStop = false;
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.BackColor = Color.Transparent;
+            pictureBox6.Image = Properties.Resources.image_removebg_preview__3_;
+            pictureBox6.Location = new Point(85, 55);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(30, 30);
+            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox6.TabIndex = 16;
+            pictureBox6.TabStop = false;
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.BackColor = Color.Transparent;
+            pictureBox7.Image = Properties.Resources.image_removebg_preview__4_;
+            pictureBox7.Location = new Point(268, 55);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(30, 30);
+            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox7.TabIndex = 17;
+            pictureBox7.TabStop = false;
+            // 
+            // pictureBox8
+            // 
+            pictureBox8.BackColor = Color.Transparent;
+            pictureBox8.Image = Properties.Resources.image_removebg_preview__5_;
+            pictureBox8.Location = new Point(85, 130);
+            pictureBox8.Name = "pictureBox8";
+            pictureBox8.Size = new Size(30, 30);
+            pictureBox8.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox8.TabIndex = 18;
+            pictureBox8.TabStop = false;
+            // 
+            // pictureBox9
+            // 
+            pictureBox9.BackColor = Color.Transparent;
+            pictureBox9.Image = Properties.Resources.image_removebg_preview__6_;
+            pictureBox9.Location = new Point(268, 130);
+            pictureBox9.Name = "pictureBox9";
+            pictureBox9.Size = new Size(30, 30);
+            pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox9.TabIndex = 19;
+            pictureBox9.TabStop = false;
+            // 
             // ManagerDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -621,31 +647,22 @@ namespace InventorySystem.Forms.Manager
             Margin = new Padding(2);
             Name = "ManagerDashboard";
             Size = new Size(984, 636);
-            ((System.ComponentModel.ISupportInitialize)picTitle).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picProducts).EndInit();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picStock).EndInit();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picLowStock).EndInit();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picMovements).EndInit();
             pnlInventoryOverview.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)chartInventory).EndInit();
             pnlInventoryOverviewSub.ResumeLayout(false);
             pnlInventoryOverviewSub.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picInventory).EndInit();
             pnlQuickActions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)picView).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picEdit).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picSearch).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picAdd).EndInit();
             pnlQuickActionsSub.ResumeLayout(false);
             pnlQuickActionsSub.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picActions).EndInit();
@@ -654,6 +671,15 @@ namespace InventorySystem.Forms.Manager
             panel6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentActivity).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picPageIcon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
             ResumeLayout(false);
         }
 
@@ -661,16 +687,11 @@ namespace InventorySystem.Forms.Manager
 
         private Label lblTitle;
         private Label lblSubTitle;
-        private PictureBox picTitle;
         private Panel panel1;
         private Panel panel2;
         private Panel panel3;
         private Panel panel4;
         private Panel panel5;
-        private PictureBox picProducts;
-        private PictureBox picStock;
-        private PictureBox picLowStock;
-        private PictureBox picMovements;
         private Label lblTotalProducts;
         private Label lblTotalStock;
         private Label lblLowStock;
@@ -691,10 +712,6 @@ namespace InventorySystem.Forms.Manager
         private Button btnSearchInventory;
         private Button btnEditProduct;
         private Button btnAddProduct;
-        private PictureBox picAdd;
-        private PictureBox picView;
-        private PictureBox picEdit;
-        private PictureBox picSearch;
         private Panel pnlRecentActivity;
         private Panel panel6;
         private PictureBox pictureBox1;
@@ -706,5 +723,14 @@ namespace InventorySystem.Forms.Manager
         private DataGridViewTextBoxColumn Column4;
         private Button btnViewAll;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartInventory;
+        private PictureBox picPageIcon;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox4;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox5;
+        private PictureBox pictureBox9;
+        private PictureBox pictureBox8;
+        private PictureBox pictureBox7;
+        private PictureBox pictureBox6;
     }
 }
