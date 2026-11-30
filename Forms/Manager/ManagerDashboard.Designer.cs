@@ -416,6 +416,7 @@ namespace InventorySystem.Forms.Manager
             btnViewReports.TabIndex = 4;
             btnViewReports.Text = "\r\nView Reports";
             btnViewReports.UseVisualStyleBackColor = false;
+            btnViewReports.Click += btnViewReports_Click;
             // 
             // btnSearchInventory
             // 
@@ -429,6 +430,7 @@ namespace InventorySystem.Forms.Manager
             btnSearchInventory.TabIndex = 3;
             btnSearchInventory.Text = "\r\nSearch Inventory";
             btnSearchInventory.UseVisualStyleBackColor = false;
+            btnSearchInventory.Click += btnSearchInventory_Click;
             // 
             // btnEditProduct
             // 
@@ -442,6 +444,7 @@ namespace InventorySystem.Forms.Manager
             btnEditProduct.TabIndex = 2;
             btnEditProduct.Text = "\r\nEdit Product";
             btnEditProduct.UseVisualStyleBackColor = false;
+            btnEditProduct.Click += btnEditProduct_Click;
             // 
             // btnAddProduct
             // 
@@ -455,6 +458,7 @@ namespace InventorySystem.Forms.Manager
             btnAddProduct.TabIndex = 1;
             btnAddProduct.Text = "\r\nAdd Product";
             btnAddProduct.UseVisualStyleBackColor = false;
+            btnAddProduct.Click += btnAddProduct_Click;
             // 
             // pnlQuickActionsSub
             // 
@@ -518,6 +522,7 @@ namespace InventorySystem.Forms.Manager
             btnViewAll.TabIndex = 2;
             btnViewAll.Text = "View All   -->";
             btnViewAll.UseVisualStyleBackColor = false;
+            btnViewAll.Click += btnViewAll_Click;
             // 
             // pictureBox1
             // 
