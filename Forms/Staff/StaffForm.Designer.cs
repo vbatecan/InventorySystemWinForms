@@ -32,7 +32,7 @@ namespace InventorySystem.Forms.Manager {
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Height = 45;
-            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlHeader.BackColor = Color.FromArgb(142, 21, 35);
             pnlHeader.Size = new Size(1264, 45);
 
             lblHeaderTitle.Name = "lblHeaderTitle";
@@ -47,9 +47,9 @@ namespace InventorySystem.Forms.Manager {
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.FlatAppearance.BorderSize = 0;
-            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(173, 39, 50);
-            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(144, 31, 40);
-            btnLogout.BackColor = Color.FromArgb(173, 39, 50);
+            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(172, 55, 34);
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(115, 35, 29);
+            btnLogout.BackColor = Color.FromArgb(172, 55, 34);
             btnLogout.ForeColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -61,12 +61,12 @@ namespace InventorySystem.Forms.Manager {
             pnlSideBar.Name = "pnlSideBar";
             pnlSideBar.Dock = DockStyle.Left;
             pnlSideBar.Width = 260;
-            pnlSideBar.BackColor = Color.FromArgb(6, 38, 75);
+            pnlSideBar.BackColor = Color.FromArgb(142, 21, 35);
 
             lblMenuSection.Name = "lblMenuSection";
             lblMenuSection.Text = "STOCK OPERATIONS";
             lblMenuSection.AutoSize = true;
-            lblMenuSection.ForeColor = Color.FromArgb(160, 185, 220);
+            lblMenuSection.ForeColor = Color.FromArgb(243, 182, 182);
             lblMenuSection.Location = new Point(20, 28);
             lblMenuSection.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
 
@@ -75,9 +75,9 @@ namespace InventorySystem.Forms.Manager {
             btnDashboard.UseVisualStyleBackColor = false;
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.FlatAppearance.BorderSize = 0;
-            btnDashboard.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
-            btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnDashboard.BackColor = Color.FromArgb(15, 75, 145);
+            btnDashboard.FlatAppearance.BorderColor = Color.FromArgb(166, 55, 37);
+            btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnDashboard.BackColor = Color.FromArgb(166, 55, 37);
             btnDashboard.ForeColor = Color.WhiteSmoke;
             btnDashboard.Cursor = Cursors.Hand;
             btnDashboard.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -92,9 +92,9 @@ namespace InventorySystem.Forms.Manager {
             btnStockIn.UseVisualStyleBackColor = false;
             btnStockIn.FlatStyle = FlatStyle.Flat;
             btnStockIn.FlatAppearance.BorderSize = 0;
-            btnStockIn.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnStockIn.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnStockIn.BackColor = Color.FromArgb(6, 38, 75);
+            btnStockIn.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnStockIn.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnStockIn.BackColor = Color.FromArgb(142, 21, 35);
             btnStockIn.ForeColor = Color.WhiteSmoke;
             btnStockIn.Cursor = Cursors.Hand;
             btnStockIn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -109,9 +109,9 @@ namespace InventorySystem.Forms.Manager {
             btnStockOut.UseVisualStyleBackColor = false;
             btnStockOut.FlatStyle = FlatStyle.Flat;
             btnStockOut.FlatAppearance.BorderSize = 0;
-            btnStockOut.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnStockOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnStockOut.BackColor = Color.FromArgb(6, 38, 75);
+            btnStockOut.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnStockOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnStockOut.BackColor = Color.FromArgb(142, 21, 35);
             btnStockOut.ForeColor = Color.WhiteSmoke;
             btnStockOut.Cursor = Cursors.Hand;
             btnStockOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -126,9 +126,9 @@ namespace InventorySystem.Forms.Manager {
             btnStockHistory.UseVisualStyleBackColor = false;
             btnStockHistory.FlatStyle = FlatStyle.Flat;
             btnStockHistory.FlatAppearance.BorderSize = 0;
-            btnStockHistory.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnStockHistory.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnStockHistory.BackColor = Color.FromArgb(6, 38, 75);
+            btnStockHistory.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnStockHistory.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnStockHistory.BackColor = Color.FromArgb(142, 21, 35);
             btnStockHistory.ForeColor = Color.WhiteSmoke;
             btnStockHistory.Cursor = Cursors.Hand;
             btnStockHistory.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -142,7 +142,7 @@ namespace InventorySystem.Forms.Manager {
             panelContainer.Dock = DockStyle.Fill;
             panelContainer.AutoScroll = true;
             panelContainer.AutoScrollMinSize = new Size(820, 560);
-            panelContainer.BackColor = Color.FromArgb(245, 248, 253);
+            panelContainer.BackColor = Color.FromArgb(255, 248, 246);
 
             pnlHeader.Controls.Add(lblHeaderTitle);
             pnlHeader.Controls.Add(btnLogout);
@@ -162,7 +162,7 @@ namespace InventorySystem.Forms.Manager {
 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(1264, 681);
             MinimumSize = new Size(1120, 620);
             Name = "StaffForm";

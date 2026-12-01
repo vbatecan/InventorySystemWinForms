@@ -137,19 +137,19 @@ namespace InventorySystem.Forms.Manager {
             pnlPageHeader.Name = "pnlPageHeader";
             pnlPageHeader.Dock = DockStyle.Fill;
             pnlPageHeader.Margin = new Padding(0, 0, 0, 14);
-            pnlPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+            pnlPageHeader.BackColor = Color.FromArgb(255, 248, 246);
 
             lblTitle.Name = "lblTitle";
             lblTitle.Text = "Dashboard";
             lblTitle.AutoSize = true;
-            lblTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTitle.ForeColor = Color.FromArgb(111, 20, 33);
             lblTitle.Location = new Point(10, 10);
             lblTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             lblSubTitle.Name = "lblSubTitle";
             lblSubTitle.Text = "Review inventory, stock levels, and recent activity.";
             lblSubTitle.AutoSize = true;
-            lblSubTitle.ForeColor = Color.FromArgb(20, 45, 85);
+            lblSubTitle.ForeColor = Color.FromArgb(86, 48, 44);
             lblSubTitle.Location = new Point(11, 48);
             lblSubTitle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
 
@@ -162,80 +162,80 @@ namespace InventorySystem.Forms.Manager {
             pnlMetric1.Name = "pnlMetric1";
             pnlMetric1.Dock = DockStyle.Fill;
             pnlMetric1.Margin = new Padding(0, 0, 12, 0);
-            pnlMetric1.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric1.BackColor = Color.FromArgb(243, 182, 182);
             pnlMetric1.BorderStyle = BorderStyle.FixedSingle;
 
             lblTotalProducts.Name = "lblTotalProducts";
             lblTotalProducts.Text = "Total Products";
             lblTotalProducts.AutoSize = true;
-            lblTotalProducts.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalProducts.ForeColor = Color.FromArgb(111, 20, 33);
             lblTotalProducts.Location = new Point(14, 10);
             lblTotalProducts.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
 
             lblNumProduct.Name = "lblNumProduct";
             lblNumProduct.Text = "0";
             lblNumProduct.AutoSize = true;
-            lblNumProduct.ForeColor = Color.FromArgb(10, 39, 93);
+            lblNumProduct.ForeColor = Color.FromArgb(111, 20, 33);
             lblNumProduct.Location = new Point(13, 32);
             lblNumProduct.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             pnlMetric2.Name = "pnlMetric2";
             pnlMetric2.Dock = DockStyle.Fill;
             pnlMetric2.Margin = new Padding(0, 0, 12, 0);
-            pnlMetric2.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric2.BackColor = Color.FromArgb(243, 182, 182);
             pnlMetric2.BorderStyle = BorderStyle.FixedSingle;
 
             lblTotalStock.Name = "lblTotalStock";
             lblTotalStock.Text = "Total Stock";
             lblTotalStock.AutoSize = true;
-            lblTotalStock.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalStock.ForeColor = Color.FromArgb(111, 20, 33);
             lblTotalStock.Location = new Point(14, 10);
             lblTotalStock.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
 
             lblNumStocks.Name = "lblNumStocks";
             lblNumStocks.Text = "0";
             lblNumStocks.AutoSize = true;
-            lblNumStocks.ForeColor = Color.FromArgb(10, 39, 93);
+            lblNumStocks.ForeColor = Color.FromArgb(111, 20, 33);
             lblNumStocks.Location = new Point(13, 32);
             lblNumStocks.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             pnlMetric3.Name = "pnlMetric3";
             pnlMetric3.Dock = DockStyle.Fill;
             pnlMetric3.Margin = new Padding(0, 0, 12, 0);
-            pnlMetric3.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric3.BackColor = Color.FromArgb(243, 182, 182);
             pnlMetric3.BorderStyle = BorderStyle.FixedSingle;
 
             lblLowStock.Name = "lblLowStock";
             lblLowStock.Text = "Below 20 Units";
             lblLowStock.AutoSize = true;
-            lblLowStock.ForeColor = Color.FromArgb(10, 39, 93);
+            lblLowStock.ForeColor = Color.FromArgb(111, 20, 33);
             lblLowStock.Location = new Point(14, 10);
             lblLowStock.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
 
             lblNumLowStock.Name = "lblNumLowStock";
             lblNumLowStock.Text = "0";
             lblNumLowStock.AutoSize = true;
-            lblNumLowStock.ForeColor = Color.FromArgb(10, 39, 93);
+            lblNumLowStock.ForeColor = Color.FromArgb(111, 20, 33);
             lblNumLowStock.Location = new Point(13, 32);
             lblNumLowStock.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             pnlMetric4.Name = "pnlMetric4";
             pnlMetric4.Dock = DockStyle.Fill;
             pnlMetric4.Margin = new Padding(0, 0, 0, 0);
-            pnlMetric4.BackColor = Color.FromArgb(220, 233, 252);
+            pnlMetric4.BackColor = Color.FromArgb(243, 182, 182);
             pnlMetric4.BorderStyle = BorderStyle.FixedSingle;
 
             lblTotalMovement.Name = "lblTotalMovement";
             lblTotalMovement.Text = "Stock Movements";
             lblTotalMovement.AutoSize = true;
-            lblTotalMovement.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTotalMovement.ForeColor = Color.FromArgb(111, 20, 33);
             lblTotalMovement.Location = new Point(14, 10);
             lblTotalMovement.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
 
             lblNumMovement.Name = "lblNumMovement";
             lblNumMovement.Text = "0";
             lblNumMovement.AutoSize = true;
-            lblNumMovement.ForeColor = Color.FromArgb(10, 39, 93);
+            lblNumMovement.ForeColor = Color.FromArgb(111, 20, 33);
             lblNumMovement.Location = new Point(13, 32);
             lblNumMovement.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
@@ -251,20 +251,20 @@ namespace InventorySystem.Forms.Manager {
 
             chartInventoryArea.Name = "chartInventoryArea";
             chartInventoryArea.BackColor = Color.White;
-            chartInventoryArea.AxisX.LineColor = Color.FromArgb(215, 226, 242);
-            chartInventoryArea.AxisY.LineColor = Color.FromArgb(215, 226, 242);
-            chartInventoryArea.AxisY.MajorGrid.LineColor = Color.FromArgb(215, 226, 242);
+            chartInventoryArea.AxisX.LineColor = Color.FromArgb(221, 171, 161);
+            chartInventoryArea.AxisY.LineColor = Color.FromArgb(221, 171, 161);
+            chartInventoryArea.AxisY.MajorGrid.LineColor = Color.FromArgb(221, 171, 161);
             chartInventoryArea.AxisX.MajorGrid.Enabled = false;
             chartInventoryArea.AxisX.Interval = 1;
-            chartInventoryArea.AxisX.LabelStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            chartInventoryArea.AxisY.LabelStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            chartInventoryArea.AxisX.LabelStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            chartInventoryArea.AxisY.LabelStyle.ForeColor = Color.FromArgb(52, 30, 31);
             chartInventoryArea.AxisX.LabelStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             chartInventoryArea.AxisY.LabelStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
 
             stockSeries.Name = "stockSeries";
             stockSeries.ChartType = SeriesChartType.Column;
             stockSeries.IsXValueIndexed = true;
-            stockSeries.Color = Color.FromArgb(15, 75, 145);
+            stockSeries.Color = Color.FromArgb(142, 21, 35);
             stockSeries.LegendText = "Stock";
             stockSeries.BorderWidth = 1;
             stockSeries.IsValueShownAsLabel = false;
@@ -278,7 +278,7 @@ namespace InventorySystem.Forms.Manager {
             pnlInventoryOverviewSub.Name = "pnlInventoryOverviewSub";
             pnlInventoryOverviewSub.Dock = DockStyle.Top;
             pnlInventoryOverviewSub.Height = 40;
-            pnlInventoryOverviewSub.BackColor = Color.FromArgb(6, 38, 75);
+            pnlInventoryOverviewSub.BackColor = Color.FromArgb(142, 21, 35);
 
             lblInventoryOverview.Name = "lblInventoryOverview";
             lblInventoryOverview.Text = "Stock by Category";
@@ -293,17 +293,17 @@ namespace InventorySystem.Forms.Manager {
             quickActionsLayout.Margin = new Padding(0);
             quickActionsLayout.Dock = DockStyle.Fill;
             quickActionsLayout.Padding = new Padding(12, 6, 12, 4);
-            quickActionsLayout.BackColor = Color.FromArgb(245, 248, 253);
+            quickActionsLayout.BackColor = Color.FromArgb(255, 248, 246);
 
             btnAddProduct.Name = "btnAddProduct";
             btnAddProduct.Text = "Add Product";
             btnAddProduct.UseVisualStyleBackColor = false;
             btnAddProduct.FlatStyle = FlatStyle.Flat;
             btnAddProduct.FlatAppearance.BorderSize = 1;
-            btnAddProduct.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnAddProduct.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnAddProduct.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnAddProduct.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnAddProduct.BackColor = Color.White;
-            btnAddProduct.ForeColor = Color.FromArgb(15, 75, 145);
+            btnAddProduct.ForeColor = Color.FromArgb(142, 21, 35);
             btnAddProduct.Cursor = Cursors.Hand;
             btnAddProduct.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnAddProduct.Dock = DockStyle.Fill;
@@ -314,10 +314,10 @@ namespace InventorySystem.Forms.Manager {
             btnEditProduct.UseVisualStyleBackColor = false;
             btnEditProduct.FlatStyle = FlatStyle.Flat;
             btnEditProduct.FlatAppearance.BorderSize = 1;
-            btnEditProduct.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnEditProduct.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnEditProduct.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnEditProduct.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnEditProduct.BackColor = Color.White;
-            btnEditProduct.ForeColor = Color.FromArgb(15, 75, 145);
+            btnEditProduct.ForeColor = Color.FromArgb(142, 21, 35);
             btnEditProduct.Cursor = Cursors.Hand;
             btnEditProduct.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnEditProduct.Dock = DockStyle.Fill;
@@ -328,10 +328,10 @@ namespace InventorySystem.Forms.Manager {
             btnSearchInventory.UseVisualStyleBackColor = false;
             btnSearchInventory.FlatStyle = FlatStyle.Flat;
             btnSearchInventory.FlatAppearance.BorderSize = 1;
-            btnSearchInventory.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnSearchInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnSearchInventory.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnSearchInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnSearchInventory.BackColor = Color.White;
-            btnSearchInventory.ForeColor = Color.FromArgb(15, 75, 145);
+            btnSearchInventory.ForeColor = Color.FromArgb(142, 21, 35);
             btnSearchInventory.Cursor = Cursors.Hand;
             btnSearchInventory.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnSearchInventory.Dock = DockStyle.Fill;
@@ -342,10 +342,10 @@ namespace InventorySystem.Forms.Manager {
             btnViewReports.UseVisualStyleBackColor = false;
             btnViewReports.FlatStyle = FlatStyle.Flat;
             btnViewReports.FlatAppearance.BorderSize = 1;
-            btnViewReports.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnViewReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnViewReports.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnViewReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnViewReports.BackColor = Color.White;
-            btnViewReports.ForeColor = Color.FromArgb(15, 75, 145);
+            btnViewReports.ForeColor = Color.FromArgb(142, 21, 35);
             btnViewReports.Cursor = Cursors.Hand;
             btnViewReports.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnViewReports.Dock = DockStyle.Fill;
@@ -360,7 +360,7 @@ namespace InventorySystem.Forms.Manager {
             pnlQuickActionsSub.Name = "pnlQuickActionsSub";
             pnlQuickActionsSub.Dock = DockStyle.Top;
             pnlQuickActionsSub.Height = 40;
-            pnlQuickActionsSub.BackColor = Color.FromArgb(6, 38, 75);
+            pnlQuickActionsSub.BackColor = Color.FromArgb(142, 21, 35);
 
             lblQuickActions.Name = "lblQuickActions";
             lblQuickActions.Text = "Quick Actions";
@@ -376,7 +376,7 @@ namespace InventorySystem.Forms.Manager {
             dgvRecentActivity.AutoGenerateColumns = false;
             dgvRecentActivity.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRecentActivity.BackgroundColor = Color.White;
-            dgvRecentActivity.GridColor = Color.FromArgb(215, 226, 242);
+            dgvRecentActivity.GridColor = Color.FromArgb(221, 171, 161);
             dgvRecentActivity.BorderStyle = BorderStyle.None;
             dgvRecentActivity.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvRecentActivity.ColumnHeadersHeight = 36;
@@ -388,17 +388,17 @@ namespace InventorySystem.Forms.Manager {
             dgvRecentActivity.RowTemplate.Height = 30;
             dgvRecentActivity.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRecentActivity.Dock = DockStyle.Fill;
-            dgvRecentActivity.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvRecentActivity.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvRecentActivity.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
-            dgvRecentActivity.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvRecentActivity.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(250, 224, 220);
+            dgvRecentActivity.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            dgvRecentActivity.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 224, 220);
+            dgvRecentActivity.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(52, 30, 31);
             dgvRecentActivity.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvRecentActivity.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvRecentActivity.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvRecentActivity.DefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
             dgvRecentActivity.DefaultCellStyle.BackColor = Color.White;
-            dgvRecentActivity.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvRecentActivity.DefaultCellStyle.SelectionBackColor = Color.FromArgb(142, 21, 35);
             dgvRecentActivity.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvRecentActivity.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvRecentActivity.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 248, 246);
             dgvRecentActivity.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
 
             colDate.Name = "colDate";
@@ -438,10 +438,10 @@ namespace InventorySystem.Forms.Manager {
             btnViewAll.UseVisualStyleBackColor = false;
             btnViewAll.FlatStyle = FlatStyle.Flat;
             btnViewAll.FlatAppearance.BorderSize = 1;
-            btnViewAll.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnViewAll.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnViewAll.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnViewAll.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnViewAll.BackColor = Color.White;
-            btnViewAll.ForeColor = Color.FromArgb(15, 75, 145);
+            btnViewAll.ForeColor = Color.FromArgb(142, 21, 35);
             btnViewAll.Cursor = Cursors.Hand;
             btnViewAll.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnViewAll.Size = new Size(95, 31);
@@ -456,7 +456,7 @@ namespace InventorySystem.Forms.Manager {
             pnlActivityHeader.Name = "pnlActivityHeader";
             pnlActivityHeader.Dock = DockStyle.Top;
             pnlActivityHeader.Height = 40;
-            pnlActivityHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlActivityHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblRecentActivity.Name = "lblRecentActivity";
             lblRecentActivity.Text = "Recent Activity";
@@ -608,7 +608,7 @@ namespace InventorySystem.Forms.Manager {
 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             Dock = DockStyle.Fill;
             Padding = new Padding(12, 14, 12, 12);
             MinimumSize = new Size(820, 635);

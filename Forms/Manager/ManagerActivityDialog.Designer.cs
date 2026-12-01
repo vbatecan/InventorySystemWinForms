@@ -37,7 +37,7 @@ namespace InventorySystem.Forms.Manager {
             pnlDialogHeader.Name = "pnlDialogHeader";
             pnlDialogHeader.Dock = DockStyle.Top;
             pnlDialogHeader.Height = 45;
-            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlDialogHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Text = "Stock Movement Activity";
@@ -49,7 +49,7 @@ namespace InventorySystem.Forms.Manager {
             pnlBody.Name = "pnlBody";
             pnlBody.Dock = DockStyle.Fill;
             pnlBody.Padding = new Padding(20, 16, 20, 0);
-            pnlBody.BackColor = Color.FromArgb(245, 248, 253);
+            pnlBody.BackColor = Color.FromArgb(255, 248, 246);
 
             dgvActivity.Name = "dgvActivity";
             dgvActivity.AllowUserToAddRows = false;
@@ -58,7 +58,7 @@ namespace InventorySystem.Forms.Manager {
             dgvActivity.AutoGenerateColumns = false;
             dgvActivity.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvActivity.BackgroundColor = Color.White;
-            dgvActivity.GridColor = Color.FromArgb(215, 226, 242);
+            dgvActivity.GridColor = Color.FromArgb(221, 171, 161);
             dgvActivity.BorderStyle = BorderStyle.None;
             dgvActivity.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvActivity.ColumnHeadersHeight = 36;
@@ -70,17 +70,17 @@ namespace InventorySystem.Forms.Manager {
             dgvActivity.RowTemplate.Height = 30;
             dgvActivity.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvActivity.Dock = DockStyle.Fill;
-            dgvActivity.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvActivity.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvActivity.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
-            dgvActivity.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvActivity.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(250, 224, 220);
+            dgvActivity.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            dgvActivity.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 224, 220);
+            dgvActivity.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(52, 30, 31);
             dgvActivity.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvActivity.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvActivity.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvActivity.DefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
             dgvActivity.DefaultCellStyle.BackColor = Color.White;
-            dgvActivity.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvActivity.DefaultCellStyle.SelectionBackColor = Color.FromArgb(142, 21, 35);
             dgvActivity.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvActivity.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvActivity.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 248, 246);
             dgvActivity.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
 
             colTime.Name = "colTime";
@@ -133,17 +133,17 @@ namespace InventorySystem.Forms.Manager {
             pnlFooter.Dock = DockStyle.Bottom;
             pnlFooter.Height = 67;
             pnlFooter.Size = new Size(860, 67);
-            pnlFooter.BackColor = Color.FromArgb(245, 248, 253);
+            pnlFooter.BackColor = Color.FromArgb(255, 248, 246);
 
             btnClose.Name = "btnClose";
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.FlatAppearance.BorderSize = 1;
-            btnClose.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnClose.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnClose.BackColor = Color.White;
-            btnClose.ForeColor = Color.FromArgb(15, 75, 145);
+            btnClose.ForeColor = Color.FromArgb(142, 21, 35);
             btnClose.Cursor = Cursors.Hand;
             btnClose.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnClose.Location = new Point(736, 14);
@@ -162,7 +162,7 @@ namespace InventorySystem.Forms.Manager {
             CancelButton = btnClose;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(860, 500);
             MinimumSize = new Size(620, 360);
             Name = "ManagerActivityDialog";

@@ -43,7 +43,7 @@
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlHeader.BackColor = Color.FromArgb(142, 21, 35);
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Controls.Add(btnLogout);
             pnlHeader.Dock = DockStyle.Top;
@@ -54,7 +54,7 @@
             // 
             // pnlSideBar
             // 
-            pnlSideBar.BackColor = Color.FromArgb(6, 38, 75);
+            pnlSideBar.BackColor = Color.FromArgb(142, 21, 35);
             pnlSideBar.Controls.Add(btnInventoryReports);
             pnlSideBar.Controls.Add(btnInventoryMonitoring);
             pnlSideBar.Controls.Add(btnProductManagement);
@@ -67,7 +67,7 @@
             // 
             // pnlContent
             // 
-            pnlContent.BackColor = Color.FromArgb(245, 248, 253);
+            pnlContent.BackColor = Color.FromArgb(255, 248, 246);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(260, 45);
             pnlContent.Name = "pnlContent";
@@ -77,7 +77,7 @@
             // 
             // btnDashboard
             // 
-            btnDashboard.BackColor = Color.FromArgb(15, 75, 145);
+            btnDashboard.BackColor = Color.FromArgb(166, 55, 37);
             btnDashboard.FlatAppearance.BorderSize = 0;
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -94,7 +94,7 @@
             // 
             // btnProductManagement
             // 
-            btnProductManagement.BackColor = Color.FromArgb(6, 38, 75);
+            btnProductManagement.BackColor = Color.FromArgb(142, 21, 35);
             btnProductManagement.FlatAppearance.BorderSize = 0;
             btnProductManagement.FlatStyle = FlatStyle.Flat;
             btnProductManagement.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -110,7 +110,7 @@
             // 
             // btnInventoryMonitoring
             // 
-            btnInventoryMonitoring.BackColor = Color.FromArgb(6, 38, 75);
+            btnInventoryMonitoring.BackColor = Color.FromArgb(142, 21, 35);
             btnInventoryMonitoring.FlatAppearance.BorderSize = 0;
             btnInventoryMonitoring.FlatStyle = FlatStyle.Flat;
             btnInventoryMonitoring.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -126,7 +126,7 @@
             // 
             // btnInventoryReports
             // 
-            btnInventoryReports.BackColor = Color.FromArgb(6, 38, 75);
+            btnInventoryReports.BackColor = Color.FromArgb(142, 21, 35);
             btnInventoryReports.FlatAppearance.BorderSize = 0;
             btnInventoryReports.FlatStyle = FlatStyle.Flat;
             btnInventoryReports.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -143,7 +143,7 @@
             // 
             // btnLogout
             // 
-            btnLogout.BackColor = Color.FromArgb(173, 39, 50);
+            btnLogout.BackColor = Color.FromArgb(172, 55, 34);
             btnLogout.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLogout.FlatAppearance.BorderSize = 0;
             btnLogout.FlatStyle = FlatStyle.Flat;

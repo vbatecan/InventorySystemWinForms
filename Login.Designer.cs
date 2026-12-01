@@ -27,7 +27,7 @@ namespace InventorySystem {
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlHeader.BackColor = Color.FromArgb(142, 21, 35);
             pnlHeader.Controls.Add(lblHeaderTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
@@ -39,7 +39,7 @@ namespace InventorySystem {
             // 
             lblHeaderTitle.AutoSize = true;
             lblHeaderTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
-            lblHeaderTitle.ForeColor = Color.White;
+            lblHeaderTitle.ForeColor = Color.FromArgb(226, 155, 106);
             lblHeaderTitle.Location = new Point(12, 8);
             lblHeaderTitle.Name = "lblHeaderTitle";
             lblHeaderTitle.Size = new Size(184, 30);
@@ -65,7 +65,7 @@ namespace InventorySystem {
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblTitle.ForeColor = Color.FromArgb(206, 79, 47);
             lblTitle.Location = new Point(22, 19);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(104, 37);
@@ -76,7 +76,7 @@ namespace InventorySystem {
             // 
             lblUsername.AutoSize = true;
             lblUsername.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUsername.ForeColor = Color.FromArgb(56, 32, 32);
             lblUsername.Location = new Point(23, 88);
             lblUsername.Name = "lblUsername";
             lblUsername.Size = new Size(76, 19);
@@ -86,7 +86,7 @@ namespace InventorySystem {
             // txtUsername
             // 
             txtUsername.Font = new Font("Segoe UI", 10F);
-            txtUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUsername.ForeColor = Color.FromArgb(56, 32, 32);
             txtUsername.Location = new Point(24, 117);
             txtUsername.MaxLength = 50;
             txtUsername.Name = "txtUsername";
@@ -98,7 +98,7 @@ namespace InventorySystem {
             // 
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            lblPassword.ForeColor = Color.FromArgb(56, 32, 32);
             lblPassword.Location = new Point(23, 171);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(73, 19);
@@ -108,7 +108,7 @@ namespace InventorySystem {
             // txtPassword
             // 
             txtPassword.Font = new Font("Segoe UI", 10F);
-            txtPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            txtPassword.ForeColor = Color.FromArgb(56, 32, 32);
             txtPassword.Location = new Point(24, 199);
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(334, 25);
@@ -117,11 +117,11 @@ namespace InventorySystem {
             // 
             // btnLogin
             // 
-            btnLogin.BackColor = Color.FromArgb(15, 75, 145);
+            btnLogin.BackColor = Color.FromArgb(142, 21, 35);
             btnLogin.Cursor = Cursors.Hand;
-            btnLogin.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
+            btnLogin.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
             btnLogin.FlatAppearance.BorderSize = 0;
-            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
+            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(196, 73, 43);
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnLogin.ForeColor = Color.White;
@@ -138,7 +138,7 @@ namespace InventorySystem {
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(243, 182, 182);
             ClientSize = new Size(432, 445);
             Controls.Add(pnlSignIn);
             Controls.Add(pnlHeader);

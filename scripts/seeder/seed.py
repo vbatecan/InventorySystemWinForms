@@ -56,7 +56,7 @@ def connection_options(path):
         raise ValueError(f"Expected a plain CONNECTION_STRING literal in {path}")
     aliases = {
         "server": "host", "host": "host", "user": "user", "user id": "user",
-        "uid": "user", "password": "password", "pwd": "password",
+        "uid": "user", "username": "user", "password": "password", "pwd": "password",
         "database": "database", "port": "port",
     }
     options = {}

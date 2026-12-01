@@ -55,7 +55,7 @@ namespace InventorySystem.Forms.Admin {
             pnlDialogHeader.Name = "pnlDialogHeader";
             pnlDialogHeader.Dock = DockStyle.Top;
             pnlDialogHeader.Height = 45;
-            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlDialogHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Text = "Create User";
@@ -70,12 +70,12 @@ namespace InventorySystem.Forms.Admin {
             lblUsername.Name = "lblUsername";
             lblUsername.Text = "Username";
             lblUsername.AutoSize = true;
-            lblUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUsername.ForeColor = Color.FromArgb(52, 30, 31);
             lblUsername.Location = new Point(24, 64);
             lblUsername.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtUsername.Name = "txtUsername";
-            txtUsername.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUsername.ForeColor = Color.FromArgb(52, 30, 31);
             txtUsername.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtUsername.Location = new Point(24, 85);
             txtUsername.Size = new Size(426, 25);
@@ -85,12 +85,12 @@ namespace InventorySystem.Forms.Admin {
             lblFullName.Name = "lblFullName";
             lblFullName.Text = "Full name";
             lblFullName.AutoSize = true;
-            lblFullName.ForeColor = Color.FromArgb(10, 30, 70);
+            lblFullName.ForeColor = Color.FromArgb(52, 30, 31);
             lblFullName.Location = new Point(24, 120);
             lblFullName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtFullName.Name = "txtFullName";
-            txtFullName.ForeColor = Color.FromArgb(10, 30, 70);
+            txtFullName.ForeColor = Color.FromArgb(52, 30, 31);
             txtFullName.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtFullName.Location = new Point(24, 141);
             txtFullName.Size = new Size(426, 25);
@@ -100,12 +100,12 @@ namespace InventorySystem.Forms.Admin {
             lblPassword.Name = "lblPassword";
             lblPassword.Text = "Password";
             lblPassword.AutoSize = true;
-            lblPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            lblPassword.ForeColor = Color.FromArgb(52, 30, 31);
             lblPassword.Location = new Point(24, 176);
             lblPassword.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtPassword.Name = "txtPassword";
-            txtPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            txtPassword.ForeColor = Color.FromArgb(52, 30, 31);
             txtPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtPassword.Location = new Point(24, 197);
             txtPassword.Size = new Size(426, 25);
@@ -116,12 +116,12 @@ namespace InventorySystem.Forms.Admin {
             lblConfirmPassword.Name = "lblConfirmPassword";
             lblConfirmPassword.Text = "Confirm password";
             lblConfirmPassword.AutoSize = true;
-            lblConfirmPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            lblConfirmPassword.ForeColor = Color.FromArgb(52, 30, 31);
             lblConfirmPassword.Location = new Point(24, 232);
             lblConfirmPassword.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtConfirmPassword.Name = "txtConfirmPassword";
-            txtConfirmPassword.ForeColor = Color.FromArgb(10, 30, 70);
+            txtConfirmPassword.ForeColor = Color.FromArgb(52, 30, 31);
             txtConfirmPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtConfirmPassword.Location = new Point(24, 253);
             txtConfirmPassword.Size = new Size(426, 25);
@@ -132,12 +132,12 @@ namespace InventorySystem.Forms.Admin {
             lblUserRole.Name = "lblUserRole";
             lblUserRole.Text = "User role";
             lblUserRole.AutoSize = true;
-            lblUserRole.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUserRole.ForeColor = Color.FromArgb(52, 30, 31);
             lblUserRole.Location = new Point(24, 288);
             lblUserRole.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             cbxUserRole.Name = "cbxUserRole";
-            cbxUserRole.ForeColor = Color.FromArgb(10, 30, 70);
+            cbxUserRole.ForeColor = Color.FromArgb(52, 30, 31);
             cbxUserRole.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             cbxUserRole.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxUserRole.FlatStyle = FlatStyle.Standard;
@@ -146,7 +146,7 @@ namespace InventorySystem.Forms.Admin {
             cbxUserRole.TabIndex = 4;
 
             chkIsActive.Name = "chkIsActive";
-            chkIsActive.ForeColor = Color.FromArgb(10, 30, 70);
+            chkIsActive.ForeColor = Color.FromArgb(52, 30, 31);
             chkIsActive.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             chkIsActive.AutoSize = true;
             chkIsActive.Text = "Active";
@@ -159,9 +159,9 @@ namespace InventorySystem.Forms.Admin {
             btnSave.UseVisualStyleBackColor = false;
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
-            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnSave.BackColor = Color.FromArgb(15, 75, 145);
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnSave.BackColor = Color.FromArgb(142, 21, 35);
             btnSave.ForeColor = Color.White;
             btnSave.Cursor = Cursors.Hand;
             btnSave.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -174,10 +174,10 @@ namespace InventorySystem.Forms.Admin {
             btnCancel.UseVisualStyleBackColor = false;
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.FlatAppearance.BorderSize = 1;
-            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnCancel.BackColor = Color.White;
-            btnCancel.ForeColor = Color.FromArgb(15, 75, 145);
+            btnCancel.ForeColor = Color.FromArgb(142, 21, 35);
             btnCancel.Cursor = Cursors.Hand;
             btnCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnCancel.Location = new Point(234, 378);
@@ -208,7 +208,7 @@ namespace InventorySystem.Forms.Admin {
             CancelButton = btnCancel;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(480, 437);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;

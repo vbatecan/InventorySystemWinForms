@@ -43,7 +43,7 @@ namespace InventorySystem.Forms.Admin {
             pnlDialogHeader.Name = "pnlDialogHeader";
             pnlDialogHeader.Dock = DockStyle.Top;
             pnlDialogHeader.Height = 45;
-            pnlDialogHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlDialogHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblDialogTitle.Name = "lblDialogTitle";
             lblDialogTitle.Text = "Add Unit";
@@ -58,12 +58,12 @@ namespace InventorySystem.Forms.Admin {
             lblUnitName.Name = "lblUnitName";
             lblUnitName.Text = "Unit name";
             lblUnitName.AutoSize = true;
-            lblUnitName.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUnitName.ForeColor = Color.FromArgb(52, 30, 31);
             lblUnitName.Location = new Point(24, 64);
             lblUnitName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtUnitName.Name = "txtUnitName";
-            txtUnitName.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUnitName.ForeColor = Color.FromArgb(52, 30, 31);
             txtUnitName.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtUnitName.Location = new Point(24, 85);
             txtUnitName.Size = new Size(426, 25);
@@ -73,12 +73,12 @@ namespace InventorySystem.Forms.Admin {
             lblUnitSymbol.Name = "lblUnitSymbol";
             lblUnitSymbol.Text = "Symbol";
             lblUnitSymbol.AutoSize = true;
-            lblUnitSymbol.ForeColor = Color.FromArgb(10, 30, 70);
+            lblUnitSymbol.ForeColor = Color.FromArgb(52, 30, 31);
             lblUnitSymbol.Location = new Point(24, 120);
             lblUnitSymbol.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
 
             txtUnitSymbol.Name = "txtUnitSymbol";
-            txtUnitSymbol.ForeColor = Color.FromArgb(10, 30, 70);
+            txtUnitSymbol.ForeColor = Color.FromArgb(52, 30, 31);
             txtUnitSymbol.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             txtUnitSymbol.Location = new Point(24, 141);
             txtUnitSymbol.Size = new Size(426, 25);
@@ -86,7 +86,7 @@ namespace InventorySystem.Forms.Admin {
             txtUnitSymbol.MaxLength = 15;
 
             chkAllowsFraction.Name = "chkAllowsFraction";
-            chkAllowsFraction.ForeColor = Color.FromArgb(10, 30, 70);
+            chkAllowsFraction.ForeColor = Color.FromArgb(52, 30, 31);
             chkAllowsFraction.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             chkAllowsFraction.AutoSize = true;
             chkAllowsFraction.Text = "Allows fractional quantities";
@@ -98,9 +98,9 @@ namespace InventorySystem.Forms.Admin {
             btnSave.UseVisualStyleBackColor = false;
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
-            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnSave.BackColor = Color.FromArgb(15, 75, 145);
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnSave.BackColor = Color.FromArgb(142, 21, 35);
             btnSave.ForeColor = Color.White;
             btnSave.Cursor = Cursors.Hand;
             btnSave.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -113,10 +113,10 @@ namespace InventorySystem.Forms.Admin {
             btnCancel.UseVisualStyleBackColor = false;
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.FlatAppearance.BorderSize = 1;
-            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
-            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 239, 252);
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(221, 171, 161);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 224, 220);
             btnCancel.BackColor = Color.White;
-            btnCancel.ForeColor = Color.FromArgb(15, 75, 145);
+            btnCancel.ForeColor = Color.FromArgb(142, 21, 35);
             btnCancel.Cursor = Cursors.Hand;
             btnCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnCancel.Location = new Point(234, 218);
@@ -139,7 +139,7 @@ namespace InventorySystem.Forms.Admin {
             CancelButton = btnCancel;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(480, 268);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;

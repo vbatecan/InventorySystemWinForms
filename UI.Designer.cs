@@ -42,7 +42,7 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.FromArgb(15, 75, 145);
+            button1.BackColor = Color.FromArgb(142, 21, 35);
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.White;
@@ -77,8 +77,8 @@
             button2.BackColor = Color.White;
             button2.FlatStyle = FlatStyle.Flat;
             button2.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.FromArgb(15, 75, 145);
-            button2.FlatAppearance.BorderColor = Color.FromArgb(215, 226, 242);
+            button2.ForeColor = Color.FromArgb(142, 21, 35);
+            button2.FlatAppearance.BorderColor = Color.FromArgb(226, 155, 106);
             button2.Location = new Point(56, 131);
             button2.Margin = new Padding(3, 2, 3, 2);
             button2.Name = "button2";
@@ -98,7 +98,7 @@
             // 
             // button3
             // 
-            button3.BackColor = Color.FromArgb(15, 75, 145);
+            button3.BackColor = Color.FromArgb(206, 79, 47);
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.White;
@@ -121,7 +121,7 @@
             // 
             // button4
             // 
-            button4.BackColor = Color.FromArgb(6, 38, 75);
+            button4.BackColor = Color.FromArgb(142, 21, 35);
             button4.FlatStyle = FlatStyle.Flat;
             button4.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button4.ForeColor = Color.White;
@@ -144,10 +144,10 @@
             // 
             // button5
             // 
-            button5.BackColor = Color.FromArgb(173, 39, 50);
+            button5.BackColor = Color.FromArgb(243, 182, 182);
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button5.ForeColor = Color.White;
+            button5.ForeColor = Color.FromArgb(142, 21, 35);
             button5.Location = new Point(56, 314);
             button5.Margin = new Padding(3, 2, 3, 2);
             button5.Name = "button5";
@@ -160,7 +160,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(320, 402);
             Controls.Add(label5);
             Controls.Add(button5);

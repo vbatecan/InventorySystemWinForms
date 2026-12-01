@@ -154,7 +154,7 @@ namespace InventorySystem.Forms.Manager {
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Height = 45;
-            pnlHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlHeader.BackColor = Color.FromArgb(142, 21, 35);
             pnlHeader.Size = new Size(1264, 45);
 
             lblHeaderTitle.Name = "lblHeaderTitle";
@@ -169,9 +169,9 @@ namespace InventorySystem.Forms.Manager {
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.FlatAppearance.BorderSize = 0;
-            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(173, 39, 50);
-            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(144, 31, 40);
-            btnLogout.BackColor = Color.FromArgb(173, 39, 50);
+            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(172, 55, 34);
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(115, 35, 29);
+            btnLogout.BackColor = Color.FromArgb(172, 55, 34);
             btnLogout.ForeColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -183,12 +183,12 @@ namespace InventorySystem.Forms.Manager {
             pnlSideBar.Name = "pnlSideBar";
             pnlSideBar.Dock = DockStyle.Left;
             pnlSideBar.Width = 260;
-            pnlSideBar.BackColor = Color.FromArgb(6, 38, 75);
+            pnlSideBar.BackColor = Color.FromArgb(142, 21, 35);
 
             lblMenuSection.Name = "lblMenuSection";
             lblMenuSection.Text = "MANAGEMENT";
             lblMenuSection.AutoSize = true;
-            lblMenuSection.ForeColor = Color.FromArgb(160, 185, 220);
+            lblMenuSection.ForeColor = Color.FromArgb(243, 182, 182);
             lblMenuSection.Location = new Point(20, 28);
             lblMenuSection.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
 
@@ -197,9 +197,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavDashboard.UseVisualStyleBackColor = false;
             btnNavDashboard.FlatStyle = FlatStyle.Flat;
             btnNavDashboard.FlatAppearance.BorderSize = 0;
-            btnNavDashboard.FlatAppearance.BorderColor = Color.FromArgb(15, 75, 145);
-            btnNavDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavDashboard.BackColor = Color.FromArgb(15, 75, 145);
+            btnNavDashboard.FlatAppearance.BorderColor = Color.FromArgb(166, 55, 37);
+            btnNavDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavDashboard.BackColor = Color.FromArgb(166, 55, 37);
             btnNavDashboard.ForeColor = Color.WhiteSmoke;
             btnNavDashboard.Cursor = Cursors.Hand;
             btnNavDashboard.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -214,9 +214,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavProducts.UseVisualStyleBackColor = false;
             btnNavProducts.FlatStyle = FlatStyle.Flat;
             btnNavProducts.FlatAppearance.BorderSize = 0;
-            btnNavProducts.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavProducts.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavProducts.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavProducts.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavProducts.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavProducts.BackColor = Color.FromArgb(142, 21, 35);
             btnNavProducts.ForeColor = Color.WhiteSmoke;
             btnNavProducts.Cursor = Cursors.Hand;
             btnNavProducts.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -231,9 +231,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavInventory.UseVisualStyleBackColor = false;
             btnNavInventory.FlatStyle = FlatStyle.Flat;
             btnNavInventory.FlatAppearance.BorderSize = 0;
-            btnNavInventory.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavInventory.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavInventory.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavInventory.BackColor = Color.FromArgb(142, 21, 35);
             btnNavInventory.ForeColor = Color.WhiteSmoke;
             btnNavInventory.Cursor = Cursors.Hand;
             btnNavInventory.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -248,9 +248,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavReports.UseVisualStyleBackColor = false;
             btnNavReports.FlatStyle = FlatStyle.Flat;
             btnNavReports.FlatAppearance.BorderSize = 0;
-            btnNavReports.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavReports.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavReports.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavReports.BackColor = Color.FromArgb(142, 21, 35);
             btnNavReports.ForeColor = Color.WhiteSmoke;
             btnNavReports.Cursor = Cursors.Hand;
             btnNavReports.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -265,9 +265,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavSuppliers.UseVisualStyleBackColor = false;
             btnNavSuppliers.FlatStyle = FlatStyle.Flat;
             btnNavSuppliers.FlatAppearance.BorderSize = 0;
-            btnNavSuppliers.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavSuppliers.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavSuppliers.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavSuppliers.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavSuppliers.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavSuppliers.BackColor = Color.FromArgb(142, 21, 35);
             btnNavSuppliers.ForeColor = Color.WhiteSmoke;
             btnNavSuppliers.Cursor = Cursors.Hand;
             btnNavSuppliers.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -282,9 +282,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavCategories.UseVisualStyleBackColor = false;
             btnNavCategories.FlatStyle = FlatStyle.Flat;
             btnNavCategories.FlatAppearance.BorderSize = 0;
-            btnNavCategories.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavCategories.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavCategories.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavCategories.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavCategories.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavCategories.BackColor = Color.FromArgb(142, 21, 35);
             btnNavCategories.ForeColor = Color.WhiteSmoke;
             btnNavCategories.Cursor = Cursors.Hand;
             btnNavCategories.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -299,9 +299,9 @@ namespace InventorySystem.Forms.Manager {
             btnNavUnits.UseVisualStyleBackColor = false;
             btnNavUnits.FlatStyle = FlatStyle.Flat;
             btnNavUnits.FlatAppearance.BorderSize = 0;
-            btnNavUnits.FlatAppearance.BorderColor = Color.FromArgb(6, 38, 75);
-            btnNavUnits.FlatAppearance.MouseOverBackColor = Color.FromArgb(68, 92, 120);
-            btnNavUnits.BackColor = Color.FromArgb(6, 38, 75);
+            btnNavUnits.FlatAppearance.BorderColor = Color.FromArgb(142, 21, 35);
+            btnNavUnits.FlatAppearance.MouseOverBackColor = Color.FromArgb(166, 55, 37);
+            btnNavUnits.BackColor = Color.FromArgb(142, 21, 35);
             btnNavUnits.ForeColor = Color.WhiteSmoke;
             btnNavUnits.Cursor = Cursors.Hand;
             btnNavUnits.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -313,7 +313,7 @@ namespace InventorySystem.Forms.Manager {
 
             pnlContent.Name = "pnlContent";
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.BackColor = Color.FromArgb(245, 248, 253);
+            pnlContent.BackColor = Color.FromArgb(255, 248, 246);
 
             pnlDashboardView.Name = "pnlDashboardView";
             pnlDashboardView.Dock = DockStyle.Fill;
@@ -354,7 +354,7 @@ namespace InventorySystem.Forms.Manager {
             pnlSuppliersView.Name = "pnlSuppliersView";
             pnlSuppliersView.Dock = DockStyle.Fill;
             pnlSuppliersView.Visible = false;
-            pnlSuppliersView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlSuppliersView.BackColor = Color.FromArgb(255, 248, 246);
             pnlSuppliersView.Padding = new Padding(12, 14, 12, 12);
 
             suppliersLayout.Name = "suppliersLayout";
@@ -366,19 +366,19 @@ namespace InventorySystem.Forms.Manager {
             pnlSuppliersPageHeader.Name = "pnlSuppliersPageHeader";
             pnlSuppliersPageHeader.Dock = DockStyle.Fill;
             pnlSuppliersPageHeader.Margin = new Padding(0, 0, 0, 14);
-            pnlSuppliersPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+            pnlSuppliersPageHeader.BackColor = Color.FromArgb(255, 248, 246);
 
             lblSuppliersPageTitle.Name = "lblSuppliersPageTitle";
             lblSuppliersPageTitle.Text = "Suppliers";
             lblSuppliersPageTitle.AutoSize = true;
-            lblSuppliersPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblSuppliersPageTitle.ForeColor = Color.FromArgb(111, 20, 33);
             lblSuppliersPageTitle.Location = new Point(10, 10);
             lblSuppliersPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             lblSuppliersDescription.Name = "lblSuppliersDescription";
             lblSuppliersDescription.Text = "View supplier contacts and status.";
             lblSuppliersDescription.AutoSize = true;
-            lblSuppliersDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblSuppliersDescription.ForeColor = Color.FromArgb(86, 48, 44);
             lblSuppliersDescription.Location = new Point(11, 48);
             lblSuppliersDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
 
@@ -391,7 +391,7 @@ namespace InventorySystem.Forms.Manager {
             pnlSuppliersListHeader.Name = "pnlSuppliersListHeader";
             pnlSuppliersListHeader.Dock = DockStyle.Top;
             pnlSuppliersListHeader.Height = 40;
-            pnlSuppliersListHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlSuppliersListHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblSuppliersListTitle.Name = "lblSuppliersListTitle";
             lblSuppliersListTitle.Text = "Suppliers List";
@@ -407,7 +407,7 @@ namespace InventorySystem.Forms.Manager {
             dgvSuppliers.AutoGenerateColumns = false;
             dgvSuppliers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSuppliers.BackgroundColor = Color.White;
-            dgvSuppliers.GridColor = Color.FromArgb(215, 226, 242);
+            dgvSuppliers.GridColor = Color.FromArgb(221, 171, 161);
             dgvSuppliers.BorderStyle = BorderStyle.None;
             dgvSuppliers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvSuppliers.ColumnHeadersHeight = 36;
@@ -419,17 +419,17 @@ namespace InventorySystem.Forms.Manager {
             dgvSuppliers.RowTemplate.Height = 30;
             dgvSuppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvSuppliers.Dock = DockStyle.Fill;
-            dgvSuppliers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvSuppliers.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
-            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(250, 224, 220);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 224, 220);
+            dgvSuppliers.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(52, 30, 31);
             dgvSuppliers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvSuppliers.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvSuppliers.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvSuppliers.DefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
             dgvSuppliers.DefaultCellStyle.BackColor = Color.White;
-            dgvSuppliers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvSuppliers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(142, 21, 35);
             dgvSuppliers.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvSuppliers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvSuppliers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 248, 246);
             dgvSuppliers.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
 
             colSupplier.Name = "colSupplier";
@@ -477,7 +477,7 @@ namespace InventorySystem.Forms.Manager {
             pnlCategoriesView.Name = "pnlCategoriesView";
             pnlCategoriesView.Dock = DockStyle.Fill;
             pnlCategoriesView.Visible = false;
-            pnlCategoriesView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlCategoriesView.BackColor = Color.FromArgb(255, 248, 246);
             pnlCategoriesView.Padding = new Padding(12, 14, 12, 12);
 
             categoriesLayout.Name = "categoriesLayout";
@@ -489,19 +489,19 @@ namespace InventorySystem.Forms.Manager {
             pnlCategoriesPageHeader.Name = "pnlCategoriesPageHeader";
             pnlCategoriesPageHeader.Dock = DockStyle.Fill;
             pnlCategoriesPageHeader.Margin = new Padding(0, 0, 0, 14);
-            pnlCategoriesPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+            pnlCategoriesPageHeader.BackColor = Color.FromArgb(255, 248, 246);
 
             lblCategoriesPageTitle.Name = "lblCategoriesPageTitle";
             lblCategoriesPageTitle.Text = "Categories";
             lblCategoriesPageTitle.AutoSize = true;
-            lblCategoriesPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblCategoriesPageTitle.ForeColor = Color.FromArgb(111, 20, 33);
             lblCategoriesPageTitle.Location = new Point(10, 10);
             lblCategoriesPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             lblCategoriesDescription.Name = "lblCategoriesDescription";
             lblCategoriesDescription.Text = "View the categories used to group products.";
             lblCategoriesDescription.AutoSize = true;
-            lblCategoriesDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblCategoriesDescription.ForeColor = Color.FromArgb(86, 48, 44);
             lblCategoriesDescription.Location = new Point(11, 48);
             lblCategoriesDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
 
@@ -514,7 +514,7 @@ namespace InventorySystem.Forms.Manager {
             pnlCategoriesListHeader.Name = "pnlCategoriesListHeader";
             pnlCategoriesListHeader.Dock = DockStyle.Top;
             pnlCategoriesListHeader.Height = 40;
-            pnlCategoriesListHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlCategoriesListHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblCategoriesListTitle.Name = "lblCategoriesListTitle";
             lblCategoriesListTitle.Text = "Categories List";
@@ -530,7 +530,7 @@ namespace InventorySystem.Forms.Manager {
             dgvCategories.AutoGenerateColumns = false;
             dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCategories.BackgroundColor = Color.White;
-            dgvCategories.GridColor = Color.FromArgb(215, 226, 242);
+            dgvCategories.GridColor = Color.FromArgb(221, 171, 161);
             dgvCategories.BorderStyle = BorderStyle.None;
             dgvCategories.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvCategories.ColumnHeadersHeight = 36;
@@ -542,17 +542,17 @@ namespace InventorySystem.Forms.Manager {
             dgvCategories.RowTemplate.Height = 30;
             dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCategories.Dock = DockStyle.Fill;
-            dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
-            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(250, 224, 220);
+            dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 224, 220);
+            dgvCategories.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(52, 30, 31);
             dgvCategories.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvCategories.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvCategories.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvCategories.DefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
             dgvCategories.DefaultCellStyle.BackColor = Color.White;
-            dgvCategories.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvCategories.DefaultCellStyle.SelectionBackColor = Color.FromArgb(142, 21, 35);
             dgvCategories.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 248, 246);
             dgvCategories.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
 
             colCategory.Name = "colCategory";
@@ -579,7 +579,7 @@ namespace InventorySystem.Forms.Manager {
             pnlUnitsView.Name = "pnlUnitsView";
             pnlUnitsView.Dock = DockStyle.Fill;
             pnlUnitsView.Visible = false;
-            pnlUnitsView.BackColor = Color.FromArgb(245, 248, 253);
+            pnlUnitsView.BackColor = Color.FromArgb(255, 248, 246);
             pnlUnitsView.Padding = new Padding(12, 14, 12, 12);
 
             unitsLayout.Name = "unitsLayout";
@@ -591,19 +591,19 @@ namespace InventorySystem.Forms.Manager {
             pnlUnitsPageHeader.Name = "pnlUnitsPageHeader";
             pnlUnitsPageHeader.Dock = DockStyle.Fill;
             pnlUnitsPageHeader.Margin = new Padding(0, 0, 0, 14);
-            pnlUnitsPageHeader.BackColor = Color.FromArgb(245, 248, 253);
+            pnlUnitsPageHeader.BackColor = Color.FromArgb(255, 248, 246);
 
             lblUnitsPageTitle.Name = "lblUnitsPageTitle";
             lblUnitsPageTitle.Text = "Units";
             lblUnitsPageTitle.AutoSize = true;
-            lblUnitsPageTitle.ForeColor = Color.FromArgb(10, 39, 93);
+            lblUnitsPageTitle.ForeColor = Color.FromArgb(111, 20, 33);
             lblUnitsPageTitle.Location = new Point(10, 10);
             lblUnitsPageTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold);
 
             lblUnitsDescription.Name = "lblUnitsDescription";
             lblUnitsDescription.Text = "View measurement units, symbols, and fraction rules.";
             lblUnitsDescription.AutoSize = true;
-            lblUnitsDescription.ForeColor = Color.FromArgb(20, 45, 85);
+            lblUnitsDescription.ForeColor = Color.FromArgb(86, 48, 44);
             lblUnitsDescription.Location = new Point(11, 48);
             lblUnitsDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
 
@@ -616,7 +616,7 @@ namespace InventorySystem.Forms.Manager {
             pnlUnitsListHeader.Name = "pnlUnitsListHeader";
             pnlUnitsListHeader.Dock = DockStyle.Top;
             pnlUnitsListHeader.Height = 40;
-            pnlUnitsListHeader.BackColor = Color.FromArgb(6, 38, 75);
+            pnlUnitsListHeader.BackColor = Color.FromArgb(142, 21, 35);
 
             lblUnitsListTitle.Name = "lblUnitsListTitle";
             lblUnitsListTitle.Text = "Units List";
@@ -632,7 +632,7 @@ namespace InventorySystem.Forms.Manager {
             dgvUnits.AutoGenerateColumns = false;
             dgvUnits.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUnits.BackgroundColor = Color.White;
-            dgvUnits.GridColor = Color.FromArgb(215, 226, 242);
+            dgvUnits.GridColor = Color.FromArgb(221, 171, 161);
             dgvUnits.BorderStyle = BorderStyle.None;
             dgvUnits.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvUnits.ColumnHeadersHeight = 36;
@@ -644,17 +644,17 @@ namespace InventorySystem.Forms.Manager {
             dgvUnits.RowTemplate.Height = 30;
             dgvUnits.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvUnits.Dock = DockStyle.Fill;
-            dgvUnits.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(230, 239, 252);
-            dgvUnits.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
-            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 239, 252);
-            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(10, 30, 70);
+            dgvUnits.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(250, 224, 220);
+            dgvUnits.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
+            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 224, 220);
+            dgvUnits.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(52, 30, 31);
             dgvUnits.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvUnits.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvUnits.DefaultCellStyle.ForeColor = Color.FromArgb(10, 30, 70);
+            dgvUnits.DefaultCellStyle.ForeColor = Color.FromArgb(52, 30, 31);
             dgvUnits.DefaultCellStyle.BackColor = Color.White;
-            dgvUnits.DefaultCellStyle.SelectionBackColor = Color.FromArgb(15, 75, 145);
+            dgvUnits.DefaultCellStyle.SelectionBackColor = Color.FromArgb(142, 21, 35);
             dgvUnits.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvUnits.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 253);
+            dgvUnits.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 248, 246);
             dgvUnits.DefaultCellStyle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular);
 
             colUnit.Name = "colUnit";
@@ -754,7 +754,7 @@ namespace InventorySystem.Forms.Manager {
 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 248, 253);
+            BackColor = Color.FromArgb(255, 248, 246);
             ClientSize = new Size(1264, 681);
             MinimumSize = new Size(1120, 620);
             Name = "ManagerForm";
