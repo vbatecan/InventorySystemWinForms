@@ -1,4 +1,5 @@
 using InventorySystem.Exceptions;
+
 using InventorySystem.Models;
 using InventorySystem.Shared;
 using MySql.Data.MySqlClient;
